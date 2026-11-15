@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复材小站 · 读懂复材，从原理到答案</title>
+<style>
+  :root{
+    --bg-body: #f8f9fa;
+    --bg-card: rgba(255, 255, 255, 0.7);
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --text-dim: #9ca3af;
+    --line: rgba(0, 0, 0, 0.06);
+    --line-hover: rgba(0, 0, 0, 0.12);
+
+    /* 三大板块主题色 */
+    --c-green: #059669;
+    --c-pink: #e11d48;
+    --c-blue: #2563eb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* 背景层 */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -2; background-size: 48px 48px;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+  }
+  .bg-glow {
+    position: fixed; top: -20%; left: 50%; transform: translateX(-50%);
+    width: 100vw; height: 60vh; z-index: -1;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.12) 0%, rgba(52, 211, 153, 0.08) 40%, transparent 70%);
+    filter: blur(100px); pointer-events: none;
+  }
+
+  .wrap{max-width:min(1560px, 94vw); margin:0 auto; padding:0 32px}
+
+  /* 碳纤维纹理 + 飞机虚化背景 */
+  .bg-carbon{
+    position: fixed; inset: 0; z-index: -4; pointer-events: none;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(17, 24, 39, 0.058) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(-45deg, rgba(17, 24, 39, 0.048) 0 3px, transparent 3px 6px),
+      repeating-linear-gradient(45deg, rgba(17, 24, 39, 0.028) 0 6px, transparent 6px 12px);
+    background-size: 12px 12px, 12px 12px, 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 78% 55% at 50% 30%, #000 6%, transparent 74%);
+    mask-image: radial-gradient(ellipse 78% 55% at 50% 30%, #000 6%, transparent 74%);
+  }
+  .bg-art{
+    position: fixed; z-index: -3; right: -14vw; bottom: -14vh; pointer-events: none;
+    width: min(58vw, 820px); aspect-ratio: 1 / 1;
+    background: url("./images/hot-7-diamond.jpg") center / cover no-repeat;
+    filter: grayscale(1) contrast(1.05) blur(1.5px);
+    opacity: 0.10;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 28%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 28%, transparent 70%);
+  }
+  .bg-art-2{
+    position: fixed; z-index: -3; left: -12vw; top: 26vh; pointer-events: none;
+    width: min(44vw, 600px); aspect-ratio: 1 / 1;
+    background: url("./images/hot-1-yiliang.jpg") center / cover no-repeat;
+    filter: grayscale(1) contrast(0.9) blur(2.5px);
+    opacity: 0.07;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 22%, transparent 66%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 22%, transparent 66%);
+  }
+
+  /* ===== 三屏滑动：模块吸附与居中 ===== */
+  html{scroll-snap-type:y proximity; scroll-behavior:smooth}
+  .snap{
+    min-height:100vh; min-height:100svh;
+    scroll-snap-align:center; scroll-snap-stop:always;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:96px 0 56px;
+  }
+  .snap-inner{width:100%}
+  .snap .section-title{margin-top:0}
+  .snap .tag-pill{align-self:center}
+  .snap .hero-cta{margin-top:28px}
+  /* 三屏内：卡片紧凑化，保证一屏装下 */
+  #m2{padding:88px 0 22px}
+  .snap .cards-grid{gap:16px}
+  .snap .card{padding:20px 22px 18px}
+  .snap .card h3{margin:0 0 8px}
+  .snap .card .lead{margin:0 0 12px; font-size:14px; line-height:1.6}
+  .snap .card ul{margin:0 0 14px}
+  .snap .card ul li{margin-bottom:4px; font-size:13.5px}
+  .snap .search-guide{margin:0 0 10px; padding:10px 13px}
+  .snap .fit{margin:0 0 12px; padding:9px 13px; font-size:13px}
+  .snap .card-btn{padding:11px 16px; font-size:14px}
+  #m3{padding:88px 0 22px}
+  .snap .section-title{margin:0 0 18px}
+  /* 三屏内容加密后的紧凑化 */
+  .snap .card ul li{margin-bottom:4px; font-size:12.8px; line-height:1.5}
+  .snap .card .lead{font-size:13.5px}
+  .snap .card{padding:14px 18px 12px}
+  #m2{padding:68px 0 10px}
+  #m3{padding:74px 0 12px}
+  .snap table th{padding:11px 14px}
+  .snap table td{padding:11px 14px; font-size:13px; line-height:1.6}
+  .snap .card ul li{display:block; position:relative; padding-left:15px}
+  .snap .card ul li::before{content:""; position:absolute; left:2px; top:7px; width:5px; height:5px;
+    border-radius:50%; background:currentColor; opacity:.5}
+  .snap .card ul li b{display:inline; font-weight:800}
+  /* 右侧模块指示点 */
+  .dots{position:fixed; right:20px; top:50%; transform:translateY(-50%); z-index:120;
+    display:flex; flex-direction:column; gap:14px; padding:10px 8px; border-radius:999px;
+    background:rgba(255,255,255,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    border:1px solid var(--line)}
+  .dots a{display:block; width:9px; height:9px; border-radius:50%; background:rgba(17,24,39,.18);
+    transition:background .25s, transform .25s}
+  .dots a:hover{background:rgba(17,24,39,.4)}
+  .dots a.on{background:#2563eb; transform:scale(1.4)}
+  @media (max-width:1000px){
+    html{scroll-snap-type:none}
+    .snap{min-height:auto; padding:72px 0 48px}
+    .dots{display:none}
+  }
+  /* 顶部导航 */
+  .nav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(248, 249, 250, 0.7);
+    backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{display: flex; align-items: center; justify-content: space-between; height: 80px;}
+  .brand{
+    display: flex; align-items: center; gap: 14px;
+    font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; color: var(--text-main);
+  }
+  .brand-icon{
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--text-main), #374151);
+    border-radius: 10px; display: grid; place-items: center; color: #fff;
+  }
+  .brand-icon svg{ width: 18px; height: 18px; }
+  .nav-links{ display: flex; gap: 36px; list-style: none; align-items: center; }
+  .nav-links a{ font-size: 16px; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover{ color: var(--text-main); }
+
+  /* Hero 区域 */
+  .hero{ padding: 64px 0 76px; text-align: center; }
+  .tag-pill{
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 24px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8); border: 1px solid var(--line);
+    font-size: 15px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-muted);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04); margin-bottom: 40px;
+  }
+  .tag-pill span.dot{ width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
+  
+  /* 核心大标题 */
+  .hero h1{
+    font-size: clamp(48px, 6.4vw, 92px); 
+    font-weight: 800; 
+    letter-spacing: -0.045em; 
+    line-height: 1.1; 
+    margin-bottom: 36px;
+  }
+  .hero h1 .gradient-text{
+    background: linear-gradient(90deg, #111827 20%, #4b5563);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  
+  /* 大描述文本 */
+  .hero p{ 
+    font-size: clamp(20px, 2.5vw, 26px); 
+    color: var(--text-muted); 
+    max-width: 940px; 
+    margin: 0 auto; 
+    line-height: 1.6;
+  }
+
+  /* 高亮文字样式 */
+  .text-hl {
+    font-weight: 700;
+    padding: 0 2px;
+  }
+  .text-hl.green { color: var(--c-green); text-shadow: 0 0 16px rgba(5, 150, 105, 0.2); }
+  .text-hl.pink { color: var(--c-pink); text-shadow: 0 0 16px rgba(225, 29, 72, 0.2); }
+  .text-hl.blue { color: var(--c-blue); text-shadow: 0 0 16px rgba(37, 99, 235, 0.2); }
+
+  /* 版块标题 */
+  .section-title{ display: flex; align-items: center; justify-content: space-between; margin: 80px 0 32px; gap: 20px; flex-wrap: wrap; scroll-margin-top: 104px; }
+  .section-title h2{ font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-title p{ font-size: 14px; color: var(--text-muted); }
+
+  /* 三大板块卡片 */
+  .cards-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .card{
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: 28px 28px 26px; border-radius: 22px;
+    background:
+      radial-gradient(120% 82% at 100% 0%, rgba(var(--theme-rgb), .10), transparent 62%),
+      radial-gradient(90% 70% at 0% 100%, rgba(var(--theme-rgb), .05), transparent 60%),
+      var(--bg-card);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 14px 34px -28px rgba(16,24,40,.45);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s, border-color .45s;
+  }
+  .card::before{
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--theme-color), transparent);
+    opacity: .3; transition: opacity .45s;
+  }
+  .card:hover{
+    transform: translateY(-8px);
+    border-color: rgba(var(--theme-rgb), .28);
+    box-shadow: 0 2px 4px rgba(16,24,40,.04), 0 34px 60px -34px rgba(var(--theme-rgb), .55);
+  }
+  .card:hover::before{ opacity: 1; }
+
+  .card-head{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  .card-no{
+    font-size: 13px; font-weight: 800; letter-spacing: .16em;
+    color: rgba(var(--theme-rgb), .5); font-variant-numeric: tabular-nums;
+  }
+  .card-badge{
+    font-size: 11.5px; font-weight: 700; letter-spacing: .06em; white-space: nowrap;
+    color: var(--theme-color); background: rgba(var(--theme-rgb), .09);
+    border: 1px solid rgba(var(--theme-rgb), .18); padding: 4px 11px; border-radius: 999px;
+  }
+
+  .card-icon{
+    width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+    color: #fff; background: var(--theme-color); margin-bottom: 20px;
+    box-shadow: 0 12px 24px -14px rgba(var(--theme-rgb), .95), inset 0 1px 0 rgba(255,255,255,.28);
+    transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s;
+  }
+  .card-icon svg{ width: 26px; height: 26px; }
+  .card:hover .card-icon{ transform: translateY(-2px) rotate(-5deg) scale(1.05); }
+
+  /* 图标 + 平台名同一行 */
+  .card-brand{ display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .card-brand .card-icon{ margin-bottom: 0; flex: none; }
+  .card-platform{
+    font-size: clamp(14.5px, 1.15vw, 15.5px); font-weight: 800; letter-spacing: -.01em; line-height: 1.35;
+    color: var(--theme-color); margin: 0; min-width: 0;
+  }
+  @media (max-width: 1100px){
+    .card-brand{ gap: 12px; }
+    .card-platform{ font-size: 14px; }
+  }
+
+  .card h3{ font-size: 21px; font-weight: 800; margin-bottom: 8px; letter-spacing: -.02em; }
+  .card .lead{ font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.65; }
+
+  .card ul{ list-style: none; margin-bottom: 22px; flex-grow: 1; }
+  .card li{
+    font-size: 13.5px; color: var(--text-main); line-height: 1.55; margin-bottom: 11px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .card li::before{
+    content: ""; display: block; width: 6px; height: 6px; border-radius: 50%; flex: none;
+    background: var(--theme-color); margin-top: 7px;
+    box-shadow: 0 0 0 3px rgba(var(--theme-rgb), .12);
+  }
+
+  /* 检索路径引导 */
+  .search-guide{
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px 13px; margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(16,24,40,.03);
+  }
+  .search-guide .guide-title{
+    display: flex; align-items: center; gap: 7px;
+    color: var(--text-dim); font-size: 12px; font-weight: 600; letter-spacing: .02em; margin-bottom: 9px;
+  }
+  .search-guide .guide-title svg{ width: 13px; height: 13px; color: var(--theme-color); }
+  .search-box-mock{
+    display: flex; align-items: center; gap: 9px;
+    background: #f9fafb; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px 9px 12px;
+  }
+  .search-box-mock svg{ width: 14px; height: 14px; color: var(--text-dim); flex: none; }
+  .search-box-mock code{
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--theme-color); font-weight: 600; font-size: 12.5px;
+  }
+  .search-box-mock .go-dot{
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(var(--theme-rgb), .12); color: var(--theme-color);
+  }
+  .search-box-mock .go-dot svg{ width: 11px; height: 11px; color: currentColor; }
+
+  .card .fit{
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+    font-size: 12.5px; color: var(--text-muted); line-height: 1.55;
+    background: rgba(var(--theme-rgb), .055); border: 1px solid rgba(var(--theme-rgb), .13);
+    border-radius: 11px; padding: 9px 12px 10px; margin-bottom: 16px;
+  }
+  .card .fit strong{
+    align-self: flex-start;
+    color: var(--theme-color); font-weight: 700; font-size: 11px; letter-spacing: .1em;
+    background: #fff; border: 1px solid rgba(var(--theme-rgb), .18); border-radius: 5px; padding: 1px 6px;
+  }
+
+  .card-btn{
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+    padding: 13px 18px; border-radius: 12px; text-decoration: none;
+    font-size: 14px; font-weight: 700; color: #fff; border: 1px solid transparent;
+    background: var(--theme-color);
+    box-shadow: 0 14px 26px -16px rgba(var(--theme-rgb), .9), inset 0 1px 0 rgba(255,255,255,.22);
+    transition: transform .25s, box-shadow .25s, filter .25s;
+  }
+  .card-btn:hover{
+    color: #fff; filter: brightness(1.06); transform: translateY(-1px);
+    box-shadow: 0 18px 32px -16px rgba(var(--theme-rgb), 1), inset 0 1px 0 rgba(255,255,255,.26);
+  }
+  .card-btn svg{ width: 17px; height: 17px; flex: none; transition: transform .25s; }
+  .card-btn:hover svg{ transform: translateX(5px); }
+
+  /* 对比表格 */
+  .table-wrap{
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.02); overflow-x: auto;
+  }
+  table{ width: 100%; border-collapse: collapse; text-align: left; min-width: 760px; }
+  th, td{ padding: 20px 24px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  th{ background: #fafafa; font-weight: 600; color: var(--text-main); }
+  tbody tr:last-child td{ border-bottom: none; }
+  tbody tr{ transition: background 0.2s; }
+  tbody tr:hover{ background: #f8f9fa; }
+  td:first-child{ font-weight: 600; color: var(--text-main); width: 140px; background: #fafafa; }
+  td{ color: var(--text-muted); }
+  .th-dot{ display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+
+  /* 页脚 */
+  footer{ border-top: 1px solid var(--line); margin-top: 100px; padding: 48px 0; text-align: center; font-size: 13.5px; color: var(--text-muted); }
+  footer strong{ display: block; color: var(--text-main); font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+  footer .links{ margin-top: 16px; color: var(--text-dim); }
+
+  /* 动画 */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .d-1 { transition-delay: 0.1s; }
+  .d-2 { transition-delay: 0.2s; }
+  .d-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px){
+    .nav-links{ display: none; }
+    .cards-grid{ grid-template-columns: 1fr; }
+    .hero{ padding: 76px 0 60px; }
+    .hero h1{ font-size: 52px; }
+    .hero p { font-size: 20px; }
+    .subentry{ padding: 22px; }
+  }
+  /* 备案信息 */
+  .beian{ margin-top: 12px; font-size: 12px; color: var(--text-dim); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .beian .sep{ color: var(--text-dim); opacity: 0.45; }
+  .beian a{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .beian a:hover{ color: var(--text-muted); }
+  .beian img{ width: 22px; height: 24px; display: block; flex: none; }</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-carbon" aria-hidden="true"></div>
+<div class="bg-art" aria-hidden="true"></div>
+<div class="bg-art-2" aria-hidden="true"></div>
+
+<!-- 导航 -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="./index.html" class="brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+      </span>
+      复材小站
+    </a>
+    <ul class="nav-links">
+      <li><a href="./wechat.html">公众号内容</a></li>
+      <li><a href="./bilibili.html">B站内容</a></li>
+      <li><a href="./knowledge.html">AI 知识库</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Hero -->
+  <section class="snap hero reveal" id="m1">
+    <div class="tag-pill">
+      <span class="dot"></span>
+      COMPOSITES KNOWLEDGE HUB
+    </div>
+    <h1>
+      读懂复材，<br>
+      <span class="gradient-text">从原理到答案。</span>
+    </h1>
+    <p>把散落的标准、手册、<span class="text-hl green">长文</span>、<span class="text-hl pink">实拍</span>与<span class="text-hl blue">答疑</span>连成一条能走通的路。<br>读得懂原理，看得见工艺，问得出答案。</p>
+  </section>
+
+  <!-- 卡片区 -->
+    <section class="snap" id="m2">
+    <div class="snap-inner">
+<div class="section-title reveal" id="platforms">
+    <h2>三大板块</h2>
+    <p>去哪里找？搜什么？一目了然</p>
+  </div>
+
+  <div class="cards-grid">
+    <!-- 公众号 (Green) -->
+    <article class="card reveal d-1" style="--theme-color: var(--c-green); --theme-rgb: 5, 150, 105;">
+      <div class="card-head">
+        <span class="card-no">01</span>
+        <span class="card-badge">图文长文</span>
+      </div>
+      <div class="card-brand">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <div class="card-platform">公众号 · 复材小站</div>
+      </div>
+      <h3>想搞懂一个话题</h3>
+      <p class="lead">把工艺与结构的硬知识写成能从头读到尾的长文，配课件与原文出处。</p>
+      <ul>
+        <li><b>按专题读</b>：每个合集配学习路线，从入门一路读到适航</li>
+        <li><b>能追到源头</b>：每篇附原文与课件，条款和公式可回查</li>
+        <li><b>场景</b>：通勤路上读、做项目前补课</li>
+      </ul>
+
+      <div class="search-guide">
+        <div class="guide-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          微信搜一搜
+        </div>
+        <div class="search-box-mock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <code>复材小站</code>
+          <span class="go-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+      <a href="./wechat.html" class="card-btn">
+        去读长文
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <!-- B站 (Pink) -->
+    <article class="card reveal d-2" style="--theme-color: var(--c-pink); --theme-rgb: 225, 29, 72;">
+      <div class="card-head">
+        <span class="card-no">02</span>
+        <span class="card-badge">实拍视频</span>
+      </div>
+      <div class="card-brand">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+        </div>
+        <div class="card-platform">B站 · 迷斯张的复材小站</div>
+      </div>
+      <h3>想看现场怎么操作</h3>
+      <p class="lead">把工序、设备和软件操作全程录下来，按合集顺序看，不用自己拼路径。</p>
+      <ul>
+        <li><b>看设备怎么动</b>：胶接、热压罐、拉挤缠绕编织实拍</li>
+        <li><b>看软件怎么点</b>：CATIA、CPD、PAM 全流程录屏</li>
+        <li><b>场景</b>：动手前先看一遍完整流程</li>
+      </ul>
+
+      <div class="search-guide">
+        <div class="guide-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Bilibili 搜一搜
+        </div>
+        <div class="search-box-mock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <code>迷斯张的复材小站</code>
+          <span class="go-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+      <a href="./bilibili.html" class="card-btn">
+        去看视频
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <!-- IMA (Blue) -->
+    <article class="card reveal d-3" style="--theme-color: var(--c-blue); --theme-rgb: 37, 99, 235;">
+      <div class="card-head">
+        <span class="card-no">03</span>
+        <span class="card-badge">AI 问答</span>
+      </div>
+      <div class="card-brand">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div class="card-platform">AI 知识库 · 复材小站</div>
+      </div>
+      <h3>想立刻要个答案</h3>
+      <p class="lead">把标准、手册与文献装进一个库，问一句就得到带页码的答案。</p>
+      <ul>
+        <li><b>问得具体就给结论</b>：型号、标准号、工况说清即可</li>
+        <li><b>答案带出处</b>：引用直达原文 PDF，可逐条回查</li>
+        <li><b>场景</b>：开会、写方案时临时查证</li>
+      </ul>
+
+      <div class="search-guide">
+        <div class="guide-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          直接对话提问
+        </div>
+        <div class="search-box-mock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <code>如何解决层压板气泡问题？</code>
+          <span class="go-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
+      <a href="./knowledge.html" class="card-btn">
+        看知识库
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+  </div>
+
+      </div>
+  </section>
+
+  <!-- 对比 -->
+    <section class="snap" id="m3">
+    <div class="snap-inner">
+<div class="section-title reveal" id="compare">
+    <h2>功能对比</h2>
+    <p>一张表，看清三者的区别</p>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th><span class="th-dot" style="background: var(--c-green)"></span>复材小站</th>
+          <th><span class="th-dot" style="background: var(--c-pink)"></span>迷斯张的复材小站</th>
+          <th><span class="th-dot" style="background: var(--c-blue)"></span>复材小站专属AI知识库</th>
+        </tr>
+      </thead>
+                        <tbody>
+        <tr>
+          <td>内容规模</td>
+          <td>10 个合集 · 209 篇图文</td>
+          <td>26 个合集 + 8 个系列 · 244 支视频</td>
+          <td>9 类目录 · 2,634 条资料 · 22.8 GB</td>
+        </tr>
+        <tr>
+          <td>内容构成</td>
+          <td>基础标准 55 · 结构设计 33 · 工艺制造 60 · 文献工具 61</td>
+          <td>工艺成型 91 · 设计仿真 49 · 适航质量 35 · 结构案例 21 · 前沿行业 28</td>
+          <td>选材 · 设计 · 制造 · 检测 · 适航 · 维修 · 学习 · 供应商</td>
+        </tr>
+        <tr>
+          <td>主要形态</td>
+          <td>图文长文 + 课程课件</td>
+          <td>实拍视频 + 软件录屏</td>
+          <td>对话问答 + 原文引用</td>
+        </tr>
+        <tr>
+          <td>怎么找</td>
+          <td>5 类合集 → 4 条学习路线 → 热门 Top 10</td>
+          <td>6 类合集 → 4 条学习路线 → 热门 Top 10</td>
+          <td>9 类目录翻找，或直接提问</td>
+        </tr>
+        <tr>
+          <td>使用门槛</td>
+          <td>关注即可，免费阅读</td>
+          <td>关注即可，免费观看</td>
+          <td>加微信提交付费申请后开通</td>
+        </tr>
+        <tr>
+          <td>出处与引用</td>
+          <td>原文链接，微信内直接打开</td>
+          <td>视频原地址，跳转 B 站观看</td>
+          <td>原文段落 + PDF 页码，可逐条回查</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+      
+      
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>复材小站</strong>
+    <p>用三种方式，讲同一件事：让复合材料的知识更好懂、更好查、更好用。</p>
+    <div class="links">
+      公众号 · 复材小站 &nbsp;|&nbsp; B站 · 迷斯张的复材小站 &nbsp;|&nbsp; IMA · 复材小站专属AI知识库
+    </div>
+
+    <div class="beian">
+      <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery" rel="noreferrer" target="_blank">粤ICP备2026174197号-1</a>
+      <span class="sep">|</span>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44010602017776" rel="noreferrer" target="_blank">
+        <img src="./images/beian.png" alt="公安备案" width="22" height="24">粤公网安备44010602017776号
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+<script>
+(function () {
+  var secs = [].slice.call(document.querySelectorAll('.snap'));
+  if (!secs.length) return;
+  var dots = document.createElement('div');
+  dots.className = 'dots';
+  dots.setAttribute('aria-label', '模块导航');
+  secs.forEach(function (s, i) {
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.title = ['首页', '三大板块', '功能对比'][i] || ('模块 ' + (i + 1));
+    a.setAttribute('aria-label', a.title);
+    dots.appendChild(a);
+  });
+  document.body.appendChild(dots);
+  var links = [].slice.call(dots.children);
+
+  function activate(id) {
+    links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('href') === '#' + id); });
+  }
+  activate(secs[0].id);
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) activate(e.target.id);
+      });
+    }, { threshold: 0.45 });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+
+  links.forEach(function (l) {
+    l.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = document.querySelector(l.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

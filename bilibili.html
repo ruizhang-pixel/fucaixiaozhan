@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B站内容索引 · 迷斯张的复材小站</title>
+<style>
+  :root{
+    --bg-body: #f8f9fa;
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --text-dim: #9ca3af;
+    --line: rgba(0, 0, 0, 0.06);
+    --line-hover: rgba(0, 0, 0, 0.12);
+
+    --c-green: #059669;
+    --c-pink: #e11d48;
+    --c-blue: #2563eb;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .bg-grid {
+    position: fixed; inset: 0; z-index: -2; background-size: 48px 48px;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.035) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+  }
+  .bg-glow {
+    position: fixed; top: -20%; left: 50%; transform: translateX(-50%);
+    width: 100vw; height: 60vh; z-index: -1;
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.14) 0%, rgba(96, 165, 250, 0.08) 40%, transparent 70%);
+    filter: blur(100px); pointer-events: none;
+  }
+
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+
+  /* 顶部导航 */
+  .nav{
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(248, 249, 250, 0.7);
+    backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{display: flex; align-items: center; justify-content: space-between; height: 80px;}
+  .brand{
+    display: flex; align-items: center; gap: 14px;
+    font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; color: var(--text-main);
+  }
+  .brand-icon{
+    width: 36px; height: 36px; background: linear-gradient(135deg, var(--text-main), #374151);
+    border-radius: 10px; display: grid; place-items: center; color: #fff;
+  }
+  .brand-icon svg{ width: 18px; height: 18px; }
+  .nav-right{ display: flex; align-items: center; gap: 30px; }
+  .nav-links{ display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a{ font-size: 15.5px; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover{ color: var(--text-main); }
+  .back{
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text-main);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .back:hover{ border-color: var(--c-pink); color: var(--c-pink); }
+  .back svg{ width: 14px; height: 14px; }
+
+  /* 页头 */
+  .hero{ padding: 92px 0 24px; }
+  .crumb{
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--text-muted);
+    margin-bottom: 22px;
+  }
+  .crumb a{ color: var(--text-dim); text-decoration: none; }
+  .crumb a:hover{ color: var(--c-pink); }
+  .crumb i{ font-style: normal; color: var(--text-dim); }
+  .hero h1{
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 800; letter-spacing: -0.04em; line-height: 1.14; margin-bottom: 18px;
+  }
+  .hero h1 .accent{ color: var(--c-pink); }
+  .hero p{
+    font-size: clamp(16px, 1.9vw, 18.5px); color: var(--text-muted); max-width: 1060px; line-height: 1.7;
+  }
+
+  /* 版块标题 */
+  .section-title{ display: flex; align-items: center; justify-content: space-between; margin: 72px 0 28px; gap: 20px; flex-wrap: wrap; scroll-margin-top: 104px; }
+  .section-title h2{ font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-title p{ font-size: 13.5px; color: var(--text-muted); }
+
+  /* 合集导航 */
+  .album-grid{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .album{
+    display: flex; align-items: flex-start; gap: 16px;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; text-decoration: none; color: inherit; position: relative;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .album:hover{ transform: translateY(-4px); border-color: rgba(225,29,72,0.4); box-shadow: 0 18px 32px -22px rgba(0,0,0,0.32); }
+  .album .thumb{
+    flex: none; width: 168px; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+    background: #eef1f5; display: block;
+  }
+  .album .thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+  .album:hover .thumb img{ transform: scale(1.05); }
+  .album .body{ display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+  .album .name{ font-size: 15.5px; font-weight: 700; line-height: 1.45; }
+  .album .uv{ font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
+  .album .go{
+    margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line);
+    font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .album .go .n{ color: var(--c-pink); font-variant-numeric: tabular-nums; }
+  .album:hover .go{ color: var(--c-pink); }
+
+  /* 全部合集 / 系列 紧凑清单 */
+  .all-list{ display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .all-item{
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; text-decoration: none; color: inherit;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .all-item:hover{ border-color: rgba(225,29,72,0.42); transform: translateY(-2px); }
+  .all-item .all-name{ font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .all-item .all-n{ flex: none; font-size: 12px; font-weight: 700; color: var(--c-pink); font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px){ .all-list{ grid-template-columns: 1fr; } }
+
+  /* 分类合集 */
+  .cat{ margin-bottom: 38px; }
+  .cat-head{ display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+  .cat-head .num{ font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: rgba(225,29,72,0.55); font-variant-numeric: tabular-nums; }
+  .cat-head h3{ font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+  .cat-head .meta{ font-size: 12.5px; color: var(--text-dim); }
+  .cat-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cat-item{
+    display: flex; align-items: center; gap: 12px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 9px 12px 9px 9px; text-decoration: none; color: inherit;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .cat-item:hover{ border-color: rgba(225,29,72,0.42); transform: translateY(-2px); box-shadow: 0 12px 22px -18px rgba(0,0,0,0.55); }
+  .cat-item .thumb{ flex: none; width: 96px; height: 54px; border-radius: 8px; overflow: hidden; background: #eef1f5; display: block; }
+  .cat-item .thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cat-item .body{ display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+  .cat-item .nm{ font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .cat-item .n{ font-size: 11.5px; font-weight: 700; color: var(--c-pink); font-variant-numeric: tabular-nums; }
+  .cat-item .tag{ font-size: 10.5px; color: var(--text-dim); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; margin-left: 6px; vertical-align: 1px; }
+  @media (max-width: 980px){ .cat-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 900px){ .cat-grid{ grid-template-columns: 1fr; } }
+
+  /* 内容地图 */
+  .map-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .map-col{
+    background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px;
+  }
+  .map-col h3{ font-size: 15px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .map-col h3 .bar{ width: 3px; height: 16px; border-radius: 2px; background: var(--mc, var(--c-pink)); }
+  .map-col .sub{ font-size: 12.5px; color: var(--text-dim); margin-bottom: 18px; }
+  .map-col ul{ list-style: none; }
+  .map-col li{
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; color: var(--text-main);
+  }
+  .map-col li:last-child{ border-bottom: none; }
+  .map-col li span:first-child{ flex: 1; line-height: 1.5; }
+  .pill{
+    flex: none; font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    background: var(--bg-body); border: 1px solid var(--line); border-radius: 999px;
+    padding: 2px 9px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  /* 热门视频 */
+  .rank-list{ background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .rank-row{
+    display: flex; align-items: center; gap: 18px;
+    padding: 14px 24px; border-bottom: 1px solid var(--line);
+    text-decoration: none; color: inherit; transition: background 0.2s;
+  }
+  .rank-row:last-child{ border-bottom: none; }
+  .rank-row:hover{ background: #fafafa; }
+  .rank-row .idx{
+    flex: none; width: 26px; text-align: center; font-size: 14px; font-weight: 800;
+    color: var(--text-dim); font-variant-numeric: tabular-nums;
+  }
+  .rank-row:nth-child(1) .idx,
+  .rank-row:nth-child(2) .idx,
+  .rank-row:nth-child(3) .idx{ color: var(--c-pink); }
+  .rank-row .thumb-sm{
+    flex: none; width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #eef1f5;
+  }
+  .rank-row .thumb-sm img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rank-row .t{ flex: 1; font-size: 14.5px; line-height: 1.5; }
+  .rank-row .r{
+    flex: none; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .rank-row .r svg{ width: 13px; height: 13px; color: var(--text-dim); }
+
+  /* 底部返回 */
+  .back-cta{ margin-top: 64px; }
+  .subentry{
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 26px 32px; text-decoration: none; color: inherit;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    border-left: 3px solid var(--c-pink);
+  }
+  .subentry:hover{ transform: translateY(-3px); border-color: rgba(225,29,72,0.35); box-shadow: 0 20px 36px -26px rgba(0,0,0,0.35); }
+  .subentry .txt h3{ font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+  .subentry .txt p{ font-size: 13.5px; color: var(--text-muted); }
+  .subentry .arrow{
+    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(225,29,72,0.08); color: var(--c-pink);
+  }
+  .subentry .arrow svg{ width: 18px; height: 18px; }
+
+  /* 页脚 */
+  footer{ border-top: 1px solid var(--line); margin-top: 76px; padding: 44px 0; text-align: center; font-size: 13.5px; color: var(--text-muted); }
+  footer strong{ display: block; color: var(--text-main); font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+  footer .links{ margin-top: 14px; color: var(--text-dim); }
+
+  /* 动画 */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .d-1 { transition-delay: 0.1s; }
+  .d-2 { transition-delay: 0.2s; }
+
+  @media (max-width: 980px){
+    .album-grid{ grid-template-columns: 1fr; }
+    .map-grid{ grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px){
+    .nav-links{ display: none; }
+    .hero{ padding: 68px 0 16px; }
+    .map-grid{ grid-template-columns: 1fr; }
+    .subentry{ padding: 22px; }
+    .album .thumb{ width: 120px; }
+    .rank-row{ gap: 12px; padding: 12px 16px; }
+    .rank-row .thumb-sm{ width: 84px; }
+  }
+  /* 备案信息 */
+  .beian{ margin-top: 12px; font-size: 12px; color: var(--text-dim); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .beian .sep{ color: var(--text-dim); opacity: 0.45; }
+  .beian a{ display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .beian a:hover{ color: var(--text-muted); }
+  .beian img{ width: 22px; height: 24px; display: block; flex: none; }  /* 加宽版式 */
+  .wrap{max-width:min(1560px, 94vw);padding:0 32px}
+  .cat-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:1440px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:820px){.cat-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){.wrap{padding:0 18px}}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- 导航 -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="./index.html" class="brand">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+      </span>
+      复材小站
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#albums">合集导航</a></li>
+        <li><a href="#route">学习路线</a></li>
+        <li><a href="#hot">热门视频</a></li>
+      </ul>
+      <a class="back" href="./index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        返回首页
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 页头 -->
+  <section class="hero reveal">
+    <div class="crumb">
+      <a href="./index.html">首页</a>
+      <i>/</i>
+      <span>B站内容索引</span>
+    </div>
+    <h1>B站<span class="accent">内容索引</span></h1>
+    <p>设备实拍、工艺演示、软件操作都在这里。想系统学就按主题找合集，不知道从哪开始就看学习路线，想先看口碑就翻热门视频。</p>
+
+    </section>
+
+      <!-- 合集导航（全部分类，带缩略图） -->
+  <div class="section-title reveal" id="albums">
+    <h2>合集导航</h2>
+    <p>26 个合集 + 8 个系列，按主题分成 6 类 · 共 244 支视频</p>
+  </div>
+
+  <div class="cat reveal">
+    <div class="cat-head">
+      <span class="num">01</span>
+      <h3>工艺与成型</h3>
+      <span class="meta">11 个集合 · 91 支视频</span>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=7885806" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-7885806.jpg" alt="胶接工艺课程 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">胶接工艺课程</span><span class="n">31 讲</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5409439" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5409439.jpg" alt="复合材料自动化技术 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料自动化技术</span><span class="n">14 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=4126320" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-4126320.jpg" alt="先进复合材料热压罐成型工艺 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">先进复合材料热压罐成型工艺</span><span class="n">8 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5112057" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5112057.jpg" alt="热塑性复合材料 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">热塑性复合材料</span><span class="n">8 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5549069" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5549069.jpg" alt="智能工装（记忆气囊 SMP） 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">智能工装（记忆气囊 SMP）</span><span class="n">8 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5409640" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5409640.jpg" alt="先进液体成型技术 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">先进液体成型技术</span><span class="n">7 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=1472464" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-1472464.jpg" alt="复合材料拉挤成型工艺视频 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料拉挤成型工艺视频</span><span class="n">7 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=1472455" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-1472455.jpg" alt="复合材料缠绕成型工艺视频 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料缠绕成型工艺视频</span><span class="n">7 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5112337" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5112337.jpg" alt="碳纤维编织技术 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">碳纤维编织技术</span><span class="n">5 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=822914" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-822914.jpg" alt="复合材料制造视频 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料制造视频<span class="tag">系列</span></span><span class="n">5 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=822910" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-822910.jpg" alt="复合材料-工艺专题 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料-工艺专题<span class="tag">系列</span></span><span class="n">1 集</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cat reveal">
+    <div class="cat-head">
+      <span class="num">02</span>
+      <h3>设计仿真与软件</h3>
+      <span class="meta">7 个集合 · 49 支视频</span>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=1423847" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-1423847.jpg" alt="基于 CATIA V5 的复合材料有限元分析 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">基于 CATIA V5 的复合材料有限元分析</span><span class="n">28 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=1423964" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-1423964.jpg" alt="PAM-RTM 软件仿真【转载】 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">PAM-RTM 软件仿真【转载】</span><span class="n">8 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5004935" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5004935.jpg" alt="复合材料 CPD 设计模块 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料 CPD 设计模块</span><span class="n">4 讲</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=1190033" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-1190033.jpg" alt="ESAComp 复合材料结构分析 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">ESAComp 复合材料结构分析</span><span class="n">4 讲</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=4957480" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-4957480.jpg" alt="PAM-RTM 软件仿真【自制】 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">PAM-RTM 软件仿真【自制】</span><span class="n">2 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=1423836" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-1423836.jpg" alt="PAM-Form 软件仿真【转载】 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">PAM-Form 软件仿真【转载】</span><span class="n">2 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=822915" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-822915.jpg" alt="复合材料铺层设计 CPD 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料铺层设计 CPD<span class="tag">系列</span></span><span class="n">1 集</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cat reveal">
+    <div class="cat-head">
+      <span class="num">03</span>
+      <h3>适航与质量</h3>
+      <span class="meta">3 个合集 · 35 支视频</span>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=8399534" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-8399534.jpg" alt="Nadcap_AC7118 复合材料审核培训 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">Nadcap_AC7118 复合材料审核培训</span><span class="n">20 讲</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=2032149" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-2032149.jpg" alt="复合材料适航基础 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料适航基础</span><span class="n">9 讲</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=7720722" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-7720722.jpg" alt="航空复合材料制造规范基础培训 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">航空复合材料制造规范基础培训</span><span class="n">6 集</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cat reveal">
+    <div class="cat-head">
+      <span class="num">04</span>
+      <h3>结构与案例</h3>
+      <span class="meta">4 个集合 · 21 支视频</span>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=8602726" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-8602726.jpg" alt="复合材料结构工程 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料结构工程</span><span class="n">9 讲</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=3786726" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-3786726.jpg" alt="复合材料结构工艺分析 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料结构工艺分析<span class="tag">系列</span></span><span class="n">8 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5013451" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5013451.jpg" alt="先进复材制造工厂参观 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">先进复材制造工厂参观</span><span class="n">3 站</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=822911" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-822911.jpg" alt="复合材料-结构设计与试验专题 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料-结构设计与试验专题<span class="tag">系列</span></span><span class="n">1 集</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cat reveal">
+    <div class="cat-head">
+      <span class="num">05</span>
+      <h3>前沿与行业</h3>
+      <span class="meta">5 个合集 · 28 支视频</span>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=5058501" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-5058501.jpg" alt="EVTOL 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">EVTOL</span><span class="n">14 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=7781230" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-7781230.jpg" alt="复材网络研讨会 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复材网络研讨会</span><span class="n">9 期</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=4965445" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-4965445.jpg" alt="行业工作岗位介绍及学习路径 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">行业工作岗位介绍及学习路径</span><span class="n">2 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=8373177" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-8373177.jpg" alt="IMA 复材专属 AI 知识库 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">IMA 复材专属 AI 知识库</span><span class="n">2 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=2809081" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-2809081.jpg" alt="复合材料供应商 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料供应商</span><span class="n">1 集</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cat reveal">
+    <div class="cat-head">
+      <span class="num">06</span>
+      <h3>转载与专题</h3>
+      <span class="meta">4 个集合 · 10 支视频</span>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=822913" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-822913.jpg" alt="复合材料讲座视频转载 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料讲座视频转载<span class="tag">系列</span></span><span class="n">6 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=4608804" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-4608804.jpg" alt="NPTEL 复合材料 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">NPTEL 复合材料<span class="tag">系列</span></span><span class="n">2 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/collectiondetail?sid=4826761" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-4826761.jpg" alt="TIM MCAMIS 高性能碳纤维复合材料 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">TIM MCAMIS 高性能碳纤维复合材料</span><span class="n">1 集</span></span>
+      </a>
+      <a class="cat-item" href="https://space.bilibili.com/440879274/channel/seriesdetail?sid=822912" target="_blank" rel="noopener">
+        <span class="thumb"><img src="./images/bili-cov-822912.jpg" alt="复合材料-材料专题 封面" loading="lazy"></span>
+        <span class="body"><span class="nm">复合材料-材料专题<span class="tag">系列</span></span><span class="n">1 集</span></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 学习路线 -->
+  <div class="section-title reveal" id="route">
+    <h2>学习路线</h2>
+    <p>不知道从哪开始？按目标挑一条走</p>
+  </div>
+
+  <div class="map-grid">
+    <div class="map-col reveal">
+      <h3><span class="bar"></span>零基础入门</h3>
+      <p class="sub">先把结构和原理看明白</p>
+      <ul>
+        <li><span>复合材料结构工程</span><span class="pill">9 讲</span></li>
+        <li><span>复合材料制造规范基础培训</span><span class="pill">6 集</span></li>
+        <li><span>复合材料自动化技术</span><span class="pill">14 集</span></li>
+      </ul>
+    </div>
+
+    <div class="map-col reveal d-1">
+      <h3><span class="bar"></span>做工艺 / 上产线</h3>
+      <p class="sub">从成型到装备，跟着实拍学</p>
+      <ul>
+        <li><span>先进复合材料热压罐成型工艺</span><span class="pill">8 集</span></li>
+        <li><span>拉挤 / 缠绕 / 编织</span><span class="pill">19 集</span></li>
+        <li><span>胶接工艺课程</span><span class="pill">31 讲</span></li>
+      </ul>
+    </div>
+
+    <div class="map-col reveal d-2">
+      <h3><span class="bar"></span>做设计 / 跑仿真</h3>
+      <p class="sub">铺层、有限元、工艺仿真</p>
+      <ul>
+        <li><span>复合材料 CPD 设计模块</span><span class="pill">4 讲</span></li>
+        <li><span>基于 CATIA V5 的复合材料有限元分析</span><span class="pill">28 集</span></li>
+        <li><span>PAM-RTM / PAM-Form 仿真</span><span class="pill">12 集</span></li>
+      </ul>
+    </div>
+
+    <div class="map-col reveal">
+      <h3><span class="bar"></span>走适航 / 做质量</h3>
+      <p class="sub">符合性、审核、验收</p>
+      <ul>
+        <li><span>复合材料适航基础</span><span class="pill">9 讲</span></li>
+        <li><span>Nadcap_AC7118 复合材料审核培训</span><span class="pill">20 讲</span></li>
+        <li><span>复合材料结构工艺分析（A350 等）</span><span class="pill">8 集</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 热门视频 -->
+  <div class="section-title reveal" id="hot">
+    <h2>热门视频</h2>
+    <p>播放量最高的 10 个 · 第一次来可以先看这些</p>
+  </div>
+
+  <div class="rank-list reveal">
+    <a class="rank-row" href="https://www.bilibili.com/video/BV15i4y1u7vq" target="_blank" rel="noopener">
+      <span class="idx">01</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-1-cailiao.png" alt="复合材料知识分享-材料专题" loading="lazy"></span>
+      <span class="t">复合材料知识分享-材料专题</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>39,077</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV145411b7hD" target="_blank" rel="noopener">
+      <span class="idx">02</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-2-gongyi.png" alt="复合材料知识分享-工艺专题" loading="lazy"></span>
+      <span class="t">复合材料知识分享-工艺专题</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>27,655</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV1hk4y117FT" target="_blank" rel="noopener">
+      <span class="idx">03</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-3-cpd.png" alt="CATIA-CPD 视频" loading="lazy"></span>
+      <span class="t">CATIA-CPD 视频</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>22,352</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV12p4y1a7jx" target="_blank" rel="noopener">
+      <span class="idx">04</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-4-cpdmod.png" alt="复合材料知识分享-CPD 模块设计" loading="lazy"></span>
+      <span class="t">复合材料知识分享-CPD 模块设计</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>12,775</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV1bnZqYTETd" target="_blank" rel="noopener">
+      <span class="idx">05</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-5-lungu.jpg" alt="编织碳纤维轮毂" loading="lazy"></span>
+      <span class="t">Action Composites 编织碳纤维轮毂</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>10,638</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV1eK411N7Sk" target="_blank" rel="noopener">
+      <span class="idx">06</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-6-nptel.png" alt="NPTEL 复合材料课程" loading="lazy"></span>
+      <span class="t">NPTEL 复合材料课程</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>9,796</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV18D4y1d7jE" target="_blank" rel="noopener">
+      <span class="idx">07</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-7-dichengben.jpg" alt="复材飞机低成本工艺制造" loading="lazy"></span>
+      <span class="t">复合材料飞机低成本工艺制造视频</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>6,477</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV1mp4y1e78V" target="_blank" rel="noopener">
+      <span class="idx">08</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-8-sheji.png" alt="复合材料知识分享-设计/试验专题" loading="lazy"></span>
+      <span class="t">复合材料知识分享-设计/试验专题</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>6,356</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV1vy4y1C7Jb" target="_blank" rel="noopener">
+      <span class="idx">09</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-9-nptel2.png" alt="NPTEL 聚合物基复合材料加工与制造" loading="lazy"></span>
+      <span class="t">NPTEL-聚合物基复合材料加工与制造课程</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>5,039</span>
+    </a>
+    <a class="rank-row" href="https://www.bilibili.com/video/BV1vb4y1e7uy" target="_blank" rel="noopener">
+      <span class="idx">10</span>
+      <span class="thumb-sm"><img src="./images/bili-hot-10-chaopao.jpg" alt="碳纤维超跑制造" loading="lazy"></span>
+      <span class="t">碳纤维超跑制造视频</span>
+      <span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>3,971</span>
+    </a>
+  </div>
+
+  <!-- 返回首页 -->
+  <div class="back-cta reveal">
+    <a class="subentry" href="./index.html">
+      <div class="txt">
+        <h3>回到首页 · 三大板块导航</h3>
+        <p>公众号、B站、AI 知识库三个入口，以及功能对比与场景引导</p>
+      </div>
+      <span class="arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </span>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>迷斯张的复材小站 · B站内容索引</strong>
+    <p>合集与视频都在 B 站持续更新，点击任意条目即可观看原文视频。</p>
+    <div class="links">
+      公众号 · 复材小站 &nbsp;|&nbsp; B站 · 迷斯张的复材小站 &nbsp;|&nbsp; IMA · 复材小站专属AI知识库
+    </div>
+
+    <div class="beian">
+      <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery" rel="noreferrer" target="_blank">粤ICP备2026174197号-1</a>
+      <span class="sep">|</span>
+      <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44010602017776" rel="noreferrer" target="_blank">
+        <img src="./images/beian.png" alt="公安备案" width="22" height="24">粤公网安备44010602017776号
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

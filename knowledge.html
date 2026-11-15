@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复材知识库 · 标准 / 手册 / 文献，问一句就有答案</title>
+<style>
+  :root{
+    --bg-body:#f8f9fa; --bg-card:#fff;
+    --text-main:#111827; --text-muted:#4b5563; --text-dim:#9ca3af;
+    --line:rgba(0,0,0,.06); --c-green:#059669; --c-pink:#e11d48;
+    --c-blue:#2563eb; --c-blue-soft:#eff5ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB",sans-serif;
+    background-color:var(--bg-body);color:var(--text-main);-webkit-font-smoothing:antialiased;
+    line-height:1.6;overflow-x:hidden}
+  a{color:inherit}
+  .bg-grid{position:fixed;inset:0;z-index:-2;background-size:48px 48px;
+    background-image:linear-gradient(to right,rgba(0,0,0,.035) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(0,0,0,.035) 1px,transparent 1px);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+  .bg-glow{position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:100vw;height:60vh;z-index:-1;
+    background:radial-gradient(circle,rgba(96,165,250,.14) 0%,rgba(37,99,235,.07) 40%,transparent 70%);
+    filter:blur(100px);pointer-events:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(248,249,250,.8);
+    backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;gap:18px}
+  .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;
+    letter-spacing:-.02em;text-decoration:none;color:var(--text-main)}
+  .brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--text-main),#374151);
+    border-radius:10px;display:grid;place-items:center;color:#fff}
+  .brand-icon svg{width:17px;height:17px}
+  .nav-right{display:flex;align-items:center;gap:28px}
+  .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+  .nav-links a{font-size:15px;font-weight:600;color:var(--text-muted);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--c-blue)}
+  .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;
+    text-decoration:none;color:var(--text-main);background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
+  .back:hover{border-color:var(--c-blue);color:var(--c-blue)}
+  .back svg{width:14px;height:14px}
+  @media(max-width:900px){.nav-links{display:none}}
+  .hero{padding:84px 0 18px}
+  .crumb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--text-muted);margin-bottom:20px}
+  .crumb a{color:var(--text-dim);text-decoration:none}
+  .crumb a:hover{color:var(--c-blue)}
+  .crumb i{font-style:normal;color:var(--text-dim)}
+  .hero h1{font-size:clamp(34px,4.8vw,52px);font-weight:800;letter-spacing:-.04em;
+    line-height:1.16;margin-bottom:16px}
+  .hero h1 .accent{color:var(--c-blue)}
+  .hero p{font-size:clamp(15.5px,1.8vw,18px);color:var(--text-muted);max-width:880px;line-height:1.75}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+  .stat .v{font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--c-blue);
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat .l{font-size:12.5px;font-weight:600;margin-top:4px}
+  .stat .s{font-size:11px;color:var(--text-dim);line-height:1.5}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;margin:60px 0 20px;scroll-margin-top:100px}
+  .section-title h2{font-size:23px;font-weight:800;letter-spacing:-.02em}
+  .section-title p{font-size:13.5px;color:var(--text-muted)}
+  .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--c-blue);
+    border-radius:12px;padding:15px 19px;font-size:13.5px;color:var(--text-muted);
+    line-height:1.8;margin-bottom:16px}
+  .note strong{color:var(--text-main)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:var(--text-muted);
+    text-decoration:none;transition:all .2s}
+  .chip:hover{border-color:var(--c-blue);color:var(--c-blue);transform:translateY(-2px);
+    box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;
+    border:1px solid var(--line);border-radius:13px;padding:11px 14px;margin-bottom:18px}
+  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:var(--bg-body);
+    border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  .search svg{width:15px;height:15px;color:var(--text-dim);flex:none}
+  .search input{border:none;outline:none;background:transparent;font-size:13.5px;
+    color:var(--text-main);width:100%;font-family:inherit}
+  .btn{font-size:12.5px;font-weight:700;color:var(--text-muted);background:#fff;
+    border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;
+    font-family:inherit;transition:all .2s;white-space:nowrap}
+  .btn:hover{border-color:var(--c-blue);color:var(--c-blue)}
+  .hint{font-size:12px;color:var(--text-dim);margin-left:auto;font-variant-numeric:tabular-nums}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;
+    scroll-margin-top:100px;transition:border-color .3s,box-shadow .3s,transform .3s,opacity .25s}
+  .card:hover{border-color:rgba(37,99,235,.32);transform:translateY(-3px);
+    box-shadow:0 24px 46px -32px rgba(37,99,235,.65)}
+  .card{position:relative}
+  .card::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;border-radius:3px;
+    background:linear-gradient(180deg,rgba(37,99,235,.55),rgba(37,99,235,.06));opacity:.55;transition:opacity .3s}
+  .card:hover::before{opacity:1}
+  .card-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:var(--c-blue-soft);color:var(--c-blue);margin-bottom:10px;transition:background .25s,color .25s}
+  .card:hover .card-ico{background:var(--c-blue);color:#fff}
+  .card-ico svg{width:18px;height:18px}
+  .cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:860px){.cross-grid{grid-template-columns:1fr}}
+  .cross{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:18px 22px;text-decoration:none;color:inherit;
+    transition:transform .3s,border-color .3s,box-shadow .3s}
+  .cross:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.35);
+    box-shadow:0 20px 36px -26px rgba(0,0,0,.35)}
+  .cross-dot{flex:none;width:9px;height:9px;border-radius:50%}
+  .cross-txt{flex:1;min-width:0}
+  .cross-txt b{display:block;font-size:15px;font-weight:700;margin-bottom:3px}
+  .cross-txt i{font-style:normal;font-size:12.5px;color:var(--text-dim)}
+  .cross .arw{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--c-blue-soft);color:var(--c-blue)}
+  .cross .arw svg{width:15px;height:15px}
+  .card.dim{opacity:.28}
+  .card-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+  .card-no{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:rgba(37,99,235,.55);
+    font-variant-numeric:tabular-nums}
+  .card h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+  .card-desc{font-size:12.5px;color:var(--text-dim);line-height:1.65;margin-bottom:12px;
+    padding-bottom:11px;border-bottom:1px dashed var(--line)}
+  .subs{list-style:none}
+  .sub{padding:9px 0;border-bottom:1px dashed var(--line)}
+  .sub:last-child{border-bottom:none}
+  .sub-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sn{font-size:13.5px;font-weight:600;line-height:1.5;flex:1;min-width:0;word-break:break-word}
+  .brief{font-size:11.5px;color:var(--text-dim);line-height:1.6;margin:3px 0 0 11px;
+    padding-left:10px;border-left:1px dashed rgba(37,99,235,.2)}
+  .sub3{margin:7px 0 2px 14px;padding-left:11px;border-left:1px dashed rgba(37,99,235,.18)}
+  .g{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted);
+    padding:3px 0;line-height:1.5}
+  .sub3 .brief{margin-left:0;padding-left:9px;font-size:11px}
+  .sub4{display:grid;gap:2px;margin:4px 0 6px 10px;padding-left:9px;
+    border-left:1px dashed rgba(37,99,235,.14)}
+  .g4{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:10.5px;color:var(--text-dim)}
+  .g4n{font-weight:600;color:var(--text-muted)}
+  .g4 .brief{margin:0;padding:0;border:none;font-size:10.5px;flex-basis:100%}
+  .back-cta{margin-top:56px}
+  .subentry{display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff;
+    border:1px solid var(--line);border-radius:18px;padding:24px 30px;text-decoration:none;color:inherit;
+    transition:transform .3s,border-color .3s,box-shadow .3s;border-left:3px solid var(--c-blue)}
+  .subentry:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.35);
+    box-shadow:0 20px 36px -26px rgba(0,0,0,.35)}
+  .subentry .txt h3{font-size:16px;font-weight:700;margin-bottom:5px}
+  .subentry .txt p{font-size:13px;color:var(--text-muted)}
+  .subentry .arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:var(--c-blue-soft);color:var(--c-blue)}
+  .subentry .arrow svg{width:17px;height:17px}
+  footer{border-top:1px solid var(--line);margin-top:72px;padding:40px 0;text-align:center;
+    font-size:13px;color:var(--text-muted)}
+  footer strong{display:block;color:var(--text-main);font-size:15px;margin-bottom:8px;font-weight:700}
+  footer .links{margin-top:12px;color:var(--text-dim);font-size:12.5px}
+  .beian{margin-top:12px;font-size:12px;color:var(--text-dim);display:flex;
+    align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+  .beian .sep{opacity:.45}
+  .beian a{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none}
+  .beian img{width:20px;height:22px;display:block}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* 怎么用：典型提问场景 */
+  .scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:860px){.scenes{grid-template-columns:1fr}}
+  .scene{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+    border-top:3px solid var(--sc,#2563eb);transition:transform .3s,box-shadow .3s}
+  .scene:hover{transform:translateY(-3px);box-shadow:0 20px 40px -30px rgba(37,99,235,.7)}
+  .scene-hd{display:flex;align-items:baseline;gap:11px;margin-bottom:9px;flex-wrap:wrap}
+  .scene-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--sc,#2563eb);flex:none}
+  .scene h4{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .scene-src{font-size:11.5px;color:var(--text-dim);line-height:1.65;margin-bottom:11px}
+  .scene-src b{color:var(--text-muted);font-weight:700}
+  .q{background:var(--c-blue-soft);border-left:3px solid var(--c-blue);border-radius:0 9px 9px 0;
+    padding:11px 13px;font-size:13px;line-height:1.7;color:#1e3a5f;font-weight:600}
+  .q::before{content:"提问示例";display:block;font-size:10px;font-weight:800;letter-spacing:.1em;
+    color:var(--c-blue);margin-bottom:5px}
+  .how{font-size:12.5px;color:var(--text-muted);line-height:1.75;margin-top:11px}
+  .how b{color:var(--text-main)}
+  .use-tip{margin-top:14px;font-size:12.5px;color:var(--text-muted);background:#fff;
+    border:1px dashed var(--line);border-radius:12px;padding:14px 18px;line-height:1.85}
+  .use-tip strong{color:var(--text-main)}
+
+  /* 加入方式：两步 + 软件图片 */
+  .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  @media(max-width:900px){.join-grid{grid-template-columns:1fr}}
+  .join-steps{display:grid;gap:12px}
+  .jstep{display:flex;gap:16px;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:20px 22px;border-left:3px solid var(--c-blue)}
+  .jno{font-size:22px;font-weight:800;color:rgba(37,99,235,.38);line-height:1;flex:none;
+    font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+  .jstep h4{font-size:15px;font-weight:800;margin-bottom:6px}
+  .jstep p{font-size:12.8px;color:var(--text-muted);line-height:1.8}
+  .jstep b{color:var(--c-blue);font-weight:800}
+  .join-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .join-shots figure{background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:10px;margin:0;overflow:hidden}
+  .join-shots img{width:100%;height:158px;object-fit:contain;background:#f5f7fa;
+    border-radius:9px;display:block}
+  .join-shots figcaption{font-size:11px;color:var(--text-dim);text-align:center;
+    margin-top:8px;line-height:1.5}
+  .shot-note{font-size:11px;color:var(--text-dim);margin-top:9px;line-height:1.6}
+  /* ===== v2 读者版：全宽布局 / 粘性导航 / 卡片折叠 / 图片放大 ===== */
+  .wrap{max-width:min(1560px, 94vw);padding:0 32px}
+  @media (max-width:640px){ .wrap{padding:0 18px} }
+
+  /* 阅读进度 */
+  #prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:210;
+    background:linear-gradient(90deg,#2563eb,#7c3aed,#e11d48);transition:width .08s linear}
+
+  /* Hero */
+  .hero{padding:72px 0 10px}
+  .hero h1{font-size:clamp(34px,3.6vw,56px)}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .btn-primary,.btn-ghost{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;
+    border-radius:12px;padding:13px 22px;text-decoration:none;
+    transition:transform .2s,box-shadow .2s,border-color .2s,color .2s}
+  .btn-primary{background:var(--c-blue);color:#fff;box-shadow:0 16px 30px -18px rgba(37,99,235,.9)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 38px -18px rgba(37,99,235,.95)}
+  .btn-ghost{background:#fff;color:var(--text-main);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--c-blue);color:var(--c-blue);transform:translateY(-2px)}
+  .btn-primary svg,.btn-ghost svg{width:15px;height:15px}
+
+  /* 粘性子导航 */
+  .chips{position:sticky;top:78px;z-index:40;margin:0 0 8px;padding:12px 0;
+    background:rgba(248,249,250,.9);backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+  .chip.on{border-color:var(--c-blue);color:var(--c-blue);background:var(--c-blue-soft)}
+
+  /* 三列卡片 */
+  .cards{grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:1240px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  /* 加入流程：高亮步骤 */
+  .join-steps{display:flex; flex-direction:column; gap:14px; position:relative}
+  .jstep{position:relative; display:flex; gap:16px; padding:18px 20px 18px 18px;
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    border-left:3px solid var(--c-blue);
+    transition:transform .25s, box-shadow .25s, border-color .25s}
+  .jstep:hover{transform:translateY(-2px); box-shadow:0 20px 38px -28px rgba(37,99,235,.75)}
+  .jstep .jno{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    font-size:15px; font-weight:800; color:#fff; letter-spacing:0;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    box-shadow:0 8px 18px -10px rgba(37,99,235,.9)}
+  .jstep .jbody{flex:1; min-width:0}
+  .jstep h4{font-size:15px; font-weight:800; letter-spacing:-.01em; margin-bottom:6px}
+  .jstep p{font-size:13px; color:var(--text-muted); line-height:1.75}
+  .jstep p b.hl{color:#1e40af; background:rgba(37,99,235,.12); border-radius:5px;
+    padding:1px 6px; font-variant-numeric:tabular-nums}
+  .jhint{display:inline-block; margin-top:9px; font-size:11.5px; font-weight:700;
+    color:var(--c-blue); background:var(--c-blue-soft); border-radius:7px; padding:4px 9px}
+  .jhint-money{color:#b45309; background:rgba(245,158,11,.14)}
+  .jstep:not(:last-child)::after{content:""; position:absolute; left:34px; bottom:-14px; width:2px; height:14px;
+    background:linear-gradient(180deg, rgba(37,99,235,.45), rgba(37,99,235,.08))}
+  /* 等高的分类卡 */
+  .cards{align-items:stretch}
+  .card{display:flex;flex-direction:column;height:100%}
+  .card .subs{flex:1 1 auto}
+  .subs.clipped{max-height:336px}
+
+  /* 场景卡：分类标签与关键词高亮 */
+  .cat-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;line-height:1.5;
+    border-radius:6px;padding:1px 7px;margin-right:6px;border:1px solid transparent;vertical-align:1px}
+  mark.k{background:linear-gradient(180deg,transparent 56%,rgba(37,99,235,.2) 56%);color:inherit;
+    font-weight:800;padding:0 1px;border-radius:3px}
+  .scene .q mark.k{background:linear-gradient(180deg,transparent 56%,rgba(37,99,235,.28) 56%)}
+  @media (max-width:820px){ .cards{grid-template-columns:1fr} }
+  .card{padding:24px 26px;scroll-margin-top:168px}
+  .card:hover{transform:translateY(-4px)}
+
+  /* 卡片内折叠 */
+  .subs{overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1)}
+  .subs.clipped{max-height:300px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);
+    mask-image:linear-gradient(180deg,#000 72%,transparent)}
+  .more{display:block;width:100%;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--c-blue);
+    background:var(--c-blue-soft);border:none;border-radius:9px;padding:9px 12px;cursor:pointer;
+    font-family:inherit;transition:background .2s}
+  .more:hover{background:rgba(37,99,235,.16)}
+
+  /* 场景三列 */
+  .scenes{grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:1240px){ .scenes{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:820px){ .scenes{grid-template-columns:1fr} }
+
+  /* 图片：hover 放大预览 + 点击灯箱 */
+  .zoomable{cursor:zoom-in;transition:box-shadow .25s}
+  #peek{position:fixed;z-index:240;pointer-events:none;opacity:0;transform:scale(.94);
+    transition:opacity .18s,transform .18s;border-radius:14px;overflow:hidden;
+    box-shadow:0 34px 70px -24px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.6);background:#fff}
+  #peek.on{opacity:1;transform:none}
+  #peek img{display:block;max-width:min(46vw,560px);max-height:62vh;width:auto;height:auto}
+  #zoom{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:5vh 4vw;
+    background:rgba(15,23,42,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #zoom.on{display:grid}
+  #zoom img{max-width:92vw;max-height:82vh;border-radius:14px;background:#fff;
+    box-shadow:0 44px 90px -30px rgba(0,0,0,.65);transform:scale(.97);transition:transform .22s}
+  #zoom.on img{transform:scale(1)}
+  #zoom .zcap{position:absolute;left:0;right:0;bottom:2.6vh;text-align:center;
+    font-size:13px;color:#e5e7eb;padding:0 24px}
+  #zoom .zhint{position:absolute;right:22px;top:18px;font-size:12px;color:#cbd5e1}
+
+  /* 回到顶部 */
+  #gotop{position:fixed;right:26px;bottom:26px;z-index:150;width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--c-blue);
+    box-shadow:0 16px 32px -20px rgba(0,0,0,.6);cursor:pointer;opacity:0;pointer-events:none;
+    transform:translateY(10px);transition:opacity .25s,transform .25s,border-color .2s}
+  #gotop.on{opacity:1;pointer-events:auto;transform:none}
+  #gotop:hover{border-color:var(--c-blue)}
+  #gotop svg{width:18px;height:18px}
+
+  /* 加入方式图片墙 */
+  .join-shots{grid-template-columns:repeat(2,1fr);gap:14px}
+  @media (max-width:820px){ .join-shots{grid-template-columns:1fr} }
+
+  @media (max-width:820px){
+    .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;top:64px;padding:10px 0;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:none}
+    .card{scroll-margin-top:146px}
+    .hero h1 br{display:none}
+    .hero-cta .btn-primary,.hero-cta .btn-ghost{flex:1;justify-content:center}
+  }  /* 加入流程图片：与步骤一一对应 */
+  .join-shots{display:flex; flex-direction:column; gap:18px}
+  .shot-g{position:relative; background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:16px 16px 12px; border-top:3px solid var(--c-blue)}
+  .shot-g:nth-child(2){border-top-color:#f59e0b}
+  .shot-g .fs{position:absolute; right:16px; top:-13px; font-size:11px; font-weight:800; color:#fff;
+    background:var(--c-blue); border-radius:999px; padding:3px 11px;
+    box-shadow:0 10px 20px -14px rgba(37,99,235,.95)}
+  .shot-g:nth-child(2) .fs{background:#f59e0b; box-shadow:0 10px 20px -14px rgba(245,158,11,.95)}
+  .shot-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .join-shots figure{margin:0}
+  .join-shots img{width:100%; max-width:100%; height:auto; display:block; border-radius:10px}
+  .join-shots figcaption{font-size:11.5px; color:var(--text-dim); margin-top:9px; line-height:1.5}
+  @media (max-width:820px){ .shot-2{grid-template-columns:1fr} }
+  /* 加入流程：步骤与图片逐行对齐 */
+  .join-grid{display:flex; flex-direction:column; gap:26px}
+  .jrow{display:grid; grid-template-columns:1.02fr 1fr; gap:22px; align-items:stretch}
+  @media (max-width:1000px){ .jrow{grid-template-columns:1fr; gap:12px} }
+  .jrow .jstep{height:100%; margin:0}
+  .jrow .shot-g{height:100%; display:flex; flex-direction:column; justify-content:center;
+    padding:14px 14px 10px; margin:0}
+  .jrow .shot-g figure{display:block; text-align:center}
+  .jrow .shot-g img{display:block; flex:none; width:auto; height:auto; max-width:100%;
+    max-height:200px; margin:0 auto; object-fit:contain}
+  .jrow .shot-2 img{max-height:140px}
+  .jrow .shot-2 figcaption{text-align:center}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+
+<header class="nav"><div class="wrap nav-inner">
+  <a href="./index.html" class="brand">
+    <span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
+    复材小站
+  </a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#albums">里面有什么</a></li>
+      <li><a href="#use">能问什么</a></li>
+      <li><a href="#join">怎么加入</a></li>
+      <li><a href="#other">其他板块</a></li>
+    </ul>
+    <a class="back" href="./index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      返回首页
+    </a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <div class="crumb"><a href="./index.html">首页</a><i>/</i><span>复材知识库</span></div>
+    <h1>复材知识库<span class="accent"><br>问一句就有答案</span></h1>
+    <p>标准、手册、教材、数据表、文献、供应商档案都在里面，按「选材 → 设计 → 制造 → 检测 → 适航 → 维修 → 学习 → 供应商」排好。想找资料就按分类翻，想直接要结论就问——答案会带原文页码，点开就能核对。</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#join">申请加入知识库
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn-ghost" href="#albums">看看里面有什么
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </div>
+    
+  </section>
+
+  <div class="section-title reveal" id="albums">
+    <h2>里面有什么</h2>
+  </div>
+
+  <div class="chips reveal"><a class="chip" href="#c1">1-选材</a><a class="chip" href="#c2">2-设计</a><a class="chip" href="#c3">3-制造</a><a class="chip" href="#c4">4-试验与检测</a><a class="chip" href="#c5">5-适航认证</a><a class="chip" href="#c6">6-维修与修理</a><a class="chip" href="#c7">7-学习资源</a><a class="chip" href="#c8">8-供应商信息</a><a class="chip" href="#c9">9-复合材料知识分享</a></div>
+
+  
+
+  <div class="cards"><article class="card reveal" id="c1" data-name="1-选材">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><span class="card-no">01</span><h3>1-选材</h3></div>
+  </div>
+  <div class="card-desc">碳纤维 / 预浸料 / 胶粘剂 / 织物 / 芯材的产品数据表与选型手册</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">光威材料</span></div><div class="brief">光威复材的碳纤维产品资料</div></li><li class="sub"><div class="sub-hd"><span class="sn">ASM材料手册</span></div><div class="brief">ASM Handbook 复合材料分册</div></li><li class="sub"><div class="sub-hd"><span class="sn">航空材料手册</span></div><div class="brief">国内航空材料选用手册各分卷</div></li><li class="sub"><div class="sub-hd"><span class="sn">选型指南与手册</span></div><div class="brief">材料选用流程、对比矩阵与术语标准</div></li><li class="sub"><div class="sub-hd"><span class="sn">工装材料</span></div><div class="brief">模具、脱模剂与真空袋辅材</div></li><li class="sub"><div class="sub-hd"><span class="sn">热塑性复合材料</span></div><div class="brief">PEEK / PPS / PEI 基预浸料与成型</div></li><li class="sub"><div class="sub-hd"><span class="sn">液体成型树脂</span></div><div class="brief">RTM / VARI / RFI 用树脂体系</div></li><li class="sub"><div class="sub-hd"><span class="sn">芯材（蜂窝/泡沫）</span></div><div class="brief">蜂窝与泡沫两大类芯材</div><div class="sub3"><div class="g"><span class="gn">蜂窝芯材</span></div><div class="brief">蜂窝芯材规格与性能数据</div><div class="g"><span class="gn">泡沫芯材</span></div><div class="brief">PMI 泡沫与轻木芯材</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">织物与增强材料</span></div><div class="brief">玻纤 / 碳纤 / 芳纶织物数据表</div></li><li class="sub"><div class="sub-hd"><span class="sn">结构胶粘剂</span></div><div class="brief">结构胶膜、发泡胶与表面处理方案</div></li><li class="sub"><div class="sub-hd"><span class="sn">预浸料</span></div><div class="brief">环氧 / 双马 / 聚酰亚胺预浸料数据表</div></li><li class="sub"><div class="sub-hd"><span class="sn">碳纤维丝束</span></div><div class="brief">碳纤维原丝规格与性能数据</div></li></ul>
+</article><article class="card reveal" id="c2" data-name="2-设计">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="M18 13 16.5 5.5 2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span class="card-no">02</span><h3>2-设计</h3></div>
+  </div>
+  <div class="card-desc">结构设计标准、飞机设计手册、结构力学与 CAE 仿真资料</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">01-设计标准与规范</span></div><div class="brief">结构设计相关航标与规范，分 4 类</div><div class="sub3"><div class="g"><span class="gn">研制管理</span></div><div class="brief">型号研制管理类文件</div><div class="g"><span class="gn">数字化设计与制图</span></div><div class="brief">数字化设计与制图标准</div><div class="g"><span class="gn">复合材料设计</span></div><div class="brief">军机 / 民机复材结构设计指南</div><div class="g"><span class="gn">飞机结构与系统设计</span></div><div class="brief">舱门、地板、气动外缘等要求</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">02-设计手册与教材</span></div><div class="brief">设计手册与教材，按 9 类归档</div><div class="sub3"><div class="g"><span class="gn">01-飞机设计手册</span></div><div class="brief">《飞机设计手册》各分册</div><div class="g"><span class="gn">02-MIL-HDBK-17系列</span></div><div class="brief">美军标复合材料手册 CMH-17</div><div class="g"><span class="gn">03-复合材料基础教材</span></div><div class="brief">聚合物基复材等基础教材</div><div class="g"><span class="gn">04-飞机结构设计</span></div><div class="brief">北航飞机结构设计讲义</div><div class="g"><span class="gn">05-复合材料制造工艺</span></div><div class="brief">制造工艺相关教材</div><div class="g"><span class="gn">06-先进复合材料专题</span></div><div class="brief">先进复材专题资料</div><div class="g"><span class="gn">07-机械设计手册</span></div><div class="brief">机械设计工具书</div><div class="g"><span class="gn">08-直升机设计</span></div><div class="brief">直升机结构设计资料</div><div class="g"><span class="gn">09-其他工具书</span></div><div class="brief">其他设计工具书</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">03-结构力学与强度分析</span></div><div class="brief">层合板力学、失效分析与优化设计</div></li><li class="sub"><div class="sub-hd"><span class="sn">04-连接设计</span></div><div class="brief">机械连接与胶接设计</div></li><li class="sub"><div class="sub-hd"><span class="sn">05-损伤容限与耐久性设计</span></div><div class="brief">冲击损伤、疲劳与耐久性</div></li><li class="sub"><div class="sub-hd"><span class="sn">06-结构健康监测</span></div><div class="brief">SHM 技术与损伤检测</div></li><li class="sub"><div class="sub-hd"><span class="sn">07-数字化设计</span></div><div class="brief">数字孪生与参数化设计</div></li><li class="sub"><div class="sub-hd"><span class="sn">08-CAE分析</span></div><div class="brief">HyperWorks 等有限元教程</div></li><li class="sub"><div class="sub-hd"><span class="sn">09-典型部件设计</span></div><div class="brief">直升机、无人机等部件案例</div></li></ul>
+</article><article class="card reveal" id="c3" data-name="3-制造">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="card-no">03</span><h3>3-制造</h3></div>
+  </div>
+  <div class="card-desc">工艺标准、航空制造工程手册、成型工艺与软件教程</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">01-制造工艺标准</span></div><div class="brief">工艺规范、辅料标准与国标，分 3 类</div><div class="sub3"><div class="g"><span class="gn">数字化制造标准</span></div><div class="brief">数字化制造相关标准</div><div class="g"><span class="gn">飞机装配工艺标准</span></div><div class="brief">飞机装配工艺标准</div><div class="g"><span class="gn">复合材料成型工艺标准</span></div><div class="brief">真空袋、透气毡、密封胶条等 HB 规范</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">02-航空制造工程手册</span></div><div class="brief">《航空制造工程手册》全套分册</div></li><li class="sub"><div class="sub-hd"><span class="sn">03-复合材料成型工艺</span></div><div class="brief">热压罐、RTM、缠绕等工艺书籍与课件</div><div class="sub3"><div class="g"><span class="gn">复合材料工艺工程师必看：从设计到生产的全流程详解</span></div><div class="brief">从设计到生产的流程详解</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">04-装配与连接</span></div><div class="brief">机械连接与胶接装配</div></li><li class="sub"><div class="sub-hd"><span class="sn">05-数字化制造</span></div><div class="brief">自动铺放、数字化装配</div></li><li class="sub"><div class="sub-hd"><span class="sn">06-软件与工具</span></div><div class="brief">铺层设计与工艺仿真软件教程</div><div class="sub3"><div class="g"><span class="gn">Forming</span></div><div class="brief">成型仿真资料</div><div class="g"><span class="gn">CPD</span></div><div class="brief">CATIA 复合材料设计培训</div><div class="g"><span class="gn">Fibersim</span></div><div class="brief">Fibersim 铺层设计</div><div class="g"><span class="gn">PAM-RTM</span></div><div class="brief">PAM-RTM 流动仿真</div></div></li></ul>
+</article><article class="card reveal" id="c4" data-name="4-试验与检测">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6l4 9a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18l4-9V3z"/><path d="M9 3h6"/></svg></span><span class="card-no">04</span><h3>4-试验与检测</h3></div>
+  </div>
+  <div class="card-desc">力学试验方法、无损检测标准与质量控制规范</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">力学试验方法</span></div><div class="brief">拉伸 / 压缩 / 剪切 / 疲劳试验标准</div></li><li class="sub"><div class="sub-hd"><span class="sn">无损检测标准</span></div><div class="brief">超声、X 射线、声振检测标准</div></li><li class="sub"><div class="sub-hd"><span class="sn">质量控制标准</span></div><div class="brief">过程控制与缺陷验收</div></li><li class="sub"><div class="sub-hd"><span class="sn">检测综合教材</span></div><div class="brief">性能测试与表征教材</div></li></ul>
+</article><article class="card reveal" id="c5" data-name="5-适航认证">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="card-no">05</span><h3>5-适航认证</h3></div>
+  </div>
+  <div class="card-desc">FAA / CCAR 规章、Nadcap 审核准则与适航培训资料</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">微信公众号优质文章</span></div><div class="brief">适航实务问答与条文解读</div></li><li class="sub"><div class="sub-hd"><span class="sn">适航书籍</span></div><div class="brief">适航符合性验证专著</div></li><li class="sub"><div class="sub-hd"><span class="sn">适航培训与综合</span></div><div class="brief">培训课件与审定案例</div></li><li class="sub"><div class="sub-hd"><span class="sn">Nadcap审核认证</span></div><div class="brief">AC7118 复材工艺审核准则</div></li><li class="sub"><div class="sub-hd"><span class="sn">CCAR中国民航规章</span></div><div class="brief">CCAR 规章与 AP 审定程序</div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料适航课件</span></div><div class="brief">复材适航专题培训</div></li><li class="sub"><div class="sub-hd"><span class="sn">FAA适航文件</span></div><div class="brief">AC 通告、政策声明与培训，分 3 类</div><div class="sub3"><div class="g"><span class="gn">培训课程与指南</span></div><div class="brief">FAA 培训课件</div><div class="g"><span class="gn">PS政策声明与DOT报告</span></div><div class="brief">政策声明与技术报告</div><div class="g"><span class="gn">AC咨询通告</span></div><div class="brief">AC 20-107B 等咨询通告</div></div></li></ul>
+</article><article class="card reveal" id="c6" data-name="6-维修与修理">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="card-no">06</span><h3>6-维修与修理</h3></div>
+  </div>
+  <div class="card-desc">修理标准、SRM 手册、修理教程与专著</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">修理教材与书籍</span></div><div class="brief">复材修理教材与专著</div></li><li class="sub"><div class="sub-hd"><span class="sn">修理标准与手册</span></div><div class="brief">SRM 与 HB 修理要求</div></li><li class="sub"><div class="sub-hd"><span class="sn">修理教程与案例</span></div><div class="brief">典型损伤修理案例</div></li></ul>
+</article><article class="card reveal" id="c7" data-name="7-学习资源">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="card-no">07</span><h3>7-学习资源</h3></div>
+  </div>
+  <div class="card-desc">451 篇期刊文献、专利、专业书籍与公众号文章</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">专利</span></div><div class="brief">复材相关发明专利</div></li><li class="sub"><div class="sub-hd"><span class="sn">课件与讲义</span></div><div class="brief">北航复材专题课程</div><div class="sub3"><div class="g"><span class="gn">飞机结构设计-复合材料</span></div><div class="brief">国内外应用与 RTM 成型讲义</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">文献期刊</span></div><div class="brief">按 6 个主题归档的学术论文</div><div class="sub3"><div class="g"><span class="gn">工艺</span></div><div class="brief">成型、铺放、液态成型论文</div><div class="g"><span class="gn">综合</span></div><div class="brief">综述与通用设计要求</div><div class="g"><span class="gn">设计</span></div><div class="brief">结构设计与仿真论文</div><div class="g"><span class="gn">适航</span></div><div class="brief">适航符合性验证论文</div><div class="g"><span class="gn">测试</span></div><div class="brief">力学试验与表征论文</div><div class="g"><span class="gn">材料</span></div><div class="brief">材料体系与性能论文</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">专业书籍</span></div><div class="brief">经典教材，按 3 类归档</div><div class="sub3"><div class="g"><span class="gn">01-基础理论与概论</span></div><div class="brief">复材基础理论教材</div><div class="g"><span class="gn">02-金属基复合材料</span></div><div class="brief">金属基复材专著</div><div class="g"><span class="gn">03-高分子与特种材料</span></div><div class="brief">高分子与特种材料</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">公众号文章</span></div><div class="brief">行业一线技术文章，按 5 个专题归档</div><div class="sub3"><div class="g"><span class="gn">先进复合材料技术分析【复材小站】</span></div><div class="brief">复材小站原创技术分析</div><div class="g"><span class="gn">复材专题【航空工作笔记】</span></div><div class="brief">复材基础与工艺笔记</div><div class="g"><span class="gn">无损专题【航空工作笔记】</span></div><div class="brief">无损检测笔记</div><div class="g"><span class="gn">【中译版】先进复合材料讲义汇总典藏版</span></div><div class="brief">讲义汇总中译版</div><div class="g"><span class="gn">【中译版】《复合材料指南》全文典藏版</span></div><div class="brief">复合材料指南中译版</div></div></li></ul>
+</article><article class="card reveal" id="c8" data-name="8-供应商信息">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="card-no">08</span><h3>8-供应商信息</h3></div>
+  </div>
+  <div class="card-desc">351 家供应商档案、宣传单与 1177 家去重总清单</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">供应商介绍</span></div><div class="brief">国内外复材供应商档案</div></li><li class="sub"><div class="sub-hd"><span class="sn">供应商宣传单</span></div><div class="brief">供应商产品宣传册</div></li></ul>
+</article><article class="card reveal" id="c9" data-name="9-复合材料知识分享">
+  <div class="card-hd">
+    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="card-no">09</span><h3>9-复合材料知识分享</h3></div>
+  </div>
+  <div class="card-desc">复材小站原创的工艺、材料、结构设计与入门专题</div>
+  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-结构设计专题资料</span></div><div class="brief">结构设计方法与案例</div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-工艺专题资料</span></div><div class="brief">六种成型工艺专题</div><div class="sub3"><div class="g"><span class="gn">热压罐成型</span></div><div class="brief">热压罐工艺资料</div><div class="g"><span class="gn">VARI成型</span></div><div class="brief">VARI 工艺资料</div><div class="g"><span class="gn">拉挤成型</span></div><div class="brief">拉挤工艺资料</div><div class="g"><span class="gn">手糊成型</span></div><div class="brief">手糊工艺资料</div><div class="g"><span class="gn">喷射成型</span></div><div class="brief">喷射工艺资料</div><div class="g"><span class="gn">RTM成型</span></div><div class="brief">RTM 工艺资料</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-复合材料介绍资料</span></div><div class="brief">复材基础入门</div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-材料专题资料</span></div><div class="brief">增强材料与基体树脂</div><div class="sub3"><div class="g"><span class="gn">增强材料</span></div><div class="brief">碳纤 / 玻纤 / 芳纶</div><div class="sub4"><div class="g4"><span class="g4n">碳纤维</span><span class="g4v">1</span><div class="brief">碳纤维介绍</div></div><div class="g4"><span class="g4n">玻璃纤维</span><span class="g4v">1</span><div class="brief">玻璃纤维介绍</div></div><div class="g4"><span class="g4n">芳纶纤维</span><span class="g4v">1</span><div class="brief">芳纶纤维介绍</div></div></div><div class="g"><span class="gn">基体树脂</span></div><div class="brief">环氧、聚酯、酚醛树脂</div></div></li></ul>
+</article></div>
+
+  <div class="section-title reveal" id="use"><h2>能问什么</h2><p>5 个典型场景 · 都对应库里真实资料，照着问就行</p></div>
+  <div class="scenes">
+    <div class="scene reveal" style="--sc:#2563eb">
+      <div class="scene-hd"><span class="scene-no">场景 01</span><h4>查材料参数与选型</h4></div>
+      <div class="scene-src"><span class="cat-chip" style="color:#2563eb;background:rgba(37,99,235,.10);border-color:rgba(37,99,235,.28)">1-选材</span><b>预浸料 / 织物 / 芯材 / 结构胶粘剂</b> 的产品数据表与选型手册</div>
+      <div class="q">「<mark class="k">HexPly M65</mark> 的固化温度、保温时间和适用期是多少？和 <mark class="k">HexPly F655</mark> 相比耐热性差多少？」</div>
+      <div class="how"><b>怎么用：</b>把「型号 + 参数名」说全，别只问「这个预浸料怎么样」。答案会附数据表页码引用，点开可回原文核对；再追一句「把这两款做成对比表」就能拿到对照表。</div>
+    </div>
+    <div class="scene reveal" style="--sc:#7c3aed">
+      <div class="scene-hd"><span class="scene-no">场景 02</span><h4>查设计公式与手册章节</h4></div>
+      <div class="scene-src"><span class="cat-chip" style="color:#7c3aed;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.28)">2-设计</span><b>结构力学、飞机设计手册、CAE 分析</b> 三类资料交叉命中</div>
+      <div class="q">「<mark class="k">加筋板压缩屈曲</mark>的临界载荷怎么算？库里《复合材料结构力学》和《飞机设计手册》哪几章给了公式和算例？」</div>
+      <div class="how"><b>怎么用：</b>说明构件类型与边界条件，再要求「先给公式，然后按某算例代入数值」。回答里的章节号可直接定位到 PDF 页，适合边算边查。</div>
+    </div>
+    <div class="scene reveal" style="--sc:#059669">
+      <div class="scene-hd"><span class="scene-no">场景 03</span><h4>查标准条款与试验方法</h4></div>
+      <div class="scene-src"><span class="cat-chip" style="color:#059669;background:rgba(5,150,105,.10);border-color:rgba(5,150,105,.28)">3-制造</span><span class="cat-chip" style="color:#0d9488;background:rgba(13,148,136,.10);border-color:rgba(13,148,136,.28)">4-试验与检测</span><b>标准号最准</b>：HB 5481、GB/T 43938.1-2024、GB/T 44323-2024</div>
+      <div class="q">「<mark class="k">GB/T 43938.1-2024</mark> 里薄壁管件拉伸试验的试样尺寸和加载速率是怎么规定的？」</div>
+      <div class="how"><b>怎么用：</b>带上标准号最准，并要求「按条款号列出、注明原文页码」。写工艺卡或检验规程时可直接引用，不必翻标准原文逐页找。</div>
+    </div>
+    <div class="scene reveal" style="--sc:#dc2626">
+      <div class="scene-hd"><span class="scene-no">场景 04</span><h4>查适航符合性与修理方案</h4></div>
+      <div class="scene-src"><span class="cat-chip" style="color:#dc2626;background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.28)">5-适航认证</span><span class="cat-chip" style="color:#db2777;background:rgba(219,39,119,.10);border-color:rgba(219,39,119,.28)">6-维修与修理</span><b>规章 + 条款 + 修理</b> 三线并行</div>
+      <div class="q">「<mark class="k">AC 20-107B</mark> 对复合材料结构损伤容限验证的要求有哪些？<mark class="k">挖补修理</mark>的斜度要求在哪本手册里？」</div>
+      <div class="how"><b>怎么用：</b>把「规章 + 条款主题」一起给，让它列成清单。涉及合规时务必点开引用核对原文措辞，AI 答案用于定位与速读，最终以正式标准文本为准。</div>
+    </div>
+    <div class="scene reveal" style="--sc:#db2777">
+      <div class="scene-hd"><span class="scene-no">场景 05</span><h4>找文献与供应商</h4></div>
+      <div class="scene-src"><span class="cat-chip" style="color:#ca8a04;background:rgba(202,138,4,.10);border-color:rgba(202,138,4,.28)">7-学习资源</span><span class="cat-chip" style="color:#475569;background:rgba(71,85,105,.10);border-color:rgba(71,85,105,.28)">8-供应商信息</span><span class="cat-chip" style="color:#7c3aed;background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.28)">9-知识分享</span><b>文献、供应商、专题</b> 一起找</div>
+      <div class="q">「库里哪些文献讲<mark class="k">热压罐固化制度</mark>？另外帮我列出做<mark class="k">芳纶蜂窝芯材</mark>的国内供应商及联系方式。」</div>
+      <div class="how"><b>怎么用：</b>这类问题是「找资料」而非「要结论」。可加限定「只要 2020 年后的」「按地区分组」，让它把命中文件列成清单并附引用，再逐份打开细读。</div>
+    </div>
+  </div>
+  <div class="use-tip reveal">
+    <strong>三个通用技巧：</strong>① 提问里带上型号 / 标准号 / 工况，越具体越准；② 答案末尾的引用标号可点开回到原始 PDF 与页码，关键数据一定回查；③ 一次问不完就接着追问「展开第 2 点」「生成对比表 / 脑图 / 结构化笔记」，多轮对话会继承前面的上下文。
+  </div>
+
+  <div class="section-title reveal" id="join"><h2>怎么加入</h2><p>三步走：装 ima → 加微信付费申请 → 进库提问 · 图片可悬停放大</p></div>
+  <div class="join-grid">
+      <div class="jrow">
+        <div class="jstep reveal">
+          <span class="jno">1</span>
+          <div class="jbody">
+            <h4>先装 ima：客户端 / 手机 App / 小程序</h4>
+            <p>电脑端到官网 <b>ima.qq.com</b> 下载 Windows 或 macOS 客户端；手机在应用商店搜「ima」安装，微信里也能直接搜「ima知识库」小程序。任选一种即可，登录后手机与电脑数据同步。</p>
+            <span class="jhint">先装好工具，后面才进得去库</span>
+          </div>
+        </div>
+        <div class="shot-g reveal">
+          <span class="fs">对应第 1 步</span>
+          <figure><img src="./images/ima-devices.png" alt="ima 电脑、手机、平板多端同步" loading="eager"><figcaption>装好的样子 · 电脑 / 手机 / 平板三端同步</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="jrow">
+        <div class="jstep reveal">
+          <span class="jno">2</span>
+          <div class="jbody">
+            <h4>加微信，提交付费申请</h4>
+            <p>添加微信 <b class="hl">851338336</b>，备注「新会员申请加入」，说明要加入《复材小站专属 AI 知识库》并提交付费申请，等管理员确认开通。</p>
+            <span class="jhint jhint-money">这一步需要付费，确认开通后再进库</span>
+          </div>
+        </div>
+        <div class="shot-g reveal">
+          <span class="fs">对应第 2 步</span>
+          <figure><img src="./images/ima-join-qr.png" alt="复材小站官方渠道与个人微信二维码" loading="eager"><figcaption>扫码加微信 · 备注「新会员申请加入」并提交付费申请</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="jrow">
+        <div class="jstep reveal">
+          <span class="jno">3</span>
+          <div class="jbody">
+            <h4>进库提问</h4>
+            <p>开通后在 ima 的「知识库」里找到本库，用工程师的语言直接提问：型号、标准号、工况说得越具体，答案越准；回答末尾的引用可点开回到原文 PDF 与页码。</p>
+            <span class="jhint">示例：HexPly M65 的固化温度与保温时间？</span>
+          </div>
+        </div>
+        <div class="shot-g reveal">
+          <span class="fs">对应第 3 步</span>
+          <div class="shot-2">
+            <figure><img src="./images/ima-desktop.png" alt="ima 电脑端首页提问界面" loading="eager"><figcaption>电脑端 · 提问框</figcaption></figure>
+            <figure><img src="./images/ima-mobile.png" alt="ima 手机 App 的知识库与笔记入口" loading="eager"><figcaption>手机端 · 知识库入口</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>    <div class="shot-note reveal">软件界面图片来自公开渠道，仅作操作示意；实际界面以 ima 官方最新版为准。</div>
+
+  <div class="section-title reveal" id="other"><h2>其他板块</h2><p>同一件事，换个载体再找一遍</p></div>
+  <div class="cross-grid reveal">
+    <a class="cross" href="./wechat.html">
+      <span class="cross-dot" style="background:var(--c-green)"></span>
+      <span class="cross-txt"><b>公众号内容</b><i>10 个合集 · 209 篇图文 · 4 条学习路线</i></span>
+      <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </a>
+    <a class="cross" href="./bilibili.html">
+      <span class="cross-dot" style="background:var(--c-pink)"></span>
+      <span class="cross-txt"><b>B站内容</b><i>26 个合集 + 8 个系列 · 244 支视频</i></span>
+      <span class="arw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+    </a>
+  </div>
+  <div class="back-cta reveal">
+    <a class="subentry" href="./index.html">
+      <div class="txt"><h3>回到首页 · 三大板块导航</h3><p>公众号长文、B站实拍视频、AI 知识库三个入口与功能对比</p></div>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+    </a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <strong>复材小站 · 知识库</strong>
+  <p>资料清单与条目数随库持续更新 · 数据截至 2026 年 11 月</p>
+  <div class="links">公众号 · 复材小站 &nbsp;|&nbsp; B站 · 迷斯张的复材小站 &nbsp;|&nbsp; IMA · 复材小站专属AI知识库</div>
+  <div class="beian">
+    <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery" rel="noreferrer" target="_blank">粤ICP备2026174197号-1</a>
+    <span class="sep">|</span>
+    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44010602017776" rel="noreferrer" target="_blank">
+      <img src="./images/beian.png" alt="公安备案" width="22" height="24">粤公网安备44010602017776号</a>
+  </div>
+</div></footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -30px 0px'});
+ els.forEach(function(e){io.observe(e)});})();
+</script>
+
+<script>
+(function () {
+  // 阅读进度条
+  var prog = document.createElement('div');
+  prog.id = 'prog';
+  document.body.appendChild(prog);
+
+  // 回到顶部
+  var gotop = document.createElement('button');
+  gotop.id = 'gotop';
+  gotop.type = 'button';
+  gotop.setAttribute('aria-label', '回到顶部');
+  gotop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(gotop);
+  gotop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // hover 放大预览层 + 点击灯箱
+  var peek = document.createElement('div');
+  peek.id = 'peek';
+  peek.innerHTML = '<img alt="">';
+  document.body.appendChild(peek);
+  var peekImg = peek.querySelector('img');
+
+  var zoom = document.createElement('div');
+  zoom.id = 'zoom';
+  zoom.innerHTML = '<span class="zhint">点击任意处或按 Esc 关闭</span><img alt=""><div class="zcap"></div>';
+  document.body.appendChild(zoom);
+  var zoomImg = zoom.querySelector('img');
+  var zoomCap = zoom.querySelector('.zcap');
+
+  function captionOf(img) {
+    var fig = img.closest('figure');
+    if (fig) {
+      var cap = fig.querySelector('figcaption');
+      if (cap) return cap.textContent.trim();
+    }
+    return img.getAttribute('alt') || '';
+  }
+
+  function placePeek(mx, my) {
+    var w = peek.offsetWidth, h = peek.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = mx + 26, top = my - h / 2;
+    if (left + w > vw - 16) left = mx - w - 26;
+    if (left < 16) left = 16;
+    if (top < 16) top = 16;
+    if (top + h > vh - 16) top = vh - h - 16;
+    peek.style.left = left + 'px';
+    peek.style.top = top + 'px';
+  }
+
+  var hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  document.querySelectorAll('.join-shots img, figure img, .shot img').forEach(function (img) {
+    if (img.closest('.beian')) return;
+    img.classList.add('zoomable');
+
+    if (hoverFine) {
+      img.addEventListener('mouseenter', function (e) {
+        peekImg.src = img.currentSrc || img.src;
+        peek.classList.add('on');
+        placePeek(e.clientX, e.clientY);
+      });
+      img.addEventListener('mousemove', function (e) {
+        if (peek.classList.contains('on')) placePeek(e.clientX, e.clientY);
+      });
+      img.addEventListener('mouseleave', function () {
+        peek.classList.remove('on');
+      });
+    }
+
+    img.addEventListener('click', function (e) {
+      e.preventDefault();
+      peek.classList.remove('on');
+      zoomImg.src = img.currentSrc || img.src;
+      zoomImg.alt = img.alt || '';
+      zoomCap.textContent = captionOf(img);
+      zoom.classList.add('on');
+    });
+  });
+
+  zoom.addEventListener('click', function () { zoom.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') zoom.classList.remove('on');
+  });
+
+  // 滚动联动：进度条 / 回到顶部
+  var doc = document.documentElement;
+  function onScroll() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    prog.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+    gotop.classList.toggle('on', doc.scrollTop > 640);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 卡片目录折叠（按实际高度判断，保证折叠后各分类等高）
+  document.querySelectorAll('.card .subs').forEach(function (ul) {
+    if (ul.scrollHeight <= 360) return;
+    ul.classList.add('clipped');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more';
+    btn.textContent = '展开全部目录';
+    btn.addEventListener('click', function () {
+      var clipped = ul.classList.toggle('clipped');
+      btn.textContent = clipped ? '展开全部目录' : '收起目录';
+    });
+    ul.parentNode.insertBefore(btn, ul.nextSibling);
+  });
+  // 粘性子导航：滚动同步高亮（只高亮最靠上的可见卡片）
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
+  if ('IntersectionObserver' in window && cards.length) {
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) visible.add(en.target.id);
+        else visible.delete(en.target.id);
+      });
+      var current = null;
+      cards.forEach(function (c) { if (!current && visible.has(c.id)) current = c.id; });
+      chips.forEach(function (ch) {
+        ch.classList.toggle('on', current !== null && ch.getAttribute('href') === '#' + current);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    cards.forEach(function (c) { io.observe(c); });
+  }})();
+
+</script>
+</body></html>
