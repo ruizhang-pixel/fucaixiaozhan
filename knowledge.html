@@ -3,357 +3,918 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>复材知识库 · 标准 / 手册 / 文献，问一句就有答案</title>
+<title>AI 知识库 · 带出处的答案 | 复材小站</title>
 <style>
-  :root{
-    --bg-body:#f8f9fa; --bg-card:#fff;
-    --text-main:#111827; --text-muted:#4b5563; --text-dim:#9ca3af;
-    --line:rgba(0,0,0,.06); --c-green:#059669; --c-pink:#e11d48;
-    --c-blue:#2563eb; --c-blue-soft:#eff5ff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB",sans-serif;
-    background-color:var(--bg-body);color:var(--text-main);-webkit-font-smoothing:antialiased;
-    line-height:1.6;overflow-x:hidden}
-  a{color:inherit}
-  .bg-grid{position:fixed;inset:0;z-index:-2;background-size:48px 48px;
-    background-image:linear-gradient(to right,rgba(0,0,0,.035) 1px,transparent 1px),
-      linear-gradient(to bottom,rgba(0,0,0,.035) 1px,transparent 1px);
-    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
-    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
-  .bg-glow{position:fixed;top:-20%;left:50%;transform:translateX(-50%);width:100vw;height:60vh;z-index:-1;
-    background:radial-gradient(circle,rgba(96,165,250,.14) 0%,rgba(37,99,235,.07) 40%,transparent 70%);
-    filter:blur(100px);pointer-events:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  .nav{position:sticky;top:0;z-index:50;background:rgba(248,249,250,.8);
-    backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);
-    border-bottom:1px solid var(--line)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px;gap:18px}
-  .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;
-    letter-spacing:-.02em;text-decoration:none;color:var(--text-main)}
-  .brand-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--text-main),#374151);
-    border-radius:10px;display:grid;place-items:center;color:#fff}
-  .brand-icon svg{width:17px;height:17px}
-  .nav-right{display:flex;align-items:center;gap:28px}
-  .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
-  .nav-links a{font-size:15px;font-weight:600;color:var(--text-muted);text-decoration:none;transition:color .2s}
-  .nav-links a:hover{color:var(--c-blue)}
-  .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;
-    text-decoration:none;color:var(--text-main);background:#fff;border:1px solid var(--line);
-    border-radius:999px;padding:8px 16px;transition:border-color .2s,color .2s}
-  .back:hover{border-color:var(--c-blue);color:var(--c-blue)}
-  .back svg{width:14px;height:14px}
-  @media(max-width:900px){.nav-links{display:none}}
-  .hero{padding:84px 0 18px}
-  .crumb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
-    color:var(--text-muted);margin-bottom:20px}
-  .crumb a{color:var(--text-dim);text-decoration:none}
-  .crumb a:hover{color:var(--c-blue)}
-  .crumb i{font-style:normal;color:var(--text-dim)}
-  .hero h1{font-size:clamp(34px,4.8vw,52px);font-weight:800;letter-spacing:-.04em;
-    line-height:1.16;margin-bottom:16px}
-  .hero h1 .accent{color:var(--c-blue)}
-  .hero p{font-size:clamp(15.5px,1.8vw,18px);color:var(--text-muted);max-width:880px;line-height:1.75}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px}
-  .stat .v{font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--c-blue);
-    font-variant-numeric:tabular-nums;line-height:1.15}
-  .stat .l{font-size:12.5px;font-weight:600;margin-top:4px}
-  .stat .s{font-size:11px;color:var(--text-dim);line-height:1.5}
-  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;
-    flex-wrap:wrap;margin:60px 0 20px;scroll-margin-top:100px}
-  .section-title h2{font-size:23px;font-weight:800;letter-spacing:-.02em}
-  .section-title p{font-size:13.5px;color:var(--text-muted)}
-  .note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--c-blue);
-    border-radius:12px;padding:15px 19px;font-size:13.5px;color:var(--text-muted);
-    line-height:1.8;margin-bottom:16px}
-  .note strong{color:var(--text-main)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
-    border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;color:var(--text-muted);
-    text-decoration:none;transition:all .2s}
-  .chip:hover{border-color:var(--c-blue);color:var(--c-blue);transform:translateY(-2px);
-    box-shadow:0 10px 20px -16px rgba(0,0,0,.5)}
-  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;
-    border:1px solid var(--line);border-radius:13px;padding:11px 14px;margin-bottom:18px}
-  .search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:var(--bg-body);
-    border:1px solid var(--line);border-radius:9px;padding:9px 12px}
-  .search svg{width:15px;height:15px;color:var(--text-dim);flex:none}
-  .search input{border:none;outline:none;background:transparent;font-size:13.5px;
-    color:var(--text-main);width:100%;font-family:inherit}
-  .btn{font-size:12.5px;font-weight:700;color:var(--text-muted);background:#fff;
-    border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer;
-    font-family:inherit;transition:all .2s;white-space:nowrap}
-  .btn:hover{border-color:var(--c-blue);color:var(--c-blue)}
-  .hint{font-size:12px;color:var(--text-dim);margin-left:auto;font-variant-numeric:tabular-nums}
-  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;align-items:start}
-  @media(max-width:860px){.cards{grid-template-columns:1fr}}
-  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;
-    scroll-margin-top:100px;transition:border-color .3s,box-shadow .3s,transform .3s,opacity .25s}
-  .card:hover{border-color:rgba(37,99,235,.32);transform:translateY(-3px);
-    box-shadow:0 24px 46px -32px rgba(37,99,235,.65)}
-  .card{position:relative}
-  .card::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;border-radius:3px;
-    background:linear-gradient(180deg,rgba(37,99,235,.55),rgba(37,99,235,.06));opacity:.55;transition:opacity .3s}
-  .card:hover::before{opacity:1}
-  .card-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-    background:var(--c-blue-soft);color:var(--c-blue);margin-bottom:10px;transition:background .25s,color .25s}
-  .card:hover .card-ico{background:var(--c-blue);color:#fff}
-  .card-ico svg{width:18px;height:18px}
-  .cross-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  @media(max-width:860px){.cross-grid{grid-template-columns:1fr}}
-  .cross{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
-    border-radius:16px;padding:18px 22px;text-decoration:none;color:inherit;
-    transition:transform .3s,border-color .3s,box-shadow .3s}
-  .cross:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.35);
-    box-shadow:0 20px 36px -26px rgba(0,0,0,.35)}
-  .cross-dot{flex:none;width:9px;height:9px;border-radius:50%}
-  .cross-txt{flex:1;min-width:0}
-  .cross-txt b{display:block;font-size:15px;font-weight:700;margin-bottom:3px}
-  .cross-txt i{font-style:normal;font-size:12.5px;color:var(--text-dim)}
-  .cross .arw{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    background:var(--c-blue-soft);color:var(--c-blue)}
-  .cross .arw svg{width:15px;height:15px}
-  .card.dim{opacity:.28}
-  .card-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
-  .card-no{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:rgba(37,99,235,.55);
-    font-variant-numeric:tabular-nums}
-  .card h3{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
-  .card-desc{font-size:12.5px;color:var(--text-dim);line-height:1.65;margin-bottom:12px;
-    padding-bottom:11px;border-bottom:1px dashed var(--line)}
-  .subs{list-style:none}
-  .sub{padding:9px 0;border-bottom:1px dashed var(--line)}
-  .sub:last-child{border-bottom:none}
-  .sub-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .sn{font-size:13.5px;font-weight:600;line-height:1.5;flex:1;min-width:0;word-break:break-word}
-  .brief{font-size:11.5px;color:var(--text-dim);line-height:1.6;margin:3px 0 0 11px;
-    padding-left:10px;border-left:1px dashed rgba(37,99,235,.2)}
-  .sub3{margin:7px 0 2px 14px;padding-left:11px;border-left:1px dashed rgba(37,99,235,.18)}
-  .g{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted);
-    padding:3px 0;line-height:1.5}
-  .sub3 .brief{margin-left:0;padding-left:9px;font-size:11px}
-  .sub4{display:grid;gap:2px;margin:4px 0 6px 10px;padding-left:9px;
-    border-left:1px dashed rgba(37,99,235,.14)}
-  .g4{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:10.5px;color:var(--text-dim)}
-  .g4n{font-weight:600;color:var(--text-muted)}
-  .g4 .brief{margin:0;padding:0;border:none;font-size:10.5px;flex-basis:100%}
-  .back-cta{margin-top:56px}
-  .subentry{display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff;
-    border:1px solid var(--line);border-radius:18px;padding:24px 30px;text-decoration:none;color:inherit;
-    transition:transform .3s,border-color .3s,box-shadow .3s;border-left:3px solid var(--c-blue)}
-  .subentry:hover{transform:translateY(-3px);border-color:rgba(37,99,235,.35);
-    box-shadow:0 20px 36px -26px rgba(0,0,0,.35)}
-  .subentry .txt h3{font-size:16px;font-weight:700;margin-bottom:5px}
-  .subentry .txt p{font-size:13px;color:var(--text-muted)}
-  .subentry .arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-    background:var(--c-blue-soft);color:var(--c-blue)}
-  .subentry .arrow svg{width:17px;height:17px}
-  footer{border-top:1px solid var(--line);margin-top:72px;padding:40px 0;text-align:center;
-    font-size:13px;color:var(--text-muted)}
-  footer strong{display:block;color:var(--text-main);font-size:15px;margin-bottom:8px;font-weight:700}
-  footer .links{margin-top:12px;color:var(--text-dim);font-size:12.5px}
-  .beian{margin-top:12px;font-size:12px;color:var(--text-dim);display:flex;
-    align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
-  .beian .sep{opacity:.45}
-  .beian a{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none}
-  .beian img{width:20px;height:22px;display:block}
-  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.in{opacity:1;transform:none}
+/* =============================================================
+   复材小站 · Linear 主题样式（内联）
+   ============================================================= */
+:root{
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#f6f6f6;
+  --text:#111111;
+  --text-soft:#555555;
+  --muted:#777777;
+  --line:#e6e6e6;
+  --line-strong:#c9c9c9;
+  --accent:#3b82f6;
+  --accent-2:#8b5cf6;
+  --c-green:#10b981;
+  --c-pink:#f43f5e;
+  --c-blue:#3b82f6;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif SC",serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --radius:12px;
+  --radius-sm:8px;
+  --maxw:1160px;
+  --side-w:252px;
+  --nav-h:64px;
+  --nav-bg:rgba(255,255,255,.82);
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+  --shadow-pop:0 16px 40px -24px rgba(0,0,0,.35);
+  --hero-pad:96px 0 64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+svg{flex:none}
+button{font:inherit;color:inherit}
+::selection{background:rgba(120,120,120,.25)}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-weight:700;line-height:1.25}
 
-  /* 怎么用：典型提问场景 */
-  .scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  @media(max-width:860px){.scenes{grid-template-columns:1fr}}
-  .scene{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;
-    border-top:3px solid var(--sc,#2563eb);transition:transform .3s,box-shadow .3s}
-  .scene:hover{transform:translateY(-3px);box-shadow:0 20px 40px -30px rgba(37,99,235,.7)}
-  .scene-hd{display:flex;align-items:baseline;gap:11px;margin-bottom:9px;flex-wrap:wrap}
-  .scene-no{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--sc,#2563eb);flex:none}
-  .scene h4{font-size:15px;font-weight:800;letter-spacing:-.01em}
-  .scene-src{font-size:11.5px;color:var(--text-dim);line-height:1.65;margin-bottom:11px}
-  .scene-src b{color:var(--text-muted);font-weight:700}
-  .q{background:var(--c-blue-soft);border-left:3px solid var(--c-blue);border-radius:0 9px 9px 0;
-    padding:11px 13px;font-size:13px;line-height:1.7;color:#1e3a5f;font-weight:600}
-  .q::before{content:"提问示例";display:block;font-size:10px;font-weight:800;letter-spacing:.1em;
-    color:var(--c-blue);margin-bottom:5px}
-  .how{font-size:12.5px;color:var(--text-muted);line-height:1.75;margin-top:11px}
-  .how b{color:var(--text-main)}
-  .use-tip{margin-top:14px;font-size:12.5px;color:var(--text-muted);background:#fff;
-    border:1px dashed var(--line);border-radius:12px;padding:14px 18px;line-height:1.85}
-  .use-tip strong{color:var(--text-main)}
+/* hidden asides / decorations by default */
+.side,.dots,.bg-grid,.bg-glow,.bg-carbon,.bg-art,.bg-art-2{display:none}
 
-  /* 加入方式：两步 + 软件图片 */
-  .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-  @media(max-width:900px){.join-grid{grid-template-columns:1fr}}
-  .join-steps{display:grid;gap:12px}
-  .jstep{display:flex;gap:16px;background:#fff;border:1px solid var(--line);
-    border-radius:16px;padding:20px 22px;border-left:3px solid var(--c-blue)}
-  .jno{font-size:22px;font-weight:800;color:rgba(37,99,235,.38);line-height:1;flex:none;
-    font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-  .jstep h4{font-size:15px;font-weight:800;margin-bottom:6px}
-  .jstep p{font-size:12.8px;color:var(--text-muted);line-height:1.8}
-  .jstep b{color:var(--c-blue);font-weight:800}
-  .join-shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .join-shots figure{background:#fff;border:1px solid var(--line);border-radius:14px;
-    padding:10px;margin:0;overflow:hidden}
-  .join-shots img{width:100%;height:158px;object-fit:contain;background:#f5f7fa;
-    border-radius:9px;display:block}
-  .join-shots figcaption{font-size:11px;color:var(--text-dim);text-align:center;
-    margin-top:8px;line-height:1.5}
-  .shot-note{font-size:11px;color:var(--text-dim);margin-top:9px;line-height:1.6}
-  /* ===== v2 读者版：全宽布局 / 粘性导航 / 卡片折叠 / 图片放大 ===== */
-  .wrap{max-width:min(1560px, 94vw);padding:0 32px}
-  @media (max-width:640px){ .wrap{padding:0 18px} }
+/* reveal — content is always visible; the old fade-in hook is kept inert
+   so previews render instantly and never depend on IntersectionObserver. */
+.reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
 
-  /* 阅读进度 */
-  #prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:210;
-    background:linear-gradient(90deg,#2563eb,#7c3aed,#e11d48);transition:width .08s linear}
+/* ---------------- side rail (Reader only) ---------------- */
+.side{position:fixed;top:0;left:0;bottom:0;width:var(--side-w);z-index:90;
+  flex-direction:column;padding:22px 14px;overflow-y:auto;background:var(--surface);
+  border-right:1px solid var(--line)}
+.sd-brand{font-size:18px;font-weight:700;letter-spacing:-.01em;padding:4px 10px 2px}
+.sd-cap{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:22px 10px 8px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);
+  font-size:13px;color:var(--text-soft);transition:background .18s,color .18s}
+.side nav a span{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.side nav a:hover{background:var(--surface-2);color:var(--text)}
+.side nav a.on{background:var(--surface-2);color:var(--text);font-weight:600}
 
-  /* Hero */
-  .hero{padding:72px 0 10px}
-  .hero h1{font-size:clamp(34px,3.6vw,56px)}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-  .btn-primary,.btn-ghost{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;
-    border-radius:12px;padding:13px 22px;text-decoration:none;
-    transition:transform .2s,box-shadow .2s,border-color .2s,color .2s}
-  .btn-primary{background:var(--c-blue);color:#fff;box-shadow:0 16px 30px -18px rgba(37,99,235,.9)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 38px -18px rgba(37,99,235,.95)}
-  .btn-ghost{background:#fff;color:var(--text-main);border:1px solid var(--line)}
-  .btn-ghost:hover{border-color:var(--c-blue);color:var(--c-blue);transform:translateY(-2px)}
-  .btn-primary svg,.btn-ghost svg{width:15px;height:15px}
+/* ---------------- top nav ---------------- */
+.nav{position:sticky;top:0;z-index:80;background:var(--nav-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--nav-h)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.brand-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;
+  background:var(--text);color:var(--bg)}
+.brand-icon svg{width:16px;height:16px}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .18s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+  padding:7px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);
+  transition:border-color .18s,background .18s}
+.back:hover{border-color:var(--line-strong)}
+.back svg{width:13px;height:13px}
 
-  /* 粘性子导航 */
-  .chips{position:sticky;top:78px;z-index:40;margin:0 0 8px;padding:12px 0;
-    background:rgba(248,249,250,.9);backdrop-filter:saturate(180%) blur(14px);
-    -webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
-  .chip.on{border-color:var(--c-blue);color:var(--c-blue);background:var(--c-blue-soft)}
+/* ---------------- hero ---------------- */
+.hero{padding:56px 0 8px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:18px}
+.crumb a:hover{color:var(--text)}
+.crumb i{font-style:normal;opacity:.5}
+.hero h1{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.025em;line-height:1.12}
+.hero h1 .accent{color:var(--accent)}
+.hero p{max-width:760px;margin-top:16px;font-size:15px;color:var(--text-soft);line-height:1.75}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-primary,.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;
+  border-radius:var(--radius-sm);font-size:13px;font-weight:600;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--text);background:transparent}
+.btn-primary svg,.btn-ghost svg{width:14px;height:14px}
+.btn-primary:hover{filter:brightness(1.08)}
 
-  /* 三列卡片 */
-  .cards{grid-template-columns:repeat(3,1fr);gap:20px}
-  @media (max-width:1240px){ .cards{grid-template-columns:repeat(2,1fr)} }
-  /* 加入流程：高亮步骤 */
-  .join-steps{display:flex; flex-direction:column; gap:14px; position:relative}
-  .jstep{position:relative; display:flex; gap:16px; padding:18px 20px 18px 18px;
-    background:#fff; border:1px solid var(--line); border-radius:16px;
-    border-left:3px solid var(--c-blue);
-    transition:transform .25s, box-shadow .25s, border-color .25s}
-  .jstep:hover{transform:translateY(-2px); box-shadow:0 20px 38px -28px rgba(37,99,235,.75)}
-  .jstep .jno{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
-    font-size:15px; font-weight:800; color:#fff; letter-spacing:0;
-    background:linear-gradient(135deg,#2563eb,#7c3aed);
-    box-shadow:0 8px 18px -10px rgba(37,99,235,.9)}
-  .jstep .jbody{flex:1; min-width:0}
-  .jstep h4{font-size:15px; font-weight:800; letter-spacing:-.01em; margin-bottom:6px}
-  .jstep p{font-size:13px; color:var(--text-muted); line-height:1.75}
-  .jstep p b.hl{color:#1e40af; background:rgba(37,99,235,.12); border-radius:5px;
-    padding:1px 6px; font-variant-numeric:tabular-nums}
-  .jhint{display:inline-block; margin-top:9px; font-size:11.5px; font-weight:700;
-    color:var(--c-blue); background:var(--c-blue-soft); border-radius:7px; padding:4px 9px}
-  .jhint-money{color:#b45309; background:rgba(245,158,11,.14)}
-  .jstep:not(:last-child)::after{content:""; position:absolute; left:34px; bottom:-14px; width:2px; height:14px;
-    background:linear-gradient(180deg, rgba(37,99,235,.45), rgba(37,99,235,.08))}
-  /* 等高的分类卡 */
-  .cards{align-items:stretch}
-  .card{display:flex;flex-direction:column;height:100%}
-  .card .subs{flex:1 1 auto}
-  .subs.clipped{max-height:336px}
+/* stat strip */
+.stat-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.stat{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface)}
+.stat b{font-size:14px;letter-spacing:-.01em}
+.stat span{font-size:11px;color:var(--muted)}
 
-  /* 场景卡：分类标签与关键词高亮 */
-  .cat-chip{display:inline-flex;align-items:center;font-size:11px;font-weight:800;line-height:1.5;
-    border-radius:6px;padding:1px 7px;margin-right:6px;border:1px solid transparent;vertical-align:1px}
-  mark.k{background:linear-gradient(180deg,transparent 56%,rgba(37,99,235,.2) 56%);color:inherit;
-    font-weight:800;padding:0 1px;border-radius:3px}
-  .scene .q mark.k{background:linear-gradient(180deg,transparent 56%,rgba(37,99,235,.28) 56%)}
-  @media (max-width:820px){ .cards{grid-template-columns:1fr} }
-  .card{padding:24px 26px;scroll-margin-top:168px}
-  .card:hover{transform:translateY(-4px)}
+/* quick start */
+.quickstart{margin:0}
+.qs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qs-card{display:flex;flex-direction:column;gap:7px;padding:20px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface)}
+.qs-no{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.qs-card h3{font-size:17px;letter-spacing:-.01em}
+.qs-card p{font-size:12.5px;color:var(--text-soft);line-height:1.75}
 
-  /* 卡片内折叠 */
-  .subs{overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1)}
-  .subs.clipped{max-height:300px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);
-    mask-image:linear-gradient(180deg,#000 72%,transparent)}
-  .more{display:block;width:100%;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--c-blue);
-    background:var(--c-blue-soft);border:none;border-radius:9px;padding:9px 12px;cursor:pointer;
-    font-family:inherit;transition:background .2s}
-  .more:hover{background:rgba(37,99,235,.16)}
+/* closing CTA band */
+.cta-band{margin:64px 0 8px;padding:40px 32px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);text-align:center}
+.cta-band h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.02em}
+.cta-band p{margin-top:8px;color:var(--text-soft);font-size:13.5px}
+.cta-band .hero-cta{justify-content:center;margin-top:20px}
+.pullquote{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);
+  font-family:var(--font-serif);font-style:italic;font-size:18px;line-height:1.7;color:var(--text-soft)}
 
-  /* 场景三列 */
-  .scenes{grid-template-columns:repeat(3,1fr);gap:16px}
-  @media (max-width:1240px){ .scenes{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:820px){ .scenes{grid-template-columns:1fr} }
+/* ---------------- homepage hero ---------------- */
+.snap{padding:0}
+.snap.hero{display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:var(--hero-pad)}
+.snap.hero h1{font-size:clamp(42px,6.2vw,78px);letter-spacing:-.04em;line-height:1.06}
+.snap.hero p{max-width:620px;margin:20px auto 0;font-size:16px;line-height:1.75}
+.tag-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;
+  color:var(--muted);margin-bottom:22px}
+.tag-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.gradient-text{color:var(--accent)}
+.text-hl{padding:0 2px;text-decoration:underline;text-decoration-color:currentColor;
+  text-underline-offset:4px;text-decoration-thickness:1px}
+.text-hl.green{color:var(--c-green)}
+.text-hl.pink{color:var(--c-pink)}
+.text-hl.blue{color:var(--c-blue)}
+.snap-inner{width:100%}
 
-  /* 图片：hover 放大预览 + 点击灯箱 */
-  .zoomable{cursor:zoom-in;transition:box-shadow .25s}
-  #peek{position:fixed;z-index:240;pointer-events:none;opacity:0;transform:scale(.94);
-    transition:opacity .18s,transform .18s;border-radius:14px;overflow:hidden;
-    box-shadow:0 34px 70px -24px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.6);background:#fff}
-  #peek.on{opacity:1;transform:none}
-  #peek img{display:block;max-width:min(46vw,560px);max-height:62vh;width:auto;height:auto}
-  #zoom{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:5vh 4vw;
-    background:rgba(15,23,42,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  #zoom.on{display:grid}
-  #zoom img{max-width:92vw;max-height:82vh;border-radius:14px;background:#fff;
-    box-shadow:0 44px 90px -30px rgba(0,0,0,.65);transform:scale(.97);transition:transform .22s}
-  #zoom.on img{transform:scale(1)}
-  #zoom .zcap{position:absolute;left:0;right:0;bottom:2.6vh;text-align:center;
-    font-size:13px;color:#e5e7eb;padding:0 24px}
-  #zoom .zhint{position:absolute;right:22px;top:18px;font-size:12px;color:#cbd5e1}
+/* section titles */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:58px 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.section-title h2{font-size:24px;letter-spacing:-.015em}
+.section-title p{font-size:12px;color:var(--muted)}
+.snap .section-title{margin-top:40px}
 
-  /* 回到顶部 */
-  #gotop{position:fixed;right:26px;bottom:26px;z-index:150;width:46px;height:46px;border-radius:50%;
-    display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--c-blue);
-    box-shadow:0 16px 32px -20px rgba(0,0,0,.6);cursor:pointer;opacity:0;pointer-events:none;
-    transform:translateY(10px);transition:opacity .25s,transform .25s,border-color .2s}
-  #gotop.on{opacity:1;pointer-events:auto;transform:none}
-  #gotop:hover{border-color:var(--c-blue)}
-  #gotop svg{width:18px;height:18px}
+/* ---------------- home cards ---------------- */
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:border-color .22s,transform .22s,box-shadow .22s}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-no{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.card-badge{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--text-soft);white-space:nowrap}
+.card-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--theme-color,var(--accent))}
+.card-icon svg{width:18px;height:18px}
+.card-platform{font-size:12.5px;font-weight:600;color:var(--text-soft)}
+.card h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-bottom:8px}
+.card .lead{font-size:12.5px;color:var(--text-soft);line-height:1.72;margin-bottom:12px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.card ul li{position:relative;padding-left:13px;font-size:12px;color:var(--text-soft);line-height:1.65}
+.card ul li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;border-radius:50%;
+  background:var(--theme-color,var(--accent));opacity:.85}
+.card ul li b{color:var(--text);font-weight:600}
+.search-guide{margin-top:auto;margin-bottom:12px;padding:10px 12px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--line)}
+.guide-title{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.guide-title svg{width:12px;height:12px}
+.search-box-mock{display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.search-box-mock svg{width:13px;height:13px;color:var(--muted)}
+.search-box-mock code{flex:1;font-family:var(--font-mono);font-size:11.5px;color:var(--text)}
+.go-dot{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
+  background:var(--theme-color,var(--accent));color:#fff}
+.go-dot svg{width:11px;height:11px}
+.card-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;
+  border-radius:9px;background:var(--theme-color,var(--accent));color:#fff;font-size:12.5px;font-weight:600;
+  transition:filter .2s,transform .2s}
+.card-btn svg{width:15px;height:15px}
+.card-btn:hover{filter:brightness(1.08)}
 
-  /* 加入方式图片墙 */
-  .join-shots{grid-template-columns:repeat(2,1fr);gap:14px}
-  @media (max-width:820px){ .join-shots{grid-template-columns:1fr} }
+/* dark CTA text on light buttons */
+/* (theme files may override card-btn colors individually) */
 
-  @media (max-width:820px){
-    .chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;top:64px;padding:10px 0;
-      -webkit-overflow-scrolling:touch;scrollbar-width:none}
-    .chips::-webkit-scrollbar{display:none}
-    .chip{flex:none}
-    .card{scroll-margin-top:146px}
-    .hero h1 br{display:none}
-    .hero-cta .btn-primary,.hero-cta .btn-ghost{flex:1;justify-content:center}
-  }  /* 加入流程图片：与步骤一一对应 */
-  .join-shots{display:flex; flex-direction:column; gap:18px}
-  .shot-g{position:relative; background:#fff; border:1px solid var(--line); border-radius:16px;
-    padding:16px 16px 12px; border-top:3px solid var(--c-blue)}
-  .shot-g:nth-child(2){border-top-color:#f59e0b}
-  .shot-g .fs{position:absolute; right:16px; top:-13px; font-size:11px; font-weight:800; color:#fff;
-    background:var(--c-blue); border-radius:999px; padding:3px 11px;
-    box-shadow:0 10px 20px -14px rgba(37,99,235,.95)}
-  .shot-g:nth-child(2) .fs{background:#f59e0b; box-shadow:0 10px 20px -14px rgba(245,158,11,.95)}
-  .shot-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-  .join-shots figure{margin:0}
-  .join-shots img{width:100%; max-width:100%; height:auto; display:block; border-radius:10px}
-  .join-shots figcaption{font-size:11.5px; color:var(--text-dim); margin-top:9px; line-height:1.5}
-  @media (max-width:820px){ .shot-2{grid-template-columns:1fr} }
-  /* 加入流程：步骤与图片逐行对齐 */
-  .join-grid{display:flex; flex-direction:column; gap:26px}
-  .jrow{display:grid; grid-template-columns:1.02fr 1fr; gap:22px; align-items:stretch}
-  @media (max-width:1000px){ .jrow{grid-template-columns:1fr; gap:12px} }
-  .jrow .jstep{height:100%; margin:0}
-  .jrow .shot-g{height:100%; display:flex; flex-direction:column; justify-content:center;
-    padding:14px 14px 10px; margin:0}
-  .jrow .shot-g figure{display:block; text-align:center}
-  .jrow .shot-g img{display:block; flex:none; width:auto; height:auto; max-width:100%;
-    max-height:200px; margin:0 auto; object-fit:contain}
-  .jrow .shot-2 img{max-height:140px}
-  .jrow .shot-2 figcaption{text-align:center}
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important;animation:none !important}
-    html{scroll-behavior:auto}
-  }
+/* ---------------- comparison table ---------------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:12.5px}
+th,td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;font-weight:600;color:var(--text-soft);background:var(--surface-2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
+tbody tr:hover td{background:var(--surface-2)}
+.th-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+/* ---------------- content pages ---------------- */
+.cat{margin-bottom:34px}
+.cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cat-head .num{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--accent)}
+.cat-head h3{font-size:18px;letter-spacing:-.01em}
+.cat-head .meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:8px 12px 8px 8px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cat-item .thumb{flex:none;width:96px;height:56px;border-radius:7px;overflow:hidden;background:var(--surface-2)}
+.cat-item .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat-item:hover .thumb img{transform:scale(1.04)}
+.cat-item .body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cat-item .nm{font-size:12.5px;font-weight:600;line-height:1.4;color:var(--text)}
+.cat-item .n{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.05em;
+  padding:1px 6px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+.map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.map-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.map-col h3{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:3px}
+.map-col h3 .bar{width:3px;height:14px;border-radius:2px;background:var(--accent)}
+.map-col .sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.map-col ul{list-style:none}
+.map-col li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 0;
+  border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--text-soft);line-height:1.55}
+.map-col li:last-child{border-bottom:none}
+.pill{flex:none;font-family:var(--font-mono);font-size:10px;padding:2px 7px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--accent);white-space:nowrap}
+
+.rank-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rank-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);
+  transition:background .18s}
+.rank-row:last-child{border-bottom:none}
+.rank-row:hover{background:var(--surface-2)}
+.rank-row .idx{flex:none;width:24px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.rank-row:nth-child(-n+3) .idx{color:var(--accent);font-weight:700}
+.rank-row .thumb-sm{flex:none;width:58px;height:58px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.rank-row .thumb-sm img{width:100%;height:100%;object-fit:cover}
+.rank-row .t{flex:1;font-size:13px;line-height:1.5}
+.rank-row .r{flex:none;font-family:var(--font-mono);font-size:11px;color:var(--muted);
+  display:flex;align-items:center;gap:5px;white-space:nowrap}
+.rank-row .r svg{width:12px;height:12px}
+
+.back-cta{margin-top:48px}
+.subentry{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.subentry .txt h3{font-size:16px;margin-bottom:4px}
+.subentry .txt p{font-size:12.5px;color:var(--muted)}
+.subentry .arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--text);transition:all .2s}
+.subentry .arrow svg{width:16px;height:16px}
+
+/* ---------------- knowledge page ---------------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:10px 0;
+  position:sticky;top:var(--nav-h);z-index:30;background:var(--bg)}
+.chip{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text-soft);transition:all .18s;white-space:nowrap}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card-hd > div{display:flex;align-items:center;gap:8px;min-width:0}
+.card-ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--accent)}
+.card-ico svg{width:16px;height:16px}
+.card-hd h3{font-size:16px;margin:0;letter-spacing:-.01em}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+
+.card .subs{display:block;list-style:none;margin-bottom:0}
+.card .subs .sub{padding:8px 0;border-bottom:1px dashed var(--line)}
+.card .subs .sub:last-child{border-bottom:none}
+.card .subs.clipped{max-height:360px;overflow:hidden}
+.sub-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sn{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.5}
+.brief{font-size:11px;color:var(--muted);line-height:1.7;margin:3px 0 0 10px}
+.sub3{margin:6px 0 2px 10px;padding-left:9px;border-left:1px dashed var(--line)}
+.g{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;padding:3px 0}
+.gn{font-weight:600;color:var(--text-soft)}
+.gv,.g4v{font-family:var(--font-mono);font-size:10.5px;color:var(--accent)}
+.sub4{display:flex;flex-direction:column;gap:2px}
+.g4{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);padding:2px 0}
+.g4n{font-weight:600;color:var(--text-soft)}
+.more{display:block;width:100%;margin-top:10px;padding:8px;border:1px solid var(--line);
+  border-radius:8px;background:var(--surface-2);color:var(--text-soft);font-size:11px;cursor:pointer}
+.more:hover{color:var(--text);border-color:var(--line-strong)}
+
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;border-top:2px solid var(--sc,var(--accent))}
+.scene-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.scene-no{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--sc,var(--accent))}
+.scene h4{font-size:14.5px;line-height:1.4}
+.scene-src{font-size:11px;color:var(--muted);line-height:1.75;margin-bottom:10px}
+.scene-src b{color:var(--text-soft)}
+.cat-chip{display:inline-block;font-size:10px;padding:1px 6px;border:1px solid var(--line);
+  border-radius:4px;margin-right:5px;white-space:nowrap}
+.q{background:var(--surface-2);border-left:2px solid var(--sc,var(--accent));
+  border-radius:0 8px 8px 0;padding:9px 11px;font-size:12px;line-height:1.75;color:var(--text)}
+mark.k{background:transparent;color:var(--accent);font-weight:600}
+.how{font-size:11px;color:var(--muted);line-height:1.75;margin-top:8px}
+.how b{color:var(--text-soft)}
+.use-tip{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface-2);font-size:12px;color:var(--text-soft);line-height:1.85}
+.use-tip strong{color:var(--text)}
+
+.join-grid{display:flex;flex-direction:column;gap:14px}
+.jrow{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:stretch}
+.jstep{display:flex;gap:12px;padding:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius)}
+.jno{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;
+  background:var(--text);color:var(--bg);font-size:13px;font-weight:700}
+.jbody{flex:1;min-width:0}
+.jstep h4{font-size:15px;margin-bottom:5px}
+.jstep p{font-size:12.5px;color:var(--text-soft);line-height:1.75}
+.jstep p b.hl{background:var(--accent);color:#fff;border-radius:4px;padding:0 4px;
+  font-family:var(--font-mono);font-size:11.5px}
+.jhint{display:inline-block;margin-top:8px;font-size:10.5px;padding:3px 8px;border-radius:4px;
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.jhint-money{color:#b45309;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)}
+.shot-g{position:relative;display:flex;flex-direction:column;justify-content:center;padding:14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.shot-g .fs{position:absolute;top:-10px;right:12px;font-family:var(--font-mono);font-size:9.5px;
+  padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+.shot-g figure{text-align:center}
+.shot-g img{max-height:190px;width:auto;max-width:100%;margin:0 auto;border-radius:6px}
+.shot-g figcaption{font-size:10.5px;color:var(--muted);margin-top:6px}
+.shot-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-2 img{max-height:130px}
+.shot-note{margin-top:10px;font-size:10.5px;color:var(--muted)}
+
+.cross-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cross{display:flex;align-items:center;gap:12px;padding:16px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,transform .2s}
+.cross-dot{flex:none;width:7px;height:7px;border-radius:50%}
+.cross-txt{flex:1;min-width:0}
+.cross-txt b{display:block;font-size:13.5px}
+.cross-txt i{font-style:normal;font-size:11px;color:var(--muted)}
+.arw{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);color:var(--text)}
+.arw svg{width:13px;height:13px}
+
+/* ---------------- footer ---------------- */
+footer{margin-top:28px;border-top:1px solid var(--line)}
+footer .wrap{padding-top:38px;padding-bottom:34px;text-align:center}
+footer strong{font-size:13px;font-weight:600;letter-spacing:.04em}
+footer p{font-size:12px;color:var(--muted);margin-top:6px}
+footer .links{font-size:11.5px;color:var(--muted);margin-top:10px}
+.beian{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;
+  margin-top:12px;font-size:11px;color:var(--muted)}
+.beian a{display:inline-flex;align-items:center;gap:4px}
+.beian a:hover{color:var(--text)}
+.beian img{display:inline-block;height:14px;width:auto}
+.sep{opacity:.4}
+
+/* ---------------- dynamic bits (knowledge) ---------------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--accent);
+  transition:width .05s linear}
+#gotop{position:fixed;right:22px;bottom:24px;z-index:150;width:40px;height:40px;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;
+  background:var(--surface);color:var(--text);opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;cursor:pointer}
+#gotop.on{opacity:1;pointer-events:auto}
+#gotop svg{width:15px;height:15px}
+#peek{position:fixed;z-index:240;pointer-events:none;opacity:0;transition:opacity .15s;border-radius:8px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-pop);overflow:hidden}
+#peek.on{opacity:1}
+#peek img{display:block;max-width:44vw;max-height:60vh;width:auto;height:auto}
+#zoom{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:5vh 4vw;
+  background:rgba(10,10,10,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#zoom.on{display:grid}
+#zoom img{max-width:92vw;max-height:82vh;border-radius:8px;background:var(--surface);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+#zoom .zhint{position:absolute;top:16px;right:22px;font-family:var(--font-mono);font-size:10.5px;
+  color:#fff;opacity:.75}
+#zoom .zcap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:#fff}
+img.zoomable{cursor:zoom-in}
+
+/* ---------------- responsive ---------------- */
+@media(max-width:1024px){
+  .cards-grid,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map-grid,.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .nav-inner{height:56px}
+  .nav-links{display:none}
+  .cards-grid,.cards,.cat-grid,.map-grid,.scenes{grid-template-columns:1fr}
+  .qs-grid{grid-template-columns:1fr}
+  .jrow{grid-template-columns:1fr}
+  .cross-grid{grid-template-columns:1fr}
+  .shot-2{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .snap.hero{padding:72px 0 48px}
+  .section-title{margin:40px 0 18px}
+  .cell{display:block}
+  .rank-row{gap:10px;padding:10px 12px}
+  .rank-row .thumb-sm{width:48px;height:48px}
+  .table-wrap table{min-width:720px}
+  .cta-band{padding:30px 20px;margin-top:48px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:30px}
+  .snap.hero h1{font-size:38px}
+  .card{padding:18px}
+  .cat-item .thumb{width:78px;height:48px}
+  .jstep{padding:14px}
+  .shot-g img{max-height:150px}
+}
+
+/* =============================================================
+   Variant 1 — LINEAR (dark, precise, product-grade)
+   Inspirations: linear.app — near-black canvas, indigo light,
+   tight type, soft border glow, bento cards.
+   ============================================================= */
+:root{
+  --bg:#08090A;
+  --surface:#0E0F11;
+  --surface-2:#14161A;
+  --text:#F7F8F8;
+  --text-soft:#B4B8C2;
+  --muted:#8A8F98;
+  --line:rgba(255,255,255,.085);
+  --line-strong:rgba(255,255,255,.2);
+  --accent:#7C85FF;
+  --accent-2:#C8A2FF;
+  --c-green:#7C85FF;
+  --c-pink:#FF7A90;
+  --c-blue:#5BB8FF;
+  --nav-bg:rgba(8,9,10,.74);
+  --radius:16px;
+  --radius-sm:10px;
+  --hero-pad:158px 0 104px;
+  --shadow-pop:0 30px 80px -30px rgba(0,0,0,.9);
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+body{background:var(--bg);color:var(--text);letter-spacing:-.005em}
+::selection{background:rgba(124,133,255,.35);color:#fff}
+
+.bg-grid{display:block;position:fixed;inset:0;z-index:-4;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 15%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 15%,transparent 78%)}
+.bg-glow{display:block;position:fixed;top:-330px;left:50%;transform:translateX(-50%);
+  width:1250px;height:760px;z-index:-3;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(94,106,210,.36),rgba(94,106,210,.10) 52%,transparent 74%);
+  filter:blur(50px)}
+.bg-carbon,.bg-art,.bg-art-2{display:none}
+
+/* nav */
+.nav{background:var(--nav-bg);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{color:#F7F8F8;font-weight:600;letter-spacing:-.02em}
+.brand-icon{background:linear-gradient(135deg,#FFFFFF,#C6CAFF);color:#08090A;border-radius:9px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 20px -8px rgba(124,133,255,.7)}
+.nav-links a{color:var(--muted);font-size:13px}
+.nav-links a:hover{color:#F7F8F8}
+.back{color:#D8DBE4;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.03);border-radius:9px}
+.back:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+
+/* hero */
+.hero{padding:100px 0 22px}
+.crumb{color:var(--muted);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em}
+.crumb a:hover{color:#F7F8F8}
+.hero h1{font-weight:600;letter-spacing:-.045em;font-size:clamp(40px,5.4vw,66px);line-height:1.06}
+.hero h1 .accent{background:linear-gradient(180deg,#F7F8F8 10%,#9CA4FF 110%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-top:18px}
+
+.snap.hero{padding:var(--hero-pad)}
+.tag-pill{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#A7ACB9;
+  font-size:10px;letter-spacing:.12em;padding:6px 12px}
+.tag-pill .dot{background:#7C85FF;box-shadow:0 0 12px rgba(124,133,255,.9)}
+.snap.hero h1{font-weight:600;letter-spacing:-.05em;font-size:clamp(46px,6.4vw,86px);line-height:1.03}
+.gradient-text{background:linear-gradient(180deg,#FFFFFF 8%,#8F99FF 108%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.snap.hero p{color:var(--muted);font-size:16.5px;max-width:610px}
+.text-hl{padding:1px 5px;border-radius:4px;background:rgba(124,133,255,.14);text-decoration:none;
+  border-bottom:1px solid rgba(124,133,255,.45)}
+.text-hl.green{color:#A9B1FF}
+.text-hl.pink{color:#FF9FB3;background:rgba(255,122,144,.12);border-bottom-color:rgba(255,122,144,.4)}
+.text-hl.blue{color:#7CC7FF;background:rgba(91,184,255,.12);border-bottom-color:rgba(91,184,255,.4)}
+
+/* section titles */
+.section-title{border-bottom:1px solid rgba(255,255,255,.075)}
+.section-title h2{font-weight:600;letter-spacing:-.03em;font-size:26px;color:#F7F8F8}
+.section-title p{color:var(--muted);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.03em}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border-color:rgba(255,255,255,.085);border-radius:18px;padding:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -45px rgba(0,0,0,.9)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(520px circle at 50% -8%,rgba(124,133,255,.16),transparent 58%)}
+.card > *{position:relative;z-index:1}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 36px 80px -40px rgba(94,106,210,.55)}
+.card-badge{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#A7ACB9;
+  border-radius:999px;font-size:10px;letter-spacing:.02em}
+.card-icon{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);
+  border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.card-platform{color:#B4B8C2;font-weight:600}
+.card h3{color:#F7F8F8;font-weight:600;letter-spacing:-.025em;font-size:21px}
+.card .lead{color:var(--muted)}
+.card ul li{color:#9AA0AD}
+.card ul li b{color:#E6E8EE}
+.search-guide{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.075)}
+.guide-title{color:var(--muted);font-family:var(--font-mono);font-size:10px;letter-spacing:.03em}
+.search-box-mock{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1);border-radius:9px}
+.search-box-mock code{color:#DDE1EA}
+.go-dot{background:var(--theme-color,var(--accent));color:#fff}
+.card-btn{background:#F7F8F8;color:#08090A;border-radius:10px;font-weight:600}
+.card-btn:hover{background:#E4E6FF}
+
+/* table */
+.table-wrap{background:rgba(255,255,255,.018);border-color:rgba(255,255,255,.08);border-radius:18px}
+th{background:rgba(255,255,255,.03);color:var(--muted);font-family:var(--font-mono);
+  font-size:10.5px;letter-spacing:.05em;border-color:rgba(255,255,255,.07)}
+td{color:#C9CDD6;border-color:rgba(255,255,255,.07)}
+td:first-child{color:#F7F8F8}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+
+/* content pages */
+.cat-head .num{color:#8F99FF;font-size:10.5px;letter-spacing:.1em}
+.cat-head h3{font-weight:600;letter-spacing:-.02em;font-size:19px}
+.cat-item{background:rgba(255,255,255,.032);border-color:rgba(255,255,255,.08);border-radius:12px}
+.cat-item:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.18);
+  transform:translateY(-2px);box-shadow:0 24px 50px -36px rgba(124,133,255,.6)}
+.cat-item .thumb{border-radius:8px}
+.cat-item .nm{color:#EDEEF3;font-weight:600}
+.cat-item .n{color:#9AA2FF}
+.tag{border-color:rgba(255,255,255,.12);color:var(--muted);background:rgba(255,255,255,.04)}
+.map-col{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.08);border-radius:14px}
+.map-col h3{font-weight:600;letter-spacing:-.02em;color:#F7F8F8}
+.map-col h3 .bar{background:#7C85FF}
+.map-col .sub{color:var(--muted)}
+.map-col li{color:#A6ACB8;border-bottom-color:rgba(255,255,255,.075)}
+.pill{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#BFC5FF}
+.rank-list{background:rgba(255,255,255,.022);border-color:rgba(255,255,255,.08);border-radius:14px}
+.rank-row{border-bottom-color:rgba(255,255,255,.07)}
+.rank-row:hover{background:rgba(255,255,255,.03)}
+.rank-row .idx{color:#6E7480}
+.rank-row:nth-child(-n+3) .idx{color:#A9B1FF}
+.rank-row .t{color:#E6E8EE}
+.rank-row .r{color:var(--muted)}
+.subentry{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.085);border-radius:14px}
+.subentry:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.subentry .txt h3{color:#F7F8F8;font-weight:600;letter-spacing:-.02em}
+.subentry .txt p{color:var(--muted)}
+.subentry .arrow{border-color:rgba(255,255,255,.14);color:#C5C8FF}
+
+/* knowledge page */
+.btn-primary{background:#F7F8F8;color:#08090A;border-color:#F7F8F8;border-radius:10px}
+.btn-primary:hover{background:#E4E6FF;border-color:#E4E6FF;filter:none}
+.btn-ghost{border-color:rgba(255,255,255,.15);color:#E6E8EE;background:rgba(255,255,255,.03);border-radius:10px}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.chips{background:rgba(8,9,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.05)}
+.chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#A6ACB8;
+  font-size:11.5px;padding:5px 11px}
+.chip:hover{color:#fff;border-color:rgba(255,255,255,.22)}
+.chip.on{background:#F7F8F8;color:#08090A;border-color:#F7F8F8}
+.card-hd{border-bottom-color:rgba(255,255,255,.08)}
+.card-ico{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#B9BEFF;border-radius:9px}
+.card-hd h3{color:#F7F8F8;font-weight:600}
+.card-desc{color:var(--muted)}
+.card .subs .sub{border-bottom-color:rgba(255,255,255,.075)}
+.sn{color:#E6E8EE}
+.brief{color:var(--muted)}
+.sub3{border-left-color:rgba(255,255,255,.09)}
+.g{color:#A6ACB8}
+.gn{color:#D0D4DC}
+.gv,.g4v{color:#9AA2FF}
+.g4{color:var(--muted)}
+.g4n{color:#B4B8C2}
+.more{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#A6ACB8}
+.more:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+
+.scene{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.08);border-top-color:var(--sc,var(--accent))}
+.scene h4{color:#F7F8F8;font-weight:600}
+.scene-src{color:var(--muted)}
+.scene-src b{color:#C9CDD6}
+.cat-chip{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;
+  color:#C9CDD6!important}
+.q{background:rgba(255,255,255,.04);color:#E6E8EE;border-left-color:var(--sc,var(--accent))}
+mark.k{background:rgba(124,133,255,.16);color:#C3C8FF;border-radius:3px;padding:0 2px}
+.how{color:var(--muted)}
+.how b{color:#C9CDD6}
+.use-tip{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.08);color:#A6ACB8}
+.use-tip strong{color:#F7F8F8}
+
+.jstep{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);border-radius:14px}
+.jno{background:#F7F8F8;color:#08090A}
+.jstep h4{color:#F7F8F8;font-weight:600;letter-spacing:-.01em}
+.jstep p{color:#A6ACB8}
+.jstep p b.hl{background:#7C85FF;color:#fff}
+.jhint{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:var(--muted)}
+.jhint-money{color:#FBBF24;background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.25)}
+.shot-g{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);border-radius:14px}
+.shot-g .fs{background:#7C85FF;color:#fff}
+.shot-g figcaption{color:var(--muted)}
+.shot-g img{border:1px solid rgba(255,255,255,.08)}
+.shot-note{color:#6E7480}
+
+.cross{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);border-radius:14px}
+.cross:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.cross-txt b{color:#F7F8F8}
+.cross-txt i{color:var(--muted)}
+.arw{border-color:rgba(255,255,255,.14);color:#D0D4DC}
+#gotop{background:#101113;border-color:rgba(255,255,255,.15);color:#F7F8F8}
+#prog{background:linear-gradient(90deg,#7C85FF,#C8A2FF)}
+#peek{background:#0E0F11;border-color:rgba(255,255,255,.12)}
+
+/* footer */
+footer{border-top-color:rgba(255,255,255,.08)}
+footer strong{color:#F7F8F8}
+footer p,footer .links,.beian{color:#6E7480}
+.beian a:hover{color:#D0D4DC}
+
+/* --- content & layout additions --- */
+.stat{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:999px}
+.stat b{font-family:var(--font-mono);color:#F7F8F8;font-weight:600}
+.stat span{color:var(--muted)}
+.qs-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border-color:rgba(255,255,255,.085);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.qs-no{color:#8F99FF}
+.qs-card h3{color:#F7F8F8;font-weight:600;letter-spacing:-.02em}
+.qs-card p{color:var(--muted)}
+.cta-band{background:linear-gradient(180deg,rgba(124,133,255,.14),rgba(255,255,255,.02));
+  border-color:rgba(255,255,255,.1);border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.cta-band h2{color:#F7F8F8;font-weight:600;letter-spacing:-.03em}
+.cta-band p{color:var(--muted)}
+.pullquote{border-top-color:rgba(255,255,255,.08);color:#C9CDD6}
+
+/* ---------------- channel switch (header) ---------------- */
+.channel-switch{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:3px;
+  border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.03)}
+.channel-switch a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:500;color:#8A8F98;white-space:nowrap;transition:all .18s}
+.channel-switch a span{font-family:var(--font-mono);font-size:9.5px;opacity:.55}
+.channel-switch a:hover{color:#F7F8F8}
+.channel-switch a.on{background:#F7F8F8;color:#08090A}
+.channel-switch a.on span{opacity:.55}
+
+/* ---------------- homepage channel tabs ---------------- */
+.channel-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.channel-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#A6ACB8;
+  font-size:13px;font-weight:500;cursor:pointer;transition:all .18s}
+.channel-tab .tab-no{font-family:var(--font-mono);font-size:10px;opacity:.55}
+.channel-tab:hover{color:#F7F8F8;border-color:rgba(255,255,255,.2)}
+.channel-tab.on{background:#F7F8F8;color:#08090A;border-color:#F7F8F8}
+.channel-panels{position:relative}
+.channel-panel{display:none;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;
+  padding:34px;border:1px solid rgba(255,255,255,.085);border-radius:20px;min-height:360px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -45px rgba(0,0,0,.9)}
+.channel-panel.on{display:grid}
+.channel-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.channel-label{font-size:12.5px;font-weight:600;color:#B4B8C2}
+.channel-copy h3{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.15;
+  color:#F7F8F8;margin-bottom:10px}
+.channel-copy .lead{font-size:14px;color:#8A8F98;line-height:1.75;margin-bottom:14px;max-width:480px}
+.channel-copy ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.channel-copy ul li{position:relative;padding-left:14px;font-size:12.5px;color:#9AA0AD;line-height:1.65}
+.channel-copy ul li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;
+  border-radius:50%;background:#7C85FF;opacity:.85}
+.channel-copy ul li b{color:#E6E8EE;font-weight:600}
+.channel-foot .card-btn{display:inline-flex;width:auto;justify-content:flex-start;gap:10px;
+  padding:11px 16px;border-radius:10px}
+.channel-preview{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:270px;
+  border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(0,0,0,.25)}
+.channel-preview .search-guide{margin:0;background:rgba(255,255,255,.03);
+  border-color:rgba(255,255,255,.08)}
+.channel-preview .search-box-mock{background:rgba(255,255,255,.035)}
+.mini-list{display:flex;flex-direction:column}
+.mini-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;
+  border-bottom:1px dashed rgba(255,255,255,.075);font-size:12.5px;color:#C9CDD6;line-height:1.5}
+.mini-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-row b{flex:none;font-family:var(--font-mono);font-size:10.5px;font-weight:500;color:#8F99FF}
+.mini-tags{display:flex;flex-wrap:wrap;gap:7px}
+.mini-tags span{display:inline-flex;padding:5px 9px;border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;background:rgba(255,255,255,.03);font-size:11px;color:#B4B8C2;line-height:1.4}
+.mini-foot{margin-top:auto;padding-top:4px;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.02em;color:#6E7480;line-height:1.6}
+
+@media(max-width:1024px){
+  .channel-panel{grid-template-columns:1fr;gap:24px;padding:26px;min-height:0}
+  .channel-copy h3{font-size:26px}
+}
+@media(max-width:820px){
+  .snap.hero h1{font-size:40px;line-height:1.08}
+  .hero h1{font-size:34px}
+  .snap.hero p{font-size:15px}
+  .channel-switch a{padding:5px 9px;font-size:11px}
+  .channel-switch a span{display:none}
+  .channel-tab{font-size:12px;padding:8px 12px}
+  .channel-copy h3{font-size:22px}
+  .channel-panel{padding:20px}
+}
+@media(max-width:560px){
+  .snap.hero h1{font-size:30px;line-height:1.12;letter-spacing:-.035em}
+  .hero h1{font-size:30px}
+  .snap.hero p{font-size:14px;line-height:1.7}
+  .brand{font-size:13.5px;gap:8px}
+  .brand-icon{width:26px;height:26px;border-radius:7px}
+  .brand-icon svg{width:14px;height:14px}
+  .nav-inner{gap:10px}
+  .channel-switch{padding:2px}
+  .channel-switch a{padding:5px 8px;font-size:10.5px}
+  .channel-tab .tab-no{display:none}
+  .channel-panel{padding:18px}
+  .channel-copy h3{font-size:21px}
+  .channel-preview{padding:16px}
+}
+
+/* ---------------- revised homepage modules ---------------- */
+.tab-kind{font-size:10.5px;font-weight:400;opacity:.55;margin-left:2px}
+.channel-copy h3{font-size:clamp(21px,2.1vw,26px);line-height:1.2}
+
+/* image previews that distinguish long-form text from video */
+.preview-label{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.08em;color:#8A8F98;text-transform:uppercase;line-height:1.5}
+.preview-kind{display:inline-flex;padding:2px 7px;border:1px solid rgba(255,255,255,.14);
+  border-radius:4px;font-size:9px;letter-spacing:.06em;color:#D0D4DC;background:rgba(255,255,255,.04)}
+.article-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.article-card{display:flex;align-items:center;gap:10px;min-width:0;padding:7px;
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.03)}
+.article-card img{flex:none;width:60px;height:38px;object-fit:cover;border-radius:6px;
+  border:1px solid rgba(255,255,255,.08)}
+.article-card div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.article-card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:11px;font-weight:500;color:#E6E8EE;line-height:1.4}
+.article-card span{font-family:var(--font-mono);font-size:9.5px;color:#8A8F98}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.video-card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.video-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);background:#15171b}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:6px;bottom:6px;width:22px;height:22px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:9px;font-style:normal;
+  border:1px solid rgba(255,255,255,.25)}
+.video-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;
+  font-size:10.5px;color:#C9CDD6;line-height:1.35}
+.video-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.video-meta i{flex:none;font-style:normal;font-family:var(--font-mono);font-size:9px;color:#8A8F98}
+.cite-line{display:flex;align-items:center;gap:8px;padding:8px 10px;
+  border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.025);
+  font-size:11px;color:#A6ACB8;line-height:1.4}
+.cite-line::before{content:"";width:6px;height:6px;border-radius:50%;background:#7C85FF;flex:none}
+
+/* quick-start flow: nodes, icons and connectors */
+.qs-grid{gap:30px}
+.qs-card{position:relative}
+.qs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.qs-ico{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;background:rgba(255,255,255,.04);color:#A9B1FF}
+.qs-ico svg{width:15px;height:15px}
+.qs-nodes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qs-nodes span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;padding:3px 7px;
+  border:1px solid rgba(255,255,255,.1);border-radius:4px;background:rgba(255,255,255,.03);
+  color:#A6ACB8;line-height:1.4}
+.qs-card:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:50%;
+  transform:translateY(-50%);font-family:var(--font-mono);font-size:15px;color:rgba(255,255,255,.25);
+  z-index:2}
+
+/* decision cards replacing the old comparison table */
+.choose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.choose-card{--cc:#7C85FF;display:flex;flex-direction:column;gap:9px;padding:22px;
+  border:1px solid rgba(255,255,255,.085);border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.choose-card[data-kind="text"]{--cc:#7C85FF}
+.choose-card[data-kind="video"]{--cc:#FF7A90}
+.choose-card[data-kind="qa"]{--cc:#5BB8FF}
+.choose-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);
+  box-shadow:0 24px 55px -40px var(--cc)}
+.choose-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.08em;color:#8A8F98}
+.choose-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cc)}
+.choose-card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#F7F8F8;line-height:1.3}
+.choose-card p{font-size:12.5px;color:#8A8F98;line-height:1.75}
+.choose-link{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:500;color:#DDE1EA}
+.choose-link svg{width:13px;height:13px;transition:transform .2s}
+.choose-card:hover .choose-link svg{transform:translateX(3px)}
+.choose-note{margin-top:14px;font-size:11.5px;color:#6E7480;line-height:1.7}
+
+@media(max-width:1024px){
+  .qs-grid{gap:14px}
+  .qs-card:not(:last-child)::after{display:none}
+}
+@media(max-width:820px){
+  .choose-grid{grid-template-columns:1fr}
+  .article-grid,.video-grid{gap:8px}
+}
+@media(max-width:560px){
+  .article-card img{width:50px;height:32px}
+  .article-card b{font-size:10.5px}
+  .video-grid{gap:8px}
+}
+
+/* hero type line moved under the headline */
+.snap.hero p.hero-kinds{max-width:620px;margin:16px auto 0;font-size:15px;font-weight:500;
+  color:#C9CDD6;line-height:1.6;letter-spacing:.01em}
+.snap.hero p.hero-kinds + p{margin-top:10px;font-size:15px;line-height:1.75}
+
+/* channel jump CTA: larger and centered across the panel */
+.channel-panel{row-gap:22px}
+.channel-foot{grid-column:1 / -1;display:flex;justify-content:center;margin-top:2px;width:100%}
+.channel-foot .card-btn{display:inline-flex;width:auto;min-width:260px;justify-content:center;gap:12px;
+  padding:14px 28px;font-size:14px;font-weight:600;border-radius:12px;white-space:nowrap}
+.channel-foot .card-btn svg{width:16px;height:16px}
+@media(max-width:820px){
+  .snap.hero p.hero-kinds{font-size:14px}
+  .channel-foot .card-btn{min-width:220px;padding:13px 22px}
+}
+@media(max-width:560px){
+  .snap.hero p.hero-kinds{font-size:13px}
+  .channel-foot .card-btn{width:100%;min-width:0}
+}
+
+/* make the three entry switches the clear primary control */
+#platforms h2{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.channel-tabs{gap:8px;margin:0 0 20px}
+.channel-tab{min-width:150px;justify-content:center;gap:10px;padding:12px 22px;
+  border-radius:12px;border-color:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.045);color:#C9CDD6;font-size:15px;font-weight:600}
+.channel-tab .tab-no{font-size:11px;opacity:.6}
+.channel-tab:not(.on):hover{background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.28);color:#fff}
+.channel-tab.on{background:#F7F8F8;color:#08090A;border-color:#F7F8F8}
+.channel-foot .card-btn{min-width:300px;padding:15px 32px;font-size:15px;border-radius:13px}
+
+@media(max-width:820px){
+  #platforms h2{font-size:18px}
+  .channel-tab{min-width:0;padding:10px 16px;font-size:14px}
+  .channel-foot .card-btn{min-width:240px;padding:13px 24px;font-size:14px}
+}
+@media(max-width:560px){
+  .channel-tab{padding:9px 12px;font-size:13px;gap:6px}
+  .channel-foot .card-btn{width:100%;min-width:0;padding:13px 20px;font-size:14px}
+}
+
+/* 公众号 preview is now a 5-item reading list */
+.article-grid{grid-template-columns:1fr;gap:8px}
+.article-card{padding:8px 10px}
+.article-card img{width:64px;height:40px}
+@media(max-width:560px){
+  .article-card img{width:50px;height:32px}
+}
+
+/* left panel copy: larger, with per-channel colour accents */
+.channel-panel[data-panel="wechat"]{--panel-accent:#A9B1FF}
+.channel-panel[data-panel="bilibili"]{--panel-accent:#FF9FB3}
+.channel-panel[data-panel="knowledge"]{--panel-accent:#7CC7FF}
+.channel-label{font-size:13px}
+.channel-copy .lead{max-width:520px;font-size:16px;line-height:1.8;color:#B4B8C2}
+.channel-copy ul{gap:9px}
+.channel-copy ul li{padding-left:16px;font-size:15px;line-height:1.75;color:#B9BEC8}
+.channel-copy ul li::before{top:.72em;width:5px;height:5px;background:var(--panel-accent,#7C85FF)}
+.channel-copy ul li b{color:var(--panel-accent,#A9B1FF);font-weight:600}
+.channel-copy ul li .coll{color:#F7F8F8;font-weight:500}
+
+@media(max-width:820px){
+  .channel-copy .lead{font-size:15px}
+  .channel-copy ul li{font-size:14px}
+}
+
+/* final statement: headline only, larger */
+.cta-band{padding:48px 32px}
+.cta-band h2{font-size:clamp(32px,4vw,52px);line-height:1.2;letter-spacing:-.035em}
+@media(max-width:820px){
+  .cta-band h2{font-size:clamp(26px,6vw,36px)}
+}
+
+
+/* knowledge membership benefits */
+.kb-assure{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.kb-assure span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(124,133,255,.4);
+  background:linear-gradient(180deg,rgba(124,133,255,.2),rgba(124,133,255,.08));
+  color:#E4E6FF;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+.kb-assure span::before{content:"";width:6px;height:6px;border-radius:50%;background:#8F99FF;
+  box-shadow:0 0 10px rgba(124,133,255,.7);flex:none}
+@media(max-width:820px){
+  .kb-assure span{padding:6px 12px;font-size:12px}
+}
+
 </style>
 </head>
-<body>
+<body class="page-doc" data-theme="linear">
+<aside class="side" aria-label="页面目录">
+  <div class="sd-brand">AI 知识库</div>
+  <p class="sd-cap">目录 / Contents</p>
+  <nav>
+    <a href="#albums"><span>01</span>内容</a>
+    <a href="#use"><span>02</span>提问</a>
+    <a href="#join"><span>03</span>加入</a>
+    <a href="#other"><span>04</span>更多</a>
+  </nav>
+
+</aside>
 <div class="bg-grid"></div><div class="bg-glow"></div>
 
 <header class="nav"><div class="wrap nav-inner">
@@ -361,12 +922,17 @@
     <span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
     复材小站
   </a>
-  <div class="nav-right">
+      <nav class="channel-switch" aria-label="内容频道">
+      <a href="./wechat.html"><span>01</span>公众号</a>
+      <a href="./bilibili.html"><span>02</span>B站</a>
+      <a href="./knowledge.html" class="on" aria-current="page"><span>03</span>AI 知识库</a>
+    </nav>
+    <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="#albums">里面有什么</a></li>
-      <li><a href="#use">能问什么</a></li>
-      <li><a href="#join">怎么加入</a></li>
-      <li><a href="#other">其他板块</a></li>
+      <li><a href="#albums">内容</a></li>
+      <li><a href="#use">提问</a></li>
+      <li><a href="#join">加入</a></li>
+      <li><a href="#other">更多</a></li>
     </ul>
     <a class="back" href="./index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -377,85 +943,205 @@
 
 <main class="wrap">
   <section class="hero reveal">
-    <div class="crumb"><a href="./index.html">首页</a><i>/</i><span>复材知识库</span></div>
-    <h1>复材知识库<span class="accent"><br>问一句就有答案</span></h1>
-    <p>标准、手册、教材、数据表、文献、供应商档案都在里面，按「选材 → 设计 → 制造 → 检测 → 适航 → 维修 → 学习 → 供应商」排好。想找资料就按分类翻，想直接要结论就问——答案会带原文页码，点开就能核对。</p>
+    <div class="crumb"><a href="./index.html">首页</a><i>/</i><span>AI 知识库</span></div>
+    <h1>问一句，<span class="accent"><br>拿到带页码的答案。</span></h1>
+    <p>标准、手册、教材、数据表、文献、供应商档案都在里面，按 10 个内容模块排好。想找资料就按目录翻，想直接要结论就问——答案会带原文 PDF 与页码，点开就能核对。</p>
     <div class="hero-cta">
       <a class="btn-primary" href="#join">申请加入知识库
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a class="btn-ghost" href="#albums">看看里面有什么
+      <a class="btn-ghost" href="#albums">浏览目录
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
       </a>
     </div>
     
+  
+    <div class="stat-row">
+      <div class="stat"><b>10</b><span>内容模块</span></div>
+      <div class="stat"><b>243</b><span>各级文件夹</span></div>
+      <div class="stat"><b>3,523</b><span>文件总数</span></div>
+      <div class="stat"><b>10</b><span>种文件类型</span></div>
+    </div>
+    <div class="kb-assure"><span>付费一次</span><span>永久权限</span><span>长久更新</span></div>
   </section>
 
   <div class="section-title reveal" id="albums">
-    <h2>里面有什么</h2>
+    <h2>知识库里有什么</h2>
+    <p>数据取自知识库实时目录 · 生成日期 2026-10-25</p>
   </div>
 
-  <div class="chips reveal"><a class="chip" href="#c1">1-选材</a><a class="chip" href="#c2">2-设计</a><a class="chip" href="#c3">3-制造</a><a class="chip" href="#c4">4-试验与检测</a><a class="chip" href="#c5">5-适航认证</a><a class="chip" href="#c6">6-维修与修理</a><a class="chip" href="#c7">7-学习资源</a><a class="chip" href="#c8">8-供应商信息</a><a class="chip" href="#c9">9-复合材料知识分享</a></div>
+  <div class="chips reveal"><a class="chip" href="#c0">0-标准</a><a class="chip" href="#c1">1-选材</a><a class="chip" href="#c2">2-设计</a><a class="chip" href="#c3">3-制造</a><a class="chip" href="#c4">4-试验与检测</a><a class="chip" href="#c5">5-适航认证</a><a class="chip" href="#c6">6-维修与修理</a><a class="chip" href="#c7">7-学习资源</a><a class="chip" href="#c8">8-供应商信息</a><a class="chip" href="#c9">9-复合材料知识分享</a></div>
 
   
 
-  <div class="cards"><article class="card reveal" id="c1" data-name="1-选材">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><span class="card-no">01</span><h3>1-选材</h3></div>
-  </div>
-  <div class="card-desc">碳纤维 / 预浸料 / 胶粘剂 / 织物 / 芯材的产品数据表与选型手册</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">光威材料</span></div><div class="brief">光威复材的碳纤维产品资料</div></li><li class="sub"><div class="sub-hd"><span class="sn">ASM材料手册</span></div><div class="brief">ASM Handbook 复合材料分册</div></li><li class="sub"><div class="sub-hd"><span class="sn">航空材料手册</span></div><div class="brief">国内航空材料选用手册各分卷</div></li><li class="sub"><div class="sub-hd"><span class="sn">选型指南与手册</span></div><div class="brief">材料选用流程、对比矩阵与术语标准</div></li><li class="sub"><div class="sub-hd"><span class="sn">工装材料</span></div><div class="brief">模具、脱模剂与真空袋辅材</div></li><li class="sub"><div class="sub-hd"><span class="sn">热塑性复合材料</span></div><div class="brief">PEEK / PPS / PEI 基预浸料与成型</div></li><li class="sub"><div class="sub-hd"><span class="sn">液体成型树脂</span></div><div class="brief">RTM / VARI / RFI 用树脂体系</div></li><li class="sub"><div class="sub-hd"><span class="sn">芯材（蜂窝/泡沫）</span></div><div class="brief">蜂窝与泡沫两大类芯材</div><div class="sub3"><div class="g"><span class="gn">蜂窝芯材</span></div><div class="brief">蜂窝芯材规格与性能数据</div><div class="g"><span class="gn">泡沫芯材</span></div><div class="brief">PMI 泡沫与轻木芯材</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">织物与增强材料</span></div><div class="brief">玻纤 / 碳纤 / 芳纶织物数据表</div></li><li class="sub"><div class="sub-hd"><span class="sn">结构胶粘剂</span></div><div class="brief">结构胶膜、发泡胶与表面处理方案</div></li><li class="sub"><div class="sub-hd"><span class="sn">预浸料</span></div><div class="brief">环氧 / 双马 / 聚酰亚胺预浸料数据表</div></li><li class="sub"><div class="sub-hd"><span class="sn">碳纤维丝束</span></div><div class="brief">碳纤维原丝规格与性能数据</div></li></ul>
-</article><article class="card reveal" id="c2" data-name="2-设计">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="M18 13 16.5 5.5 2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span class="card-no">02</span><h3>2-设计</h3></div>
-  </div>
-  <div class="card-desc">结构设计标准、飞机设计手册、结构力学与 CAE 仿真资料</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">01-设计标准与规范</span></div><div class="brief">结构设计相关航标与规范，分 4 类</div><div class="sub3"><div class="g"><span class="gn">研制管理</span></div><div class="brief">型号研制管理类文件</div><div class="g"><span class="gn">数字化设计与制图</span></div><div class="brief">数字化设计与制图标准</div><div class="g"><span class="gn">复合材料设计</span></div><div class="brief">军机 / 民机复材结构设计指南</div><div class="g"><span class="gn">飞机结构与系统设计</span></div><div class="brief">舱门、地板、气动外缘等要求</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">02-设计手册与教材</span></div><div class="brief">设计手册与教材，按 9 类归档</div><div class="sub3"><div class="g"><span class="gn">01-飞机设计手册</span></div><div class="brief">《飞机设计手册》各分册</div><div class="g"><span class="gn">02-MIL-HDBK-17系列</span></div><div class="brief">美军标复合材料手册 CMH-17</div><div class="g"><span class="gn">03-复合材料基础教材</span></div><div class="brief">聚合物基复材等基础教材</div><div class="g"><span class="gn">04-飞机结构设计</span></div><div class="brief">北航飞机结构设计讲义</div><div class="g"><span class="gn">05-复合材料制造工艺</span></div><div class="brief">制造工艺相关教材</div><div class="g"><span class="gn">06-先进复合材料专题</span></div><div class="brief">先进复材专题资料</div><div class="g"><span class="gn">07-机械设计手册</span></div><div class="brief">机械设计工具书</div><div class="g"><span class="gn">08-直升机设计</span></div><div class="brief">直升机结构设计资料</div><div class="g"><span class="gn">09-其他工具书</span></div><div class="brief">其他设计工具书</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">03-结构力学与强度分析</span></div><div class="brief">层合板力学、失效分析与优化设计</div></li><li class="sub"><div class="sub-hd"><span class="sn">04-连接设计</span></div><div class="brief">机械连接与胶接设计</div></li><li class="sub"><div class="sub-hd"><span class="sn">05-损伤容限与耐久性设计</span></div><div class="brief">冲击损伤、疲劳与耐久性</div></li><li class="sub"><div class="sub-hd"><span class="sn">06-结构健康监测</span></div><div class="brief">SHM 技术与损伤检测</div></li><li class="sub"><div class="sub-hd"><span class="sn">07-数字化设计</span></div><div class="brief">数字孪生与参数化设计</div></li><li class="sub"><div class="sub-hd"><span class="sn">08-CAE分析</span></div><div class="brief">HyperWorks 等有限元教程</div></li><li class="sub"><div class="sub-hd"><span class="sn">09-典型部件设计</span></div><div class="brief">直升机、无人机等部件案例</div></li></ul>
-</article><article class="card reveal" id="c3" data-name="3-制造">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="card-no">03</span><h3>3-制造</h3></div>
-  </div>
-  <div class="card-desc">工艺标准、航空制造工程手册、成型工艺与软件教程</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">01-制造工艺标准</span></div><div class="brief">工艺规范、辅料标准与国标，分 3 类</div><div class="sub3"><div class="g"><span class="gn">数字化制造标准</span></div><div class="brief">数字化制造相关标准</div><div class="g"><span class="gn">飞机装配工艺标准</span></div><div class="brief">飞机装配工艺标准</div><div class="g"><span class="gn">复合材料成型工艺标准</span></div><div class="brief">真空袋、透气毡、密封胶条等 HB 规范</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">02-航空制造工程手册</span></div><div class="brief">《航空制造工程手册》全套分册</div></li><li class="sub"><div class="sub-hd"><span class="sn">03-复合材料成型工艺</span></div><div class="brief">热压罐、RTM、缠绕等工艺书籍与课件</div><div class="sub3"><div class="g"><span class="gn">复合材料工艺工程师必看：从设计到生产的全流程详解</span></div><div class="brief">从设计到生产的流程详解</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">04-装配与连接</span></div><div class="brief">机械连接与胶接装配</div></li><li class="sub"><div class="sub-hd"><span class="sn">05-数字化制造</span></div><div class="brief">自动铺放、数字化装配</div></li><li class="sub"><div class="sub-hd"><span class="sn">06-软件与工具</span></div><div class="brief">铺层设计与工艺仿真软件教程</div><div class="sub3"><div class="g"><span class="gn">Forming</span></div><div class="brief">成型仿真资料</div><div class="g"><span class="gn">CPD</span></div><div class="brief">CATIA 复合材料设计培训</div><div class="g"><span class="gn">Fibersim</span></div><div class="brief">Fibersim 铺层设计</div><div class="g"><span class="gn">PAM-RTM</span></div><div class="brief">PAM-RTM 流动仿真</div></div></li></ul>
-</article><article class="card reveal" id="c4" data-name="4-试验与检测">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6l4 9a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18l4-9V3z"/><path d="M9 3h6"/></svg></span><span class="card-no">04</span><h3>4-试验与检测</h3></div>
-  </div>
-  <div class="card-desc">力学试验方法、无损检测标准与质量控制规范</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">力学试验方法</span></div><div class="brief">拉伸 / 压缩 / 剪切 / 疲劳试验标准</div></li><li class="sub"><div class="sub-hd"><span class="sn">无损检测标准</span></div><div class="brief">超声、X 射线、声振检测标准</div></li><li class="sub"><div class="sub-hd"><span class="sn">质量控制标准</span></div><div class="brief">过程控制与缺陷验收</div></li><li class="sub"><div class="sub-hd"><span class="sn">检测综合教材</span></div><div class="brief">性能测试与表征教材</div></li></ul>
-</article><article class="card reveal" id="c5" data-name="5-适航认证">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="card-no">05</span><h3>5-适航认证</h3></div>
-  </div>
-  <div class="card-desc">FAA / CCAR 规章、Nadcap 审核准则与适航培训资料</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">微信公众号优质文章</span></div><div class="brief">适航实务问答与条文解读</div></li><li class="sub"><div class="sub-hd"><span class="sn">适航书籍</span></div><div class="brief">适航符合性验证专著</div></li><li class="sub"><div class="sub-hd"><span class="sn">适航培训与综合</span></div><div class="brief">培训课件与审定案例</div></li><li class="sub"><div class="sub-hd"><span class="sn">Nadcap审核认证</span></div><div class="brief">AC7118 复材工艺审核准则</div></li><li class="sub"><div class="sub-hd"><span class="sn">CCAR中国民航规章</span></div><div class="brief">CCAR 规章与 AP 审定程序</div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料适航课件</span></div><div class="brief">复材适航专题培训</div></li><li class="sub"><div class="sub-hd"><span class="sn">FAA适航文件</span></div><div class="brief">AC 通告、政策声明与培训，分 3 类</div><div class="sub3"><div class="g"><span class="gn">培训课程与指南</span></div><div class="brief">FAA 培训课件</div><div class="g"><span class="gn">PS政策声明与DOT报告</span></div><div class="brief">政策声明与技术报告</div><div class="g"><span class="gn">AC咨询通告</span></div><div class="brief">AC 20-107B 等咨询通告</div></div></li></ul>
-</article><article class="card reveal" id="c6" data-name="6-维修与修理">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="card-no">06</span><h3>6-维修与修理</h3></div>
-  </div>
-  <div class="card-desc">修理标准、SRM 手册、修理教程与专著</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">修理教材与书籍</span></div><div class="brief">复材修理教材与专著</div></li><li class="sub"><div class="sub-hd"><span class="sn">修理标准与手册</span></div><div class="brief">SRM 与 HB 修理要求</div></li><li class="sub"><div class="sub-hd"><span class="sn">修理教程与案例</span></div><div class="brief">典型损伤修理案例</div></li></ul>
-</article><article class="card reveal" id="c7" data-name="7-学习资源">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="card-no">07</span><h3>7-学习资源</h3></div>
-  </div>
-  <div class="card-desc">451 篇期刊文献、专利、专业书籍与公众号文章</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">专利</span></div><div class="brief">复材相关发明专利</div></li><li class="sub"><div class="sub-hd"><span class="sn">课件与讲义</span></div><div class="brief">北航复材专题课程</div><div class="sub3"><div class="g"><span class="gn">飞机结构设计-复合材料</span></div><div class="brief">国内外应用与 RTM 成型讲义</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">文献期刊</span></div><div class="brief">按 6 个主题归档的学术论文</div><div class="sub3"><div class="g"><span class="gn">工艺</span></div><div class="brief">成型、铺放、液态成型论文</div><div class="g"><span class="gn">综合</span></div><div class="brief">综述与通用设计要求</div><div class="g"><span class="gn">设计</span></div><div class="brief">结构设计与仿真论文</div><div class="g"><span class="gn">适航</span></div><div class="brief">适航符合性验证论文</div><div class="g"><span class="gn">测试</span></div><div class="brief">力学试验与表征论文</div><div class="g"><span class="gn">材料</span></div><div class="brief">材料体系与性能论文</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">专业书籍</span></div><div class="brief">经典教材，按 3 类归档</div><div class="sub3"><div class="g"><span class="gn">01-基础理论与概论</span></div><div class="brief">复材基础理论教材</div><div class="g"><span class="gn">02-金属基复合材料</span></div><div class="brief">金属基复材专著</div><div class="g"><span class="gn">03-高分子与特种材料</span></div><div class="brief">高分子与特种材料</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">公众号文章</span></div><div class="brief">行业一线技术文章，按 5 个专题归档</div><div class="sub3"><div class="g"><span class="gn">先进复合材料技术分析【复材小站】</span></div><div class="brief">复材小站原创技术分析</div><div class="g"><span class="gn">复材专题【航空工作笔记】</span></div><div class="brief">复材基础与工艺笔记</div><div class="g"><span class="gn">无损专题【航空工作笔记】</span></div><div class="brief">无损检测笔记</div><div class="g"><span class="gn">【中译版】先进复合材料讲义汇总典藏版</span></div><div class="brief">讲义汇总中译版</div><div class="g"><span class="gn">【中译版】《复合材料指南》全文典藏版</span></div><div class="brief">复合材料指南中译版</div></div></li></ul>
-</article><article class="card reveal" id="c8" data-name="8-供应商信息">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="card-no">08</span><h3>8-供应商信息</h3></div>
-  </div>
-  <div class="card-desc">351 家供应商档案、宣传单与 1177 家去重总清单</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">供应商介绍</span></div><div class="brief">国内外复材供应商档案</div></li><li class="sub"><div class="sub-hd"><span class="sn">供应商宣传单</span></div><div class="brief">供应商产品宣传册</div></li></ul>
-</article><article class="card reveal" id="c9" data-name="9-复合材料知识分享">
-  <div class="card-hd">
-    <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="card-no">09</span><h3>9-复合材料知识分享</h3></div>
-  </div>
-  <div class="card-desc">复材小站原创的工艺、材料、结构设计与入门专题</div>
-  <ul class="subs"><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-结构设计专题资料</span></div><div class="brief">结构设计方法与案例</div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-工艺专题资料</span></div><div class="brief">六种成型工艺专题</div><div class="sub3"><div class="g"><span class="gn">热压罐成型</span></div><div class="brief">热压罐工艺资料</div><div class="g"><span class="gn">VARI成型</span></div><div class="brief">VARI 工艺资料</div><div class="g"><span class="gn">拉挤成型</span></div><div class="brief">拉挤工艺资料</div><div class="g"><span class="gn">手糊成型</span></div><div class="brief">手糊工艺资料</div><div class="g"><span class="gn">喷射成型</span></div><div class="brief">喷射工艺资料</div><div class="g"><span class="gn">RTM成型</span></div><div class="brief">RTM 工艺资料</div></div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-复合材料介绍资料</span></div><div class="brief">复材基础入门</div></li><li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-材料专题资料</span></div><div class="brief">增强材料与基体树脂</div><div class="sub3"><div class="g"><span class="gn">增强材料</span></div><div class="brief">碳纤 / 玻纤 / 芳纶</div><div class="sub4"><div class="g4"><span class="g4n">碳纤维</span><span class="g4v">1</span><div class="brief">碳纤维介绍</div></div><div class="g4"><span class="g4n">玻璃纤维</span><span class="g4v">1</span><div class="brief">玻璃纤维介绍</div></div><div class="g4"><span class="g4n">芳纶纤维</span><span class="g4v">1</span><div class="brief">芳纶纤维介绍</div></div></div><div class="g"><span class="gn">基体树脂</span></div><div class="brief">环氧、聚酯、酚醛树脂</div></div></li></ul>
-</article></div>
+  <div class="cards">
+  <article class="card reveal" id="c0" data-name="0-标准">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg></span><span class="card-no">00</span><h3>0-标准</h3></div>
+      <span class="card-badge">574 文件</span>
+    </div>
+    <div class="card-desc">4 个子夹：ASTM / GB / GJB / HB 四套标准体系。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">ASTM标准</span><span class="card-badge">139 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">GB标准</span><span class="card-badge">198 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">GJB标准</span><span class="card-badge">67 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">HB标准</span><span class="card-badge">170 文件</span></div></li>
+    </ul>
+  </article>
 
-  <div class="section-title reveal" id="use"><h2>能问什么</h2><p>5 个典型场景 · 都对应库里真实资料，照着问就行</p></div>
+  <article class="card reveal" id="c1" data-name="1-选材">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span><span class="card-no">01</span><h3>1-选材</h3></div>
+      <span class="card-badge">1,463 文件</span>
+    </div>
+    <div class="card-desc">131 个子夹：按厂商整理的材料产品资料，覆盖碳纤维、织物、预浸料、树脂、胶黏剂与芯材等。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">3M_产品资料</span><span class="card-badge">1 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">Hexcel 赫氏_产品资料</span><span class="card-badge">572 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">Syensqo 原索尔维_产品资料</span><span class="card-badge">102 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">Teijin_Tenax_帝人_产品资料</span><span class="card-badge">46 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">TenCate 东丽_产品资料</span><span class="card-badge">181 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">Toray 东丽_产品资料</span><span class="card-badge">30 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">中复神鹰_产品资料</span><span class="card-badge">1 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">中科恒泰_PMI_产品资料</span><span class="card-badge">4 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">中蓝晨光_产品资料</span><span class="card-badge">1 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">兆恒_PMI_产品资料</span><span class="card-badge">2 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">光威_产品资料_产品资料</span><span class="card-badge">16 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">吉林化纤_产品资料</span><span class="card-badge">18 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">巨石_产品资料</span><span class="card-badge">92 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">恒神_产品资料</span><span class="card-badge">70 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">戴珀_PVC_产品资料</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">戴铂_PMI_产品资料</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">汉高_产品资料</span><span class="card-badge">9 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">特一_蜂窝_产品资料</span><span class="card-badge">2 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">福建浩博_PMI_产品资料</span><span class="card-badge">6 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">芳磊_蜂窝_产品资料</span><span class="card-badge">2 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">赢创_PMI_产品资料</span><span class="card-badge">10 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">重庆玻纤_产品资料</span><span class="card-badge">292 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c2" data-name="2-设计">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="M18 13 16.5 5.5 2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span><span class="card-no">02</span><h3>2-设计</h3></div>
+      <span class="card-badge">146 文件</span>
+    </div>
+    <div class="card-desc">24 个子夹：设计手册与工具书、教材、专著、CAE、典型部件与机型。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">01-手册与工具书</span><span class="card-badge">55 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">02-教材</span><span class="card-badge">32 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">03-专著</span><span class="card-badge">35 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">04-数字化设计与CAE</span><span class="card-badge">11 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">05-典型部件与机型</span><span class="card-badge">13 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c3" data-name="3-制造">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="card-no">03</span><h3>3-制造</h3></div>
+      <span class="card-badge">83 文件</span>
+    </div>
+    <div class="card-desc">13 个子夹：制造手册、成型工艺、加工装配、工装模具与工艺软件。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">01-制造手册</span><span class="card-badge">31 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">02-成型工艺</span><span class="card-badge">19 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">03-加工技术</span><span class="card-badge">5 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">04-装配与连接</span><span class="card-badge">2 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">05-工装与模具</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">06-数字化制造</span><span class="card-badge">5 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">07-软件与工具</span><span class="card-badge">15 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">复合材料工艺工程师必看：从设计到生产的全流程详解</span><span class="card-badge">2 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c4" data-name="4-试验与检测">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6l4 9a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 18l4-9V3z"/><path d="M9 3h6"/></svg></span><span class="card-no">04</span><h3>4-试验与检测</h3></div>
+      <span class="card-badge">18 文件</span>
+    </div>
+    <div class="card-desc">4 个子夹：性能测试、健康监测、检测计量与规范化。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">01-性能测试与表征</span><span class="card-badge">8 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">02-健康监测</span><span class="card-badge">5 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">03-检测技术与计量</span><span class="card-badge">4 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">04-标准与规范化</span><span class="card-badge">1 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c5" data-name="5-适航认证">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="card-no">05</span><h3>5-适航认证</h3></div>
+      <span class="card-badge">102 文件</span>
+    </div>
+    <div class="card-desc">10 个子夹：CCAR / FAA、Nadcap、适航书籍、培训与公众号文章。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">CCAR中国民航规章</span><span class="card-badge">23 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">FAA适航文件</span><span class="card-badge">35 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">Nadcap审核认证</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">复合材料适航课件</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">微信公众号优质文章</span><span class="card-badge">25 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">适航书籍</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">适航培训与综合</span><span class="card-badge">8 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c6" data-name="6-维修与修理">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="card-no">06</span><h3>6-维修与修理</h3></div>
+      <span class="card-badge">6 文件</span>
+    </div>
+    <div class="card-desc">2 个子夹：修理教材与专著、机型与厂商修理资料。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">01-修理教材与专著</span><span class="card-badge">4 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">02-机型与厂商修理资料</span><span class="card-badge">2 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c7" data-name="7-学习资源">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="card-no">07</span><h3>7-学习资源</h3></div>
+      <span class="card-badge">656 文件</span>
+    </div>
+    <div class="card-desc">27 个子夹：文献期刊、专利、专业书籍、公众号文章、课件与航天复材资料。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">专业书籍</span><span class="card-badge">26 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">专利</span><span class="card-badge">44 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">公众号文章</span><span class="card-badge">158 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">文献期刊</span><span class="card-badge">392 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">课件与讲义</span><span class="card-badge">32 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">跨行业与航天复材</span><span class="card-badge">4 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c8" data-name="8-供应商信息">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span class="card-no">08</span><h3>8-供应商信息</h3></div>
+      <span class="card-badge">421 文件</span>
+    </div>
+    <div class="card-desc">2 个子夹：供应商介绍档案与产品宣传单。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">供应商介绍</span><span class="card-badge">351 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">供应商宣传单</span><span class="card-badge">69 文件</span></div></li>
+    </ul>
+  </article>
+
+  <article class="card reveal" id="c9" data-name="9-复合材料知识分享">
+    <div class="card-hd">
+      <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="card-no">09</span><h3>9-复合材料<br>知识分享</h3></div>
+      <span class="card-badge">27 文件</span>
+    </div>
+    <div class="card-desc">15 个子夹：复材小站原创的复合材料介绍、材料、工艺与结构设计专题资料。</div>
+    <ul class="subs">
+      <li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-复合材料介绍资料</span><span class="card-badge">3 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-工艺专题资料</span><span class="card-badge">12 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-材料专题资料</span><span class="card-badge">8 文件</span></div></li>
+      <li class="sub"><div class="sub-hd"><span class="sn">复合材料知识分享-结构设计专题资料</span><span class="card-badge">4 文件</span></div></li>
+    </ul>
+  </article>
+
+</div>
+
+  <div class="section-title reveal" id="use"><h2>可以怎么问</h2><p>5 个典型场景，都对应库里真实资料</p></div>
   <div class="scenes">
     <div class="scene reveal" style="--sc:#2563eb">
       <div class="scene-hd"><span class="scene-no">场景 01</span><h4>查材料参数与选型</h4></div>
@@ -471,7 +1157,7 @@
     </div>
     <div class="scene reveal" style="--sc:#059669">
       <div class="scene-hd"><span class="scene-no">场景 03</span><h4>查标准条款与试验方法</h4></div>
-      <div class="scene-src"><span class="cat-chip" style="color:#059669;background:rgba(5,150,105,.10);border-color:rgba(5,150,105,.28)">3-制造</span><span class="cat-chip" style="color:#0d9488;background:rgba(13,148,136,.10);border-color:rgba(13,148,136,.28)">4-试验与检测</span><b>标准号最准</b>：HB 5481、GB/T 43938.1-2024、GB/T 44323-2024</div>
+      <div class="scene-src"><span class="cat-chip" style="color:#059669;background:rgba(5,150,105,.10);border-color:rgba(5,150,105,.28)">0-标准</span><span class="cat-chip" style="color:#0d9488;background:rgba(13,148,136,.10);border-color:rgba(13,148,136,.28)">4-试验与检测</span><b>标准号最准</b>：HB 5481、GB/T 43938.1-2024、GB/T 44323-2024</div>
       <div class="q">「<mark class="k">GB/T 43938.1-2024</mark> 里薄壁管件拉伸试验的试样尺寸和加载速率是怎么规定的？」</div>
       <div class="how"><b>怎么用：</b>带上标准号最准，并要求「按条款号列出、注明原文页码」。写工艺卡或检验规程时可直接引用，不必翻标准原文逐页找。</div>
     </div>
@@ -492,7 +1178,7 @@
     <strong>三个通用技巧：</strong>① 提问里带上型号 / 标准号 / 工况，越具体越准；② 答案末尾的引用标号可点开回到原始 PDF 与页码，关键数据一定回查；③ 一次问不完就接着追问「展开第 2 点」「生成对比表 / 脑图 / 结构化笔记」，多轮对话会继承前面的上下文。
   </div>
 
-  <div class="section-title reveal" id="join"><h2>怎么加入</h2><p>三步走：装 ima → 加微信付费申请 → 进库提问 · 图片可悬停放大</p></div>
+  <div class="section-title reveal" id="join"><h2>三步开始提问</h2><p>装 ima → 加微信提交付费申请 → 进库提问</p></div>
   <div class="join-grid">
       <div class="jrow">
         <div class="jstep reveal">
@@ -515,7 +1201,7 @@
           <div class="jbody">
             <h4>加微信，提交付费申请</h4>
             <p>添加微信 <b class="hl">851338336</b>，备注「新会员申请加入」，说明要加入《复材小站专属 AI 知识库》并提交付费申请，等管理员确认开通。</p>
-            <span class="jhint jhint-money">这一步需要付费，确认开通后再进库</span>
+            <span class="jhint jhint-money">付费一次，永久权限；确认开通后再进库</span>
           </div>
         </div>
         <div class="shot-g reveal">
@@ -541,9 +1227,10 @@
           </div>
         </div>
       </div>
-    </div>    <div class="shot-note reveal">软件界面图片来自公开渠道，仅作操作示意；实际界面以 ima 官方最新版为准。</div>
+    </div>    <div class="use-tip reveal"><strong>会员权益：</strong>付费一次，即可获得永久权限；知识库资料长久更新。</div>
+    <div class="shot-note reveal">软件界面图片来自公开渠道，仅作操作示意；实际界面以 ima 官方最新版为准。</div>
 
-  <div class="section-title reveal" id="other"><h2>其他板块</h2><p>同一件事，换个载体再找一遍</p></div>
+  <div class="section-title reveal" id="other"><h2>继续探索</h2><p>也可以从公众号或 B站继续看</p></div>
   <div class="cross-grid reveal">
     <a class="cross" href="./wechat.html">
       <span class="cross-dot" style="background:var(--c-green)"></span>
@@ -565,8 +1252,8 @@
 </main>
 
 <footer><div class="wrap">
-  <strong>复材小站 · 知识库</strong>
-  <p>资料清单与条目数随库持续更新 · 数据截至 2026 年 11 月</p>
+  <strong>复材小站 · AI 知识库</strong>
+  <p>按 10 个内容模块整理，答案带原文 PDF 与页码。</p>
   <div class="links">公众号 · 复材小站 &nbsp;|&nbsp; B站 · 迷斯张的复材小站 &nbsp;|&nbsp; IMA · 复材小站专属AI知识库</div>
   <div class="beian">
     <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery" rel="noreferrer" target="_blank">粤ICP备2026174197号-1</a>
