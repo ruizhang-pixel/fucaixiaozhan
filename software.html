@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>软件培训 · CATIA CPD 与 Fibersim | 复材小站</title>
+<style>
+/* =============================================================
+   复材小站 · Linear 主题样式（内联）
+   ============================================================= */
+:root{
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface-2:#f6f6f6;
+  --text:#111111;
+  --text-soft:#555555;
+  --muted:#777777;
+  --line:#e6e6e6;
+  --line-strong:#c9c9c9;
+  --accent:#3b82f6;
+  --accent-2:#8b5cf6;
+  --c-green:#10b981;
+  --c-pink:#f43f5e;
+  --c-blue:#3b82f6;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --font-serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif SC",serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --radius:12px;
+  --radius-sm:8px;
+  --maxw:1160px;
+  --side-w:252px;
+  --nav-h:64px;
+  --nav-bg:rgba(255,255,255,.82);
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+  --shadow-pop:0 16px 40px -24px rgba(0,0,0,.35);
+  --hero-pad:96px 0 64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+svg{flex:none}
+button{font:inherit;color:inherit}
+::selection{background:rgba(120,120,120,.25)}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-weight:700;line-height:1.25}
+
+/* hidden asides / decorations by default */
+.side,.dots,.bg-grid,.bg-glow,.bg-carbon,.bg-art,.bg-art-2{display:none}
+
+/* reveal — content is always visible; the old fade-in hook is kept inert
+   so previews render instantly and never depend on IntersectionObserver. */
+.reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+/* ---------------- side rail (Reader only) ---------------- */
+.side{position:fixed;top:0;left:0;bottom:0;width:var(--side-w);z-index:90;
+  flex-direction:column;padding:22px 14px;overflow-y:auto;background:var(--surface);
+  border-right:1px solid var(--line)}
+.sd-brand{font-size:18px;font-weight:700;letter-spacing:-.01em;padding:4px 10px 2px}
+.sd-cap{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:22px 10px 8px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);
+  font-size:13px;color:var(--text-soft);transition:background .18s,color .18s}
+.side nav a span{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.side nav a:hover{background:var(--surface-2);color:var(--text)}
+.side nav a.on{background:var(--surface-2);color:var(--text);font-weight:600}
+
+/* ---------------- top nav ---------------- */
+.nav{position:sticky;top:0;z-index:80;background:var(--nav-bg);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--nav-h)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.brand-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;
+  background:var(--text);color:var(--bg)}
+.brand-icon svg{width:16px;height:16px}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none}
+.nav-links a{font-size:13px;color:var(--muted);transition:color .18s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:18px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+  padding:7px 12px;border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--text);
+  transition:border-color .18s,background .18s}
+.back:hover{border-color:var(--line-strong)}
+.back svg{width:13px;height:13px}
+
+/* ---------------- hero ---------------- */
+.hero{padding:56px 0 8px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-bottom:18px}
+.crumb a:hover{color:var(--text)}
+.crumb i{font-style:normal;opacity:.5}
+.hero h1{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.025em;line-height:1.12}
+.hero h1 .accent{color:var(--accent)}
+.hero p{max-width:760px;margin-top:16px;font-size:15px;color:var(--text-soft);line-height:1.75}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-primary,.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;
+  border-radius:var(--radius-sm);font-size:13px;font-weight:600;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--text);background:transparent}
+.btn-primary svg,.btn-ghost svg{width:14px;height:14px}
+.btn-primary:hover{filter:brightness(1.08)}
+
+/* stat strip */
+.stat-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.stat{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface)}
+.stat b{font-size:14px;letter-spacing:-.01em}
+.stat span{font-size:11px;color:var(--muted)}
+
+/* quick start */
+.quickstart{margin:0}
+.qs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qs-card{display:flex;flex-direction:column;gap:7px;padding:20px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface)}
+.qs-no{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.qs-card h3{font-size:17px;letter-spacing:-.01em}
+.qs-card p{font-size:12.5px;color:var(--text-soft);line-height:1.75}
+
+/* closing CTA band */
+.cta-band{margin:64px 0 8px;padding:40px 32px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);text-align:center}
+.cta-band h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.02em}
+.cta-band p{margin-top:8px;color:var(--text-soft);font-size:13.5px}
+.cta-band .hero-cta{justify-content:center;margin-top:20px}
+.pullquote{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);
+  font-family:var(--font-serif);font-style:italic;font-size:18px;line-height:1.7;color:var(--text-soft)}
+
+/* ---------------- homepage hero ---------------- */
+.snap{padding:0}
+.snap.hero{display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:var(--hero-pad)}
+.snap.hero h1{font-size:clamp(42px,6.2vw,78px);letter-spacing:-.04em;line-height:1.06}
+.snap.hero p{max-width:620px;margin:20px auto 0;font-size:16px;line-height:1.75}
+.tag-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;
+  color:var(--muted);margin-bottom:22px}
+.tag-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.gradient-text{color:var(--accent)}
+.text-hl{padding:0 2px;text-decoration:underline;text-decoration-color:currentColor;
+  text-underline-offset:4px;text-decoration-thickness:1px}
+.text-hl.green{color:var(--c-green)}
+.text-hl.pink{color:var(--c-pink)}
+.text-hl.blue{color:var(--c-blue)}
+.snap-inner{width:100%}
+
+/* section titles */
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:58px 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.section-title h2{font-size:24px;letter-spacing:-.015em}
+.section-title p{font-size:12px;color:var(--muted)}
+.snap .section-title{margin-top:40px}
+
+/* ---------------- home cards ---------------- */
+.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:border-color .22s,transform .22s,box-shadow .22s}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-no{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.card-badge{font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--text-soft);white-space:nowrap}
+.card-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--theme-color,var(--accent))}
+.card-icon svg{width:18px;height:18px}
+.card-platform{font-size:12.5px;font-weight:600;color:var(--text-soft)}
+.card h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;margin-bottom:8px}
+.card .lead{font-size:12.5px;color:var(--text-soft);line-height:1.72;margin-bottom:12px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.card ul li{position:relative;padding-left:13px;font-size:12px;color:var(--text-soft);line-height:1.65}
+.card ul li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;border-radius:50%;
+  background:var(--theme-color,var(--accent));opacity:.85}
+.card ul li b{color:var(--text);font-weight:600}
+.search-guide{margin-top:auto;margin-bottom:12px;padding:10px 12px;border-radius:10px;
+  background:var(--surface-2);border:1px solid var(--line)}
+.guide-title{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.guide-title svg{width:12px;height:12px}
+.search-box-mock{display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+.search-box-mock svg{width:13px;height:13px;color:var(--muted)}
+.search-box-mock code{flex:1;font-family:var(--font-mono);font-size:11.5px;color:var(--text)}
+.go-dot{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
+  background:var(--theme-color,var(--accent));color:#fff}
+.go-dot svg{width:11px;height:11px}
+.card-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;
+  border-radius:9px;background:var(--theme-color,var(--accent));color:#fff;font-size:12.5px;font-weight:600;
+  transition:filter .2s,transform .2s}
+.card-btn svg{width:15px;height:15px}
+.card-btn:hover{filter:brightness(1.08)}
+
+/* dark CTA text on light buttons */
+/* (theme files may override card-btn colors individually) */
+
+/* ---------------- comparison table ---------------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:780px;font-size:12.5px}
+th,td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;font-weight:600;color:var(--text-soft);background:var(--surface-2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--text);white-space:nowrap}
+tbody tr:hover td{background:var(--surface-2)}
+.th-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+/* ---------------- content pages ---------------- */
+.cat{margin-bottom:34px}
+.cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cat-head .num{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--accent)}
+.cat-head h3{font-size:18px;letter-spacing:-.01em}
+.cat-head .meta{font-size:11.5px;color:var(--muted);margin-left:auto}
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat-item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:8px 12px 8px 8px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cat-item .thumb{flex:none;width:96px;height:56px;border-radius:7px;overflow:hidden;background:var(--surface-2)}
+.cat-item .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat-item:hover .thumb img{transform:scale(1.04)}
+.cat-item .body{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.cat-item .nm{font-size:12.5px;font-weight:600;line-height:1.4;color:var(--text)}
+.cat-item .n{font-family:var(--font-mono);font-size:10.5px;color:var(--accent);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.05em;
+  padding:1px 6px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+.map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.map-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.map-col h3{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:3px}
+.map-col h3 .bar{width:3px;height:14px;border-radius:2px;background:var(--accent)}
+.map-col .sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.map-col ul{list-style:none}
+.map-col li{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:8px 0;
+  border-bottom:1px dashed var(--line);font-size:12.5px;color:var(--text-soft);line-height:1.55}
+.map-col li:last-child{border-bottom:none}
+.pill{flex:none;font-family:var(--font-mono);font-size:10px;padding:2px 7px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--accent);white-space:nowrap}
+
+.rank-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rank-row{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);
+  transition:background .18s}
+.rank-row:last-child{border-bottom:none}
+.rank-row:hover{background:var(--surface-2)}
+.rank-row .idx{flex:none;width:24px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.rank-row:nth-child(-n+3) .idx{color:var(--accent);font-weight:700}
+.rank-row .thumb-sm{flex:none;width:58px;height:58px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.rank-row .thumb-sm img{width:100%;height:100%;object-fit:cover}
+.rank-row .t{flex:1;font-size:13px;line-height:1.5}
+.rank-row .r{flex:none;font-family:var(--font-mono);font-size:11px;color:var(--muted);
+  display:flex;align-items:center;gap:5px;white-space:nowrap}
+.rank-row .r svg{width:12px;height:12px}
+
+.back-cta{margin-top:48px}
+.subentry{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.subentry .txt h3{font-size:16px;margin-bottom:4px}
+.subentry .txt p{font-size:12.5px;color:var(--muted)}
+.subentry .arrow{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--text);transition:all .2s}
+.subentry .arrow svg{width:16px;height:16px}
+
+/* ---------------- knowledge page ---------------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:10px 0;
+  position:sticky;top:var(--nav-h);z-index:30;background:var(--bg)}
+.chip{font-size:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text-soft);transition:all .18s;white-space:nowrap}
+.chip:hover{border-color:var(--line-strong);color:var(--text)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.card-hd > div{display:flex;align-items:center;gap:8px;min-width:0}
+.card-ico{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--accent)}
+.card-ico svg{width:16px;height:16px}
+.card-hd h3{font-size:16px;margin:0;letter-spacing:-.01em}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:10px}
+
+.card .subs{display:block;list-style:none;margin-bottom:0}
+.card .subs .sub{padding:8px 0;border-bottom:1px dashed var(--line)}
+.card .subs .sub:last-child{border-bottom:none}
+.card .subs.clipped{max-height:360px;overflow:hidden}
+.sub-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sn{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.5}
+.brief{font-size:11px;color:var(--muted);line-height:1.7;margin:3px 0 0 10px}
+.sub3{margin:6px 0 2px 10px;padding-left:9px;border-left:1px dashed var(--line)}
+.g{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;padding:3px 0}
+.gn{font-weight:600;color:var(--text-soft)}
+.gv,.g4v{font-family:var(--font-mono);font-size:10.5px;color:var(--accent)}
+.sub4{display:flex;flex-direction:column;gap:2px}
+.g4{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);padding:2px 0}
+.g4n{font-weight:600;color:var(--text-soft)}
+.more{display:block;width:100%;margin-top:10px;padding:8px;border:1px solid var(--line);
+  border-radius:8px;background:var(--surface-2);color:var(--text-soft);font-size:11px;cursor:pointer}
+.more:hover{color:var(--text);border-color:var(--line-strong)}
+
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;border-top:2px solid var(--sc,var(--accent))}
+.scene-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.scene-no{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--sc,var(--accent))}
+.scene h4{font-size:14.5px;line-height:1.4}
+.scene-src{font-size:11px;color:var(--muted);line-height:1.75;margin-bottom:10px}
+.scene-src b{color:var(--text-soft)}
+.cat-chip{display:inline-block;font-size:10px;padding:1px 6px;border:1px solid var(--line);
+  border-radius:4px;margin-right:5px;white-space:nowrap}
+.q{background:var(--surface-2);border-left:2px solid var(--sc,var(--accent));
+  border-radius:0 8px 8px 0;padding:9px 11px;font-size:12px;line-height:1.75;color:var(--text)}
+mark.k{background:transparent;color:var(--accent);font-weight:600}
+.how{font-size:11px;color:var(--muted);line-height:1.75;margin-top:8px}
+.how b{color:var(--text-soft)}
+.use-tip{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface-2);font-size:12px;color:var(--text-soft);line-height:1.85}
+.use-tip strong{color:var(--text)}
+
+.join-grid{display:flex;flex-direction:column;gap:14px}
+.jrow{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:stretch}
+.jstep{display:flex;gap:12px;padding:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius)}
+.jno{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;
+  background:var(--text);color:var(--bg);font-size:13px;font-weight:700}
+.jbody{flex:1;min-width:0}
+.jstep h4{font-size:15px;margin-bottom:5px}
+.jstep p{font-size:12.5px;color:var(--text-soft);line-height:1.75}
+.jstep p b.hl{background:var(--accent);color:#fff;border-radius:4px;padding:0 4px;
+  font-family:var(--font-mono);font-size:11.5px}
+.jhint{display:inline-block;margin-top:8px;font-size:10.5px;padding:3px 8px;border-radius:4px;
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.jhint-money{color:#b45309;background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)}
+.shot-g{position:relative;display:flex;flex-direction:column;justify-content:center;padding:14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.shot-g .fs{position:absolute;top:-10px;right:12px;font-family:var(--font-mono);font-size:9.5px;
+  padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+.shot-g figure{text-align:center}
+.shot-g img{max-height:190px;width:auto;max-width:100%;margin:0 auto;border-radius:6px}
+.shot-g figcaption{font-size:10.5px;color:var(--muted);margin-top:6px}
+.shot-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-2 img{max-height:130px}
+.shot-note{margin-top:10px;font-size:10.5px;color:var(--muted)}
+
+.cross-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cross{display:flex;align-items:center;gap:12px;padding:16px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);transition:border-color .2s,transform .2s}
+.cross-dot{flex:none;width:7px;height:7px;border-radius:50%}
+.cross-txt{flex:1;min-width:0}
+.cross-txt b{display:block;font-size:13.5px}
+.cross-txt i{font-style:normal;font-size:11px;color:var(--muted)}
+.arw{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);color:var(--text)}
+.arw svg{width:13px;height:13px}
+
+/* ---------------- footer ---------------- */
+footer{margin-top:28px;border-top:1px solid var(--line)}
+footer .wrap{padding-top:38px;padding-bottom:34px;text-align:center}
+footer strong{font-size:13px;font-weight:600;letter-spacing:.04em}
+footer p{font-size:12px;color:var(--muted);margin-top:6px}
+footer .links{font-size:11.5px;color:var(--muted);margin-top:10px}
+.beian{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;
+  margin-top:12px;font-size:11px;color:var(--muted)}
+.beian a{display:inline-flex;align-items:center;gap:4px}
+.beian a:hover{color:var(--text)}
+.beian img{display:inline-block;height:14px;width:auto}
+.sep{opacity:.4}
+
+/* ---------------- dynamic bits (knowledge) ---------------- */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:200;background:var(--accent);
+  transition:width .05s linear}
+#gotop{position:fixed;right:22px;bottom:24px;z-index:150;width:40px;height:40px;
+  display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;
+  background:var(--surface);color:var(--text);opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;cursor:pointer}
+#gotop.on{opacity:1;pointer-events:auto}
+#gotop svg{width:15px;height:15px}
+#peek{position:fixed;z-index:240;pointer-events:none;opacity:0;transition:opacity .15s;border-radius:8px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-pop);overflow:hidden}
+#peek.on{opacity:1}
+#peek img{display:block;max-width:44vw;max-height:60vh;width:auto;height:auto}
+#zoom{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:5vh 4vw;
+  background:rgba(10,10,10,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#zoom.on{display:grid}
+#zoom img{max-width:92vw;max-height:82vh;border-radius:8px;background:var(--surface);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+#zoom .zhint{position:absolute;top:16px;right:22px;font-family:var(--font-mono);font-size:10.5px;
+  color:#fff;opacity:.75}
+#zoom .zcap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:12px;color:#fff}
+img.zoomable{cursor:zoom-in}
+
+/* ---------------- responsive ---------------- */
+@media(max-width:1024px){
+  .cards-grid,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map-grid,.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .wrap{padding:0 20px}
+  .nav-inner{height:56px}
+  .nav-links{display:none}
+  .cards-grid,.cards,.cat-grid,.map-grid,.scenes{grid-template-columns:1fr}
+  .qs-grid{grid-template-columns:1fr}
+  .jrow{grid-template-columns:1fr}
+  .cross-grid{grid-template-columns:1fr}
+  .shot-2{grid-template-columns:1fr}
+  .hero{padding-top:36px}
+  .snap.hero{padding:72px 0 48px}
+  .section-title{margin:40px 0 18px}
+  .cell{display:block}
+  .rank-row{gap:10px;padding:10px 12px}
+  .rank-row .thumb-sm{width:48px;height:48px}
+  .table-wrap table{min-width:720px}
+  .cta-band{padding:30px 20px;margin-top:48px}
+}
+@media(max-width:560px){
+  .hero h1{font-size:30px}
+  .snap.hero h1{font-size:38px}
+  .card{padding:18px}
+  .cat-item .thumb{width:78px;height:48px}
+  .jstep{padding:14px}
+  .shot-g img{max-height:150px}
+}
+
+/* =============================================================
+   Variant 1 — LINEAR (dark, precise, product-grade)
+   Inspirations: linear.app — near-black canvas, indigo light,
+   tight type, soft border glow, bento cards.
+   ============================================================= */
+:root{
+  --bg:#08090A;
+  --surface:#0E0F11;
+  --surface-2:#14161A;
+  --text:#F7F8F8;
+  --text-soft:#B4B8C2;
+  --muted:#8A8F98;
+  --line:rgba(255,255,255,.085);
+  --line-strong:rgba(255,255,255,.2);
+  --accent:#7C85FF;
+  --accent-2:#C8A2FF;
+  --c-green:#7C85FF;
+  --c-pink:#FF7A90;
+  --c-blue:#5BB8FF;
+  --nav-bg:rgba(8,9,10,.74);
+  --radius:16px;
+  --radius-sm:10px;
+  --hero-pad:158px 0 104px;
+  --shadow-pop:0 30px 80px -30px rgba(0,0,0,.9);
+  --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+body{background:var(--bg);color:var(--text);letter-spacing:-.005em}
+::selection{background:rgba(124,133,255,.35);color:#fff}
+
+.bg-grid{display:block;position:fixed;inset:0;z-index:-4;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 15%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 55% at 50% 0%,#000 15%,transparent 78%)}
+.bg-glow{display:block;position:fixed;top:-330px;left:50%;transform:translateX(-50%);
+  width:1250px;height:760px;z-index:-3;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(94,106,210,.36),rgba(94,106,210,.10) 52%,transparent 74%);
+  filter:blur(50px)}
+.bg-carbon,.bg-art,.bg-art-2{display:none}
+
+/* nav */
+.nav{background:var(--nav-bg);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{color:#F7F8F8;font-weight:600;letter-spacing:-.02em}
+.brand-icon{background:linear-gradient(135deg,#FFFFFF,#C6CAFF);color:#08090A;border-radius:9px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 8px 20px -8px rgba(124,133,255,.7)}
+.nav-links a{color:var(--muted);font-size:13px}
+.nav-links a:hover{color:#F7F8F8}
+.back{color:#D8DBE4;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.03);border-radius:9px}
+.back:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2)}
+
+/* hero */
+.hero{padding:100px 0 22px}
+.crumb{color:var(--muted);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em}
+.crumb a:hover{color:#F7F8F8}
+.hero h1{font-weight:600;letter-spacing:-.045em;font-size:clamp(40px,5.4vw,66px);line-height:1.06}
+.hero h1 .accent{background:linear-gradient(180deg,#F7F8F8 10%,#9CA4FF 110%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-top:18px}
+
+.snap.hero{padding:var(--hero-pad)}
+.tag-pill{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#A7ACB9;
+  font-size:10px;letter-spacing:.12em;padding:6px 12px}
+.tag-pill .dot{background:#7C85FF;box-shadow:0 0 12px rgba(124,133,255,.9)}
+.snap.hero h1{font-weight:600;letter-spacing:-.05em;font-size:clamp(46px,6.4vw,86px);line-height:1.03}
+.gradient-text{background:linear-gradient(180deg,#FFFFFF 8%,#8F99FF 108%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.snap.hero p{color:var(--muted);font-size:16.5px;max-width:610px}
+.text-hl{padding:1px 5px;border-radius:4px;background:rgba(124,133,255,.14);text-decoration:none;
+  border-bottom:1px solid rgba(124,133,255,.45)}
+.text-hl.green{color:#A9B1FF}
+.text-hl.pink{color:#FF9FB3;background:rgba(255,122,144,.12);border-bottom-color:rgba(255,122,144,.4)}
+.text-hl.blue{color:#7CC7FF;background:rgba(91,184,255,.12);border-bottom-color:rgba(91,184,255,.4)}
+
+/* section titles */
+.section-title{border-bottom:1px solid rgba(255,255,255,.075)}
+.section-title h2{font-weight:600;letter-spacing:-.03em;font-size:26px;color:#F7F8F8}
+.section-title p{color:var(--muted);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.03em}
+
+/* cards */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border-color:rgba(255,255,255,.085);border-radius:18px;padding:24px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -45px rgba(0,0,0,.9)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(520px circle at 50% -8%,rgba(124,133,255,.16),transparent 58%)}
+.card > *{position:relative;z-index:1}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 36px 80px -40px rgba(94,106,210,.55)}
+.card-badge{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.1);color:#A7ACB9;
+  border-radius:999px;font-size:10px;letter-spacing:.02em}
+.card-icon{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);
+  border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.card-platform{color:#B4B8C2;font-weight:600}
+.card h3{color:#F7F8F8;font-weight:600;letter-spacing:-.025em;font-size:21px}
+.card .lead{color:var(--muted)}
+.card ul li{color:#9AA0AD}
+.card ul li b{color:#E6E8EE}
+.search-guide{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.075)}
+.guide-title{color:var(--muted);font-family:var(--font-mono);font-size:10px;letter-spacing:.03em}
+.search-box-mock{background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.1);border-radius:9px}
+.search-box-mock code{color:#DDE1EA}
+.go-dot{background:var(--theme-color,var(--accent));color:#fff}
+.card-btn{background:#F7F8F8;color:#08090A;border-radius:10px;font-weight:600}
+.card-btn:hover{background:#E4E6FF}
+
+/* table */
+.table-wrap{background:rgba(255,255,255,.018);border-color:rgba(255,255,255,.08);border-radius:18px}
+th{background:rgba(255,255,255,.03);color:var(--muted);font-family:var(--font-mono);
+  font-size:10.5px;letter-spacing:.05em;border-color:rgba(255,255,255,.07)}
+td{color:#C9CDD6;border-color:rgba(255,255,255,.07)}
+td:first-child{color:#F7F8F8}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+
+/* content pages */
+.cat-head .num{color:#8F99FF;font-size:10.5px;letter-spacing:.1em}
+.cat-head h3{font-weight:600;letter-spacing:-.02em;font-size:19px}
+.cat-item{background:rgba(255,255,255,.032);border-color:rgba(255,255,255,.08);border-radius:12px}
+.cat-item:hover{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.18);
+  transform:translateY(-2px);box-shadow:0 24px 50px -36px rgba(124,133,255,.6)}
+.cat-item .thumb{border-radius:8px}
+.cat-item .nm{color:#EDEEF3;font-weight:600}
+.cat-item .n{color:#9AA2FF}
+.tag{border-color:rgba(255,255,255,.12);color:var(--muted);background:rgba(255,255,255,.04)}
+.map-col{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.08);border-radius:14px}
+.map-col h3{font-weight:600;letter-spacing:-.02em;color:#F7F8F8}
+.map-col h3 .bar{background:#7C85FF}
+.map-col .sub{color:var(--muted)}
+.map-col li{color:#A6ACB8;border-bottom-color:rgba(255,255,255,.075)}
+.pill{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#BFC5FF}
+.rank-list{background:rgba(255,255,255,.022);border-color:rgba(255,255,255,.08);border-radius:14px}
+.rank-row{border-bottom-color:rgba(255,255,255,.07)}
+.rank-row:hover{background:rgba(255,255,255,.03)}
+.rank-row .idx{color:#6E7480}
+.rank-row:nth-child(-n+3) .idx{color:#A9B1FF}
+.rank-row .t{color:#E6E8EE}
+.rank-row .r{color:var(--muted)}
+.subentry{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.085);border-radius:14px}
+.subentry:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.subentry .txt h3{color:#F7F8F8;font-weight:600;letter-spacing:-.02em}
+.subentry .txt p{color:var(--muted)}
+.subentry .arrow{border-color:rgba(255,255,255,.14);color:#C5C8FF}
+
+/* knowledge page */
+.btn-primary{background:#F7F8F8;color:#08090A;border-color:#F7F8F8;border-radius:10px}
+.btn-primary:hover{background:#E4E6FF;border-color:#E4E6FF;filter:none}
+.btn-ghost{border-color:rgba(255,255,255,.15);color:#E6E8EE;background:rgba(255,255,255,.03);border-radius:10px}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.chips{background:rgba(8,9,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.05)}
+.chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#A6ACB8;
+  font-size:11.5px;padding:5px 11px}
+.chip:hover{color:#fff;border-color:rgba(255,255,255,.22)}
+.chip.on{background:#F7F8F8;color:#08090A;border-color:#F7F8F8}
+.card-hd{border-bottom-color:rgba(255,255,255,.08)}
+.card-ico{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#B9BEFF;border-radius:9px}
+.card-hd h3{color:#F7F8F8;font-weight:600}
+.card-desc{color:var(--muted)}
+.card .subs .sub{border-bottom-color:rgba(255,255,255,.075)}
+.sn{color:#E6E8EE}
+.brief{color:var(--muted)}
+.sub3{border-left-color:rgba(255,255,255,.09)}
+.g{color:#A6ACB8}
+.gn{color:#D0D4DC}
+.gv,.g4v{color:#9AA2FF}
+.g4{color:var(--muted)}
+.g4n{color:#B4B8C2}
+.more{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#A6ACB8}
+.more:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+
+.scene{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.08);border-top-color:var(--sc,var(--accent))}
+.scene h4{color:#F7F8F8;font-weight:600}
+.scene-src{color:var(--muted)}
+.scene-src b{color:#C9CDD6}
+.cat-chip{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;
+  color:#C9CDD6!important}
+.q{background:rgba(255,255,255,.04);color:#E6E8EE;border-left-color:var(--sc,var(--accent))}
+mark.k{background:rgba(124,133,255,.16);color:#C3C8FF;border-radius:3px;padding:0 2px}
+.how{color:var(--muted)}
+.how b{color:#C9CDD6}
+.use-tip{background:rgba(255,255,255,.028);border-color:rgba(255,255,255,.08);color:#A6ACB8}
+.use-tip strong{color:#F7F8F8}
+
+.jstep{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);border-radius:14px}
+.jno{background:#F7F8F8;color:#08090A}
+.jstep h4{color:#F7F8F8;font-weight:600;letter-spacing:-.01em}
+.jstep p{color:#A6ACB8}
+.jstep p b.hl{background:#7C85FF;color:#fff}
+.jhint{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:var(--muted)}
+.jhint-money{color:#FBBF24;background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.25)}
+.shot-g{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);border-radius:14px}
+.shot-g .fs{background:#7C85FF;color:#fff}
+.shot-g figcaption{color:var(--muted)}
+.shot-g img{border:1px solid rgba(255,255,255,.08)}
+.shot-note{color:#6E7480}
+
+.cross{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);border-radius:14px}
+.cross:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
+.cross-txt b{color:#F7F8F8}
+.cross-txt i{color:var(--muted)}
+.arw{border-color:rgba(255,255,255,.14);color:#D0D4DC}
+#gotop{background:#101113;border-color:rgba(255,255,255,.15);color:#F7F8F8}
+#prog{background:linear-gradient(90deg,#7C85FF,#C8A2FF)}
+#peek{background:#0E0F11;border-color:rgba(255,255,255,.12)}
+
+/* footer */
+footer{border-top-color:rgba(255,255,255,.08)}
+footer strong{color:#F7F8F8}
+footer p,footer .links,.beian{color:#6E7480}
+.beian a:hover{color:#D0D4DC}
+
+/* --- content & layout additions --- */
+.stat{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:999px}
+.stat b{font-family:var(--font-mono);color:#F7F8F8;font-weight:600}
+.stat span{color:var(--muted)}
+.qs-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  border-color:rgba(255,255,255,.085);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.qs-no{color:#8F99FF}
+.qs-card h3{color:#F7F8F8;font-weight:600;letter-spacing:-.02em}
+.qs-card p{color:var(--muted)}
+.cta-band{background:linear-gradient(180deg,rgba(124,133,255,.14),rgba(255,255,255,.02));
+  border-color:rgba(255,255,255,.1);border-radius:20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.cta-band h2{color:#F7F8F8;font-weight:600;letter-spacing:-.03em}
+.cta-band p{color:var(--muted)}
+.pullquote{border-top-color:rgba(255,255,255,.08);color:#C9CDD6}
+
+/* ---------------- channel switch (header) ---------------- */
+.channel-switch{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:3px;
+  border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.03)}
+.channel-switch a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:500;color:#8A8F98;white-space:nowrap;transition:all .18s}
+.channel-switch a span{font-family:var(--font-mono);font-size:9.5px;opacity:.55}
+.channel-switch a:hover{color:#F7F8F8}
+.channel-switch a.on{background:#F7F8F8;color:#08090A}
+.channel-switch a.on span{opacity:.55}
+
+/* ---------------- homepage channel tabs ---------------- */
+.channel-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.channel-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#A6ACB8;
+  font-size:13px;font-weight:500;cursor:pointer;transition:all .18s}
+.channel-tab .tab-no{font-family:var(--font-mono);font-size:10px;opacity:.55}
+.channel-tab:hover{color:#F7F8F8;border-color:rgba(255,255,255,.2)}
+.channel-tab.on{background:#F7F8F8;color:#08090A;border-color:#F7F8F8}
+.channel-panels{position:relative}
+.channel-panel{display:none;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;
+  padding:34px;border:1px solid rgba(255,255,255,.085);border-radius:20px;min-height:360px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -45px rgba(0,0,0,.9)}
+.channel-panel.on{display:grid}
+.channel-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.channel-label{font-size:12.5px;font-weight:600;color:#B4B8C2}
+.channel-copy h3{font-size:30px;font-weight:600;letter-spacing:-.035em;line-height:1.15;
+  color:#F7F8F8;margin-bottom:10px}
+.channel-copy .lead{font-size:14px;color:#8A8F98;line-height:1.75;margin-bottom:14px;max-width:480px}
+.channel-copy ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.channel-copy ul li{position:relative;padding-left:14px;font-size:12.5px;color:#9AA0AD;line-height:1.65}
+.channel-copy ul li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;
+  border-radius:50%;background:#7C85FF;opacity:.85}
+.channel-copy ul li b{color:#E6E8EE;font-weight:600}
+.channel-foot .card-btn{display:inline-flex;width:auto;justify-content:flex-start;gap:10px;
+  padding:11px 16px;border-radius:10px}
+.channel-preview{display:flex;flex-direction:column;gap:14px;padding:20px;min-height:270px;
+  border:1px solid rgba(255,255,255,.075);border-radius:16px;background:rgba(0,0,0,.25)}
+.channel-preview .search-guide{margin:0;background:rgba(255,255,255,.03);
+  border-color:rgba(255,255,255,.08)}
+.channel-preview .search-box-mock{background:rgba(255,255,255,.035)}
+.mini-list{display:flex;flex-direction:column}
+.mini-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;
+  border-bottom:1px dashed rgba(255,255,255,.075);font-size:12.5px;color:#C9CDD6;line-height:1.5}
+.mini-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-row b{flex:none;font-family:var(--font-mono);font-size:10.5px;font-weight:500;color:#8F99FF}
+.mini-tags{display:flex;flex-wrap:wrap;gap:7px}
+.mini-tags span{display:inline-flex;padding:5px 9px;border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;background:rgba(255,255,255,.03);font-size:11px;color:#B4B8C2;line-height:1.4}
+.mini-foot{margin-top:auto;padding-top:4px;font-family:var(--font-mono);font-size:10px;
+  letter-spacing:.02em;color:#6E7480;line-height:1.6}
+
+@media(max-width:1024px){
+  .channel-panel{grid-template-columns:1fr;gap:24px;padding:26px;min-height:0}
+  .channel-copy h3{font-size:26px}
+}
+@media(max-width:820px){
+  .snap.hero h1{font-size:40px;line-height:1.08}
+  .hero h1{font-size:34px}
+  .snap.hero p{font-size:15px}
+  .channel-switch a{padding:5px 9px;font-size:11px}
+  .channel-switch a span{display:none}
+  .channel-tab{font-size:12px;padding:8px 12px}
+  .channel-copy h3{font-size:22px}
+  .channel-panel{padding:20px}
+}
+@media(max-width:560px){
+  .snap.hero h1{font-size:30px;line-height:1.12;letter-spacing:-.035em}
+  .hero h1{font-size:30px}
+  .snap.hero p{font-size:14px;line-height:1.7}
+  .brand{font-size:13.5px;gap:8px}
+  .brand-icon{width:26px;height:26px;border-radius:7px}
+  .brand-icon svg{width:14px;height:14px}
+  .nav-inner{gap:10px}
+  .channel-switch{padding:2px}
+  .channel-switch a{padding:5px 8px;font-size:10.5px}
+  .channel-tab .tab-no{display:none}
+  .channel-panel{padding:18px}
+  .channel-copy h3{font-size:21px}
+  .channel-preview{padding:16px}
+}
+
+/* ---------------- revised homepage modules ---------------- */
+.tab-kind{font-size:10.5px;font-weight:400;opacity:.55;margin-left:2px}
+.channel-copy h3{font-size:clamp(21px,2.1vw,26px);line-height:1.2}
+
+/* image previews that distinguish long-form text from video */
+.preview-label{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.08em;color:#8A8F98;text-transform:uppercase;line-height:1.5}
+.preview-kind{display:inline-flex;padding:2px 7px;border:1px solid rgba(255,255,255,.14);
+  border-radius:4px;font-size:9px;letter-spacing:.06em;color:#D0D4DC;background:rgba(255,255,255,.04)}
+.article-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.article-card{display:flex;align-items:center;gap:10px;min-width:0;padding:7px;
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.03)}
+.article-card img{flex:none;width:60px;height:38px;object-fit:cover;border-radius:6px;
+  border:1px solid rgba(255,255,255,.08)}
+.article-card div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.article-card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:11px;font-weight:500;color:#E6E8EE;line-height:1.4}
+.article-card span{font-family:var(--font-mono);font-size:9.5px;color:#8A8F98}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.video-card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.video-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);background:#15171b}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:6px;bottom:6px;width:22px;height:22px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:9px;font-style:normal;
+  border:1px solid rgba(255,255,255,.25)}
+.video-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0;
+  font-size:10.5px;color:#C9CDD6;line-height:1.35}
+.video-meta b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.video-meta i{flex:none;font-style:normal;font-family:var(--font-mono);font-size:9px;color:#8A8F98}
+.cite-line{display:flex;align-items:center;gap:8px;padding:8px 10px;
+  border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.025);
+  font-size:11px;color:#A6ACB8;line-height:1.4}
+.cite-line::before{content:"";width:6px;height:6px;border-radius:50%;background:#7C85FF;flex:none}
+
+/* quick-start flow: nodes, icons and connectors */
+.qs-grid{gap:30px}
+.qs-card{position:relative}
+.qs-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.qs-ico{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;background:rgba(255,255,255,.04);color:#A9B1FF}
+.qs-ico svg{width:15px;height:15px}
+.qs-nodes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qs-nodes span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;padding:3px 7px;
+  border:1px solid rgba(255,255,255,.1);border-radius:4px;background:rgba(255,255,255,.03);
+  color:#A6ACB8;line-height:1.4}
+.qs-card:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:50%;
+  transform:translateY(-50%);font-family:var(--font-mono);font-size:15px;color:rgba(255,255,255,.25);
+  z-index:2}
+
+/* decision cards replacing the old comparison table */
+.choose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.choose-card{--cc:#7C85FF;display:flex;flex-direction:column;gap:9px;padding:22px;
+  border:1px solid rgba(255,255,255,.085);border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.choose-card[data-kind="text"]{--cc:#7C85FF}
+.choose-card[data-kind="video"]{--cc:#FF7A90}
+.choose-card[data-kind="qa"]{--cc:#5BB8FF}
+.choose-card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.22);
+  box-shadow:0 24px 55px -40px var(--cc)}
+.choose-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:9.5px;
+  letter-spacing:.08em;color:#8A8F98}
+.choose-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cc)}
+.choose-card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;color:#F7F8F8;line-height:1.3}
+.choose-card p{font-size:12.5px;color:#8A8F98;line-height:1.75}
+.choose-link{margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:500;color:#DDE1EA}
+.choose-link svg{width:13px;height:13px;transition:transform .2s}
+.choose-card:hover .choose-link svg{transform:translateX(3px)}
+.choose-note{margin-top:14px;font-size:11.5px;color:#6E7480;line-height:1.7}
+
+@media(max-width:1024px){
+  .qs-grid{gap:14px}
+  .qs-card:not(:last-child)::after{display:none}
+}
+@media(max-width:820px){
+  .choose-grid{grid-template-columns:1fr}
+  .article-grid,.video-grid{gap:8px}
+}
+@media(max-width:560px){
+  .article-card img{width:50px;height:32px}
+  .article-card b{font-size:10.5px}
+  .video-grid{gap:8px}
+}
+
+/* hero type line moved under the headline */
+.snap.hero p.hero-kinds{max-width:620px;margin:16px auto 0;font-size:15px;font-weight:500;
+  color:#C9CDD6;line-height:1.6;letter-spacing:.01em}
+.snap.hero p.hero-kinds + p{margin-top:10px;font-size:15px;line-height:1.75}
+
+/* channel jump CTA: larger and centered across the panel */
+.channel-panel{row-gap:22px}
+.channel-foot{grid-column:1 / -1;display:flex;justify-content:center;margin-top:2px;width:100%}
+.channel-foot .card-btn{display:inline-flex;width:auto;min-width:260px;justify-content:center;gap:12px;
+  padding:14px 28px;font-size:14px;font-weight:600;border-radius:12px;white-space:nowrap}
+.channel-foot .card-btn svg{width:16px;height:16px}
+@media(max-width:820px){
+  .snap.hero p.hero-kinds{font-size:14px}
+  .channel-foot .card-btn{min-width:220px;padding:13px 22px}
+}
+@media(max-width:560px){
+  .snap.hero p.hero-kinds{font-size:13px}
+  .channel-foot .card-btn{width:100%;min-width:0}
+}
+
+/* make the three entry switches the clear primary control */
+#platforms h2{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.channel-tabs{gap:8px;margin:0 0 20px}
+.channel-tab{min-width:150px;justify-content:center;gap:10px;padding:12px 22px;
+  border-radius:12px;border-color:rgba(255,255,255,.16);
+  background:rgba(255,255,255,.045);color:#C9CDD6;font-size:15px;font-weight:600}
+.channel-tab .tab-no{font-size:11px;opacity:.6}
+.channel-tab:not(.on):hover{background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.28);color:#fff}
+.channel-tab.on{background:#F7F8F8;color:#08090A;border-color:#F7F8F8}
+.channel-foot .card-btn{min-width:300px;padding:15px 32px;font-size:15px;border-radius:13px}
+
+@media(max-width:820px){
+  #platforms h2{font-size:18px}
+  .channel-tab{min-width:0;padding:10px 16px;font-size:14px}
+  .channel-foot .card-btn{min-width:240px;padding:13px 24px;font-size:14px}
+}
+@media(max-width:560px){
+  .channel-tab{padding:9px 12px;font-size:13px;gap:6px}
+  .channel-foot .card-btn{width:100%;min-width:0;padding:13px 20px;font-size:14px}
+}
+
+/* 公众号 preview is now a 5-item reading list */
+.article-grid{grid-template-columns:1fr;gap:8px}
+.article-card{padding:8px 10px}
+.article-card img{width:64px;height:40px}
+@media(max-width:560px){
+  .article-card img{width:50px;height:32px}
+}
+
+/* left panel copy: larger, with per-channel colour accents */
+.channel-panel[data-panel="wechat"]{--panel-accent:#A9B1FF}
+.channel-panel[data-panel="bilibili"]{--panel-accent:#FF9FB3}
+.channel-panel[data-panel="knowledge"]{--panel-accent:#7CC7FF}
+.channel-label{font-size:13px}
+.channel-copy .lead{max-width:520px;font-size:16px;line-height:1.8;color:#B4B8C2}
+.channel-copy ul{gap:9px}
+.channel-copy ul li{padding-left:16px;font-size:15px;line-height:1.75;color:#B9BEC8}
+.channel-copy ul li::before{top:.72em;width:5px;height:5px;background:var(--panel-accent,#7C85FF)}
+.channel-copy ul li b{color:var(--panel-accent,#A9B1FF);font-weight:600}
+.channel-copy ul li .coll{color:#F7F8F8;font-weight:500}
+
+@media(max-width:820px){
+  .channel-copy .lead{font-size:15px}
+  .channel-copy ul li{font-size:14px}
+}
+
+/* final statement: headline only, larger */
+.cta-band{padding:48px 32px}
+.cta-band h2{font-size:clamp(32px,4vw,52px);line-height:1.2;letter-spacing:-.035em}
+@media(max-width:820px){
+  .cta-band h2{font-size:clamp(26px,6vw,36px)}
+}
+
+
+/* knowledge membership benefits */
+.kb-assure{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.kb-assure span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(124,133,255,.4);
+  background:linear-gradient(180deg,rgba(124,133,255,.2),rgba(124,133,255,.08));
+  color:#E4E6FF;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+.kb-assure span::before{content:"";width:6px;height:6px;border-radius:50%;background:#8F99FF;
+  box-shadow:0 0 10px rgba(124,133,255,.7);flex:none}
+@media(max-width:820px){
+  .kb-assure span{padding:6px 12px;font-size:12px}
+}
+
+
+/* home: fourth module + four-card chooser */
+.channel-panel[data-panel="software"]{--panel-accent:#8FE3C0}
+.choose-card[data-kind="software"]{--cc:#8FE3C0}
+.choose-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* home: software preview panel */
+.sw-mini-list{display:flex;flex-direction:column;gap:9px}
+.sw-mini{padding:12px 13px;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:rgba(255,255,255,.03)}
+.sw-mini-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.sw-mini-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:#8FE3C0}
+.sw-mini-top span:last-child{font-family:var(--font-mono);font-size:9px;color:#8A8F98}
+.sw-mini b{display:block;font-size:12.5px;font-weight:600;color:#E6E8EE;line-height:1.5}
+.sw-mini i{display:block;font-style:normal;margin-top:2px;font-size:10.5px;color:#8A8F98;line-height:1.55}
+.sw-mini-note{font-size:11px;line-height:1.65;color:#F3D27A;margin-top:2px}
+
+/* software training page */
+.sw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sw-soft .sw-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.03em;color:#8A8F98;margin:-2px 0 10px}
+.sw-soft .card-desc{margin-bottom:12px}
+.sw-soft .card ul{margin-bottom:0}
+.sw-soft .card ul li{color:#B9BEC8}
+.sw-soft .card ul li b{color:#E6E8EE}
+.sw-soft.cpd .card-ico{color:#A9B1FF}
+.sw-soft.fibersim .card-ico{color:#8FE3C0}
+.sw-soft.cpd .card-badge{color:#A9B1FF;background:rgba(124,133,255,.1);border-color:rgba(124,133,255,.3)}
+.sw-soft.fibersim .card-badge{color:#8FE3C0;background:rgba(143,227,192,.1);border-color:rgba(143,227,192,.3)}
+.sw-role{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.09);color:#8A8F98;font-size:12px;line-height:1.75}
+.sw-role b{color:#DDE1EA;font-weight:600}
+.sw-notice{display:flex;align-items:flex-start;gap:11px;margin:18px 0 20px;padding:14px 16px;border:1px solid rgba(251,191,36,.28);border-radius:12px;background:rgba(251,191,36,.07);color:#F3D27A;font-size:12.5px;line-height:1.75}
+.sw-notice svg{width:16px;height:16px;color:#FBBF24;margin-top:3px}
+.sw-notice strong{color:#FDE68A;font-weight:600}
+.sw-notice b{color:#FDE68A;font-weight:600}
+.sw-course{--sw-accent:#8FE3C0;padding:0;overflow:hidden;margin-bottom:16px}
+.sw-course.cpd{--sw-accent:#A9B1FF}
+.sw-course.fibersim{--sw-accent:#8FE3C0}
+.sw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:24px 26px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sw-kicker{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--sw-accent);margin-bottom:8px}
+.sw-course h3{font-size:24px;line-height:1.3;letter-spacing:-.02em;color:#F7F8F8;font-weight:600}
+.sw-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.sw-chips span{font-family:var(--font-mono);font-size:10px;line-height:1.4;color:#A6ACB8;padding:4px 9px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.03)}
+.sw-price{flex:none;text-align:right}
+.sw-price span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:#8A8F98}
+.sw-price b{display:block;font-size:36px;line-height:1.05;font-weight:600;letter-spacing:-.04em;color:#F7F8F8;font-family:var(--font-mono)}
+.sw-price em{display:block;font-style:normal;font-size:12px;color:#8A8F98;margin-top:2px}
+.sw-body{padding:18px 26px 22px}
+.sw-desc{margin:0;color:#B4B8C2;font-size:13.5px;line-height:1.8}
+.sw-branches{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}
+.sw-branch{--br:#A9B1FF;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.024);padding:16px 16px 8px}
+.sw-branch.make{--br:#FFC978}
+.sw-branch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px}
+.sw-branch-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;color:var(--br);display:block;margin-bottom:4px}
+.sw-branch h4{font-size:16px;font-weight:600;color:#F7F8F8;letter-spacing:-.01em}
+.sw-branch-meta{font-family:var(--font-mono);font-size:9.5px;color:#8A8F98;white-space:nowrap;padding-top:2px}
+.sw-mods{list-style:none;margin:0;padding:0}
+.sw-mod{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.075);color:#9AA0AD;font-size:12px;line-height:1.55}
+.sw-mod:last-child{border-bottom:none}
+.sw-mod-no{flex:none;min-width:18px;padding-top:1px;font-family:var(--font-mono);font-size:9.5px;color:var(--br,var(--sw-accent))}
+.sw-mod-main{flex:1;min-width:0}
+.sw-mod-main b{display:block;font-size:12.5px;font-weight:600;color:#E6E8EE;line-height:1.5}
+.sw-mod-main span{display:block;margin-top:2px;font-size:11px;color:#8A8F98;line-height:1.6}
+.sw-mod-time{flex:none;padding-top:1px;font-family:var(--font-mono);font-size:9.5px;color:#8A8F98;white-space:nowrap}
+.sw-note{margin:14px 0 0;font-size:11.5px;color:#8A8F98;line-height:1.7}
+.sw-doc{--sw-accent:#7CC7FF;padding:0;overflow:hidden}
+.sw-doc-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr)}
+.sw-doc-copy{padding:24px 26px}
+.sw-doc-copy h3{font-size:23px;font-weight:600;color:#F7F8F8;letter-spacing:-.02em;margin-bottom:9px}
+.sw-doc-copy p{font-size:13px;color:#B4B8C2;line-height:1.8;max-width:760px}
+.sw-doc-copy ul{list-style:none;margin:14px 0 0;display:flex;flex-direction:column;gap:7px}
+.sw-doc-copy ul li{position:relative;padding-left:14px;font-size:12px;color:#9AA0AD;line-height:1.65}
+.sw-doc-copy ul li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:#7CC7FF}
+.sw-doc-price{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:24px 26px;border-left:1px solid rgba(255,255,255,.08);background:rgba(124,133,255,.06)}
+.sw-doc-price span{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:#8A8F98}
+.sw-doc-price b{font-family:var(--font-mono);font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.04em;color:#F7F8F8;margin-top:4px}
+.sw-doc-price em{font-style:normal;font-size:12px;color:#8A8F98}
+.sw-doc-price small{display:block;margin-top:12px;font-size:11px;line-height:1.6;color:#8A8F98}
+.sw-buy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:26px;align-items:start}
+.sw-buy h3{font-size:24px;font-weight:600;letter-spacing:-.02em;color:#F7F8F8;margin-bottom:10px}
+.sw-buy p{font-size:13px;line-height:1.8;color:#B4B8C2}
+.sw-wechat{margin:18px 0 10px;padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.03)}
+.sw-wechat span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:#8A8F98}
+.sw-wechat b{display:block;margin-top:3px;font-family:var(--font-mono);font-size:26px;line-height:1.25;letter-spacing:-.02em;color:#F7F8F8}
+.sw-buy-points{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.sw-buy-points div{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.075);font-size:12px;color:#A6ACB8;line-height:1.6}
+.sw-buy-points b{flex:none;font-family:var(--font-mono);font-size:10px;color:#8FE3C0;padding-top:2px}
+.sw-remind{margin-top:12px;color:#F3D27A;font-size:12px;line-height:1.7}
+
+@media(max-width:1024px){
+  .choose-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-links{display:none}
+}
+@media(max-width:820px){
+  .sw-two,.sw-branches,.sw-doc-grid,.sw-buy{grid-template-columns:1fr}
+  .sw-head{flex-direction:column;gap:14px}
+  .sw-price{text-align:left}
+  .sw-doc-price{border-left:none;border-top:1px solid rgba(255,255,255,.08)}
+  .choose-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .back{display:none}
+  .channel-switch a{padding:4px 6px;font-size:10px;gap:4px}
+  .sw-head,.sw-body,.sw-doc-copy,.sw-doc-price{padding-left:18px;padding-right:18px}
+  .sw-branch{padding:14px 14px 6px}
+  .sw-branch-head{flex-direction:column;gap:4px}
+  .sw-branch-meta{white-space:normal}
+}
+@media(max-width:380px){
+  .brand{font-size:0;gap:0}
+}
+
+.sw-body > .sw-mods{margin-top:12px}
+
+/* ============================================================
+   software training — second pass
+   ============================================================ */
+.sw-source{margin:10px 0 0;font-size:11px;line-height:1.7;color:#767B85}
+.sw-bundle{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;margin:4px 0 14px;padding:22px 26px;border-color:rgba(124,133,255,.26);background:linear-gradient(135deg,rgba(124,133,255,.14),rgba(124,133,255,.03) 62%,rgba(255,255,255,.012))}
+.sw-bundle-copy{min-width:0}
+.sw-bundle-copy h3{font-size:22px;line-height:1.35;letter-spacing:-.02em;color:#F7F8F8;font-weight:600}
+.sw-bundle-copy p{margin:8px 0 0;font-size:13px;line-height:1.75;color:#B4B8C2;max-width:760px}
+.sw-bundle-copy .sw-chips{margin-top:12px}
+.sw-bundle-price{flex:none;text-align:right}
+.sw-bundle-price span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:#8A8F98}
+.sw-bundle-price b{display:block;margin-top:4px;font-family:var(--font-mono);font-size:42px;line-height:1;letter-spacing:-.04em;color:#F7F8F8;font-weight:600}
+.sw-bundle-price em{display:block;font-style:normal;font-size:12px;color:#8A8F98;margin-top:2px}
+.sw-bundle-price small{display:block;margin-top:6px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;color:#A9B1FF}
+.sw-course-tag{flex:none;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;color:var(--sw-accent);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.025);white-space:nowrap}
+.sw-doc-lead{max-width:940px;margin:0 0 22px;font-size:13.5px;line-height:1.8;color:#B4B8C2}
+.sw-doc-group-head{margin:26px 0 14px}
+.sw-doc-group-head.orig{margin-top:30px}
+.sw-doc-group-head .sw-kicker{display:block;margin-bottom:6px}
+.sw-doc-group-head h3{font-size:19px;line-height:1.4;letter-spacing:-.01em;color:#F7F8F8;font-weight:600}
+.sw-doc-group-head p{margin:4px 0 0;font-size:12px;line-height:1.65;color:#8A8F98}
+.sw-doc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sw-doc-item{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.sw-doc-thumb{margin:0;background:#0b0d10;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+.sw-doc-thumb img{display:block;width:100%;height:auto}
+.sw-doc-thumb figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:9.5px;line-height:1.5;color:#8A8F98}
+.sw-doc-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.sw-doc-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sw-doc-badge{font-family:var(--font-mono);font-size:9.5px;line-height:1.4;letter-spacing:.04em;color:#A6ACB8;padding:4px 8px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.03)}
+.sw-doc-badge.rec{color:#8FE3C0;border-color:rgba(143,227,192,.3);background:rgba(143,227,192,.09)}
+.sw-doc-badge.orig{color:#A9B1FF;border-color:rgba(124,133,255,.3);background:rgba(124,133,255,.1)}
+.sw-doc-body h3{font-size:19px;line-height:1.4;letter-spacing:-.01em;color:#F7F8F8}
+.sw-doc-name{margin:3px 0 8px;font-size:12px;line-height:1.6;font-weight:600;color:#E6E8EE}
+.sw-doc-body p{margin:0;font-size:12px;line-height:1.75;color:#9AA0AD}
+.sw-doc-meta{margin-top:10px;font-family:var(--font-mono);font-size:9.5px;line-height:1.6;color:#7F8490}
+.sw-doc-price-line{margin-top:auto;padding-top:14px;border-top:1px dashed rgba(255,255,255,.09);font-family:var(--font-mono);font-size:14px;line-height:1.4;font-weight:600;color:#F7F8F8}
+.sw-doc-rows{display:flex;flex-direction:column;gap:14px}
+.sw-doc-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:22px;align-items:center;padding:18px}
+.sw-doc-row-copy{display:flex;flex-direction:column;min-width:0}
+.sw-doc-row-copy h3{font-size:20px;line-height:1.4;letter-spacing:-.01em;color:#F7F8F8}
+.sw-doc-row-copy p{margin:0;font-size:12px;line-height:1.75;color:#9AA0AD}
+.sw-doc-row .sw-doc-thumb{border:1px solid rgba(255,255,255,.08);border-radius:12px}
+.sw-doc-row .sw-doc-price-line{margin-top:14px}
+.sw-cases{padding:24px 26px;margin-top:20px}
+.sw-cases-head .sw-kicker{display:block;margin-bottom:6px}
+.sw-cases-head h3{font-size:20px;line-height:1.4;letter-spacing:-.01em;color:#F7F8F8}
+.sw-cases-head p{margin:6px 0 0;font-size:12px;line-height:1.7;color:#9AA0AD;max-width:760px}
+.sw-case-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin-top:16px;align-items:start}
+.sw-case-shot{margin:0;background:#0b0d10;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.sw-case-img{height:340px;display:flex;align-items:center;justify-content:center;background:#f2f3f6;padding:8px}
+.sw-case-img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.sw-case-shot figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:9.5px;line-height:1.5;color:#8A8F98}
+
+@media(max-width:1024px){
+  .sw-doc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .sw-doc-row{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .sw-bundle{flex-direction:column;align-items:flex-start;gap:16px}
+  .sw-bundle-price{text-align:left}
+  .sw-doc-cards{grid-template-columns:1fr}
+  .sw-case-grid{grid-template-columns:1fr}
+  .sw-case-img{height:auto;min-height:260px}
+  .sw-case-img img{max-height:340px}
+}
+@media(max-width:560px){
+  .sw-bundle{padding:18px}
+  .sw-doc-body,.sw-cases{padding-left:18px;padding-right:18px}
+  .sw-doc-row{padding:16px}
+  .sw-case-img{min-height:220px}
+}
+/* software training — payment QR + video includes docs */
+.sw-bundle-copy .sw-bundle-include{margin-top:10px;font-size:12px;line-height:1.7;color:#8FE3C0}
+.sw-buy.pay{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.sw-pay{min-width:0}
+.sw-pay > .sw-kicker{display:block;margin-bottom:10px}
+.sw-qr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sw-qr{margin:0;background:#fff;border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden}
+.sw-qr img{display:block;width:100%;height:auto}
+.sw-qr figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d10;font-family:var(--font-mono);font-size:9.5px;line-height:1.5;color:#8A8F98;text-align:center}
+
+@media(max-width:820px){
+  .sw-buy.pay{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .sw-qr-grid{grid-template-columns:1fr}
+}
+/* software training — payment dialog */
+.sw-pay h4{margin:0;font-size:22px;line-height:1.35;letter-spacing:-.02em;font-weight:600;color:#F7F8F8}
+.sw-pay p{margin:8px 0 0;font-size:13px;line-height:1.75;color:#B4B8C2}
+.sw-pay .btn-primary{margin-top:18px}
+.sw-pay-dialog{--sw-accent:#8FE3C0;position:fixed;inset:0;margin:auto;width:min(760px,calc(100vw - 32px));max-height:88vh;overflow:auto;padding:26px;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#0E0F11;color:#F7F8F8;box-shadow:0 40px 120px rgba(0,0,0,.85);color-scheme:dark}
+.sw-pay-dialog::backdrop{background:rgba(3,4,5,.82);backdrop-filter:blur(6px)}
+.sw-pay-dialog[open]{animation:swPayIn .18s ease}
+@keyframes swPayIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sw-pay-dialog[open]{animation:none}}
+.sw-pay-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.sw-pay-modal-head h3{margin:0;font-size:24px;line-height:1.35;letter-spacing:-.02em;font-weight:600;color:#F7F8F8}
+.sw-pay-modal-head .sw-kicker{margin-bottom:6px}
+.sw-pay-close{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(255,255,255,.03);color:#B4B8C2;font-size:22px;line-height:1;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
+.sw-pay-close:hover{color:#fff;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.sw-pay-modal-note{margin:8px 0 0;font-size:12px;line-height:1.75;color:#B4B8C2;max-width:640px}
+.sw-pay-dialog .sw-qr-grid{margin-top:18px}
+
+@media(max-width:560px){
+  .sw-pay-dialog{padding:20px}
+}
+.sw-qr{background:#fff}
+.sw-qr .sw-qr-cap{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d10;font-family:var(--font-mono);font-size:9.5px;line-height:1.5;color:#8A8F98;text-align:center}
+/* software training — payment entry under each bundle price */
+.sw-bundle-buy{margin-top:12px}
+.sw-bundle-contact{display:block;margin-top:8px;font-family:var(--font-sans);font-size:11px;line-height:1.55;color:#8A8F98}
+.sw-bundle-contact b{color:#E6E8EE;font-weight:600}
+.sw-pay-dialog.single{width:min(460px,calc(100vw - 32px))}
+.sw-pay-dialog.single .sw-qr{width:min(100%,360px);margin:18px auto 0}
+.sw-bundle-contact b{display:inline;margin-top:0;font-family:var(--font-mono);font-size:11px;line-height:1.4;letter-spacing:0;font-weight:600;color:#E6E8EE}
+.sw-doc-exclusive{display:inline-block;margin:0 0 7px;padding:3px 9px;border:1px solid rgba(124,133,255,.25);border-radius:999px;background:rgba(124,133,255,.08);font-family:var(--font-mono);font-size:9.5px;line-height:1.5;letter-spacing:.01em;color:#A9B1FF}
+.sw-course-tag.gift{color:#FFD479;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)}
+/* software training — Fibersim document training */
+.sw-fs-doc{--sw-accent:#8FE3C0;margin-top:20px;padding:0;overflow:hidden;border-color:rgba(143,227,192,.16);background:linear-gradient(180deg,rgba(143,227,192,.035),rgba(255,255,255,.018))}
+.sw-fs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:24px 26px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sw-fs-head>div:first-child{min-width:0}
+.sw-fs-head h3{font-size:24px;line-height:1.3;letter-spacing:-.02em;font-weight:600;color:#F7F8F8}
+.sw-fs-head p{margin:8px 0 0;max-width:760px;font-size:13px;line-height:1.8;color:#B4B8C2}
+.sw-fs-head .sw-chips{margin-top:12px}
+.sw-fs-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:22px;padding:20px 26px 24px}
+.sw-fs-block h4,.sw-fs-cee h4{margin:0 0 10px;font-size:13px;line-height:1.4;letter-spacing:-.01em;font-weight:600;color:#F7F8F8}
+.sw-fs-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.sw-fs-topic{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.075);font-size:12px;line-height:1.55;color:#B4B8C2}
+.sw-fs-topic-no{flex:none;min-width:18px;padding-top:1px;font-family:var(--font-mono);font-size:9.5px;color:#8FE3C0}
+.sw-fs-cee{padding:14px 16px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.024)}
+.sw-fs-cee-item{position:relative;padding-left:12px;margin-top:6px;font-size:12px;line-height:1.65;color:#9AA0AD}
+.sw-fs-cee-item::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:#8FE3C0}
+.sw-fs-meta{grid-column:1/-1;margin:2px 0 0;font-family:var(--font-mono);font-size:10px;line-height:1.7;color:#7F8490}
+
+@media(max-width:900px){
+  .sw-fs-body{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  .sw-fs-head{flex-direction:column;gap:14px}
+}
+@media(max-width:560px){
+  .sw-fs-head,.sw-fs-body{padding-left:18px;padding-right:18px}
+  .sw-fs-topic-grid{grid-template-columns:1fr}
+}
+/* software training — Fibersim doc media */
+.sw-fs-media{grid-column:1/-1;margin-top:4px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.sw-fs-media-head h4{margin:0;font-size:13px;line-height:1.4;font-weight:600;color:#F7F8F8}
+.sw-fs-media-head p{margin:4px 0 0;font-size:12px;line-height:1.7;color:#9AA0AD}
+.sw-fs-media-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:12px;align-items:start}
+.sw-fs-shot{margin:0;background:#0b0d10;border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden}
+.sw-fs-shot-img{height:340px;display:flex;align-items:center;justify-content:center;background:#f2f3f6;padding:8px}
+.sw-fs-shot-img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.sw-fs-shot figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);font-family:var(--font-mono);font-size:9.5px;color:#8A8F98;text-align:center}
+
+@media(max-width:560px){
+  .sw-fs-media-grid{grid-template-columns:1fr}
+  .sw-fs-shot-img{height:280px}
+}
+/* software training — docs quick jump + Fibersim media rows */
+.sw-doc-entries{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+#docs,#cpd-docs,#fibersim-docs{scroll-margin-top:78px}
+.sw-fs-media-grid{grid-template-columns:1fr;gap:18px}
+.sw-fs-shot{width:100%;margin:0 auto}
+.sw-fs-shot.training{max-width:680px}
+.sw-fs-shot.models{max-width:480px}
+.sw-fs-shot-img{height:auto;display:block}
+.sw-fs-shot-img img{width:100%;height:auto;max-height:none}
+/* software training — horizontal document training switcher */
+.sw-doc-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.sw-doc-tab{appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.03);color:#B4B8C2;font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:1.3;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
+.sw-doc-tab:hover{color:#F7F8F8;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.sw-doc-tab.on{background:#F7F8F8;border-color:#F7F8F8;color:#08090A}
+.sw-doc-tab:focus-visible{outline:2px solid #7C85FF;outline-offset:2px}
+.sw-doc-slider{overflow:hidden}
+.sw-doc-slider.ready{transition:height .35s cubic-bezier(.22,.61,.36,1)}
+.sw-doc-track{display:flex;align-items:flex-start;transition:transform .48s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.sw-doc-panel{flex:0 0 100%;min-width:0}
+.sw-doc-panel > .sw-fs-doc:first-child{margin-top:0}
+@media(prefers-reduced-motion:reduce){
+  .sw-doc-slider.ready,.sw-doc-track{transition:none}
+}
+@media(max-width:560px){
+  .sw-doc-tab{padding:9px 12px;font-size:12px}
+}
+/* payment disclosure + CPD-style Fibersim materials card */
+.sw-pay-terms{display:block;margin-top:6px;font-family:var(--font-sans);font-size:10px;line-height:1.55;color:#8A8F98}
+.sw-fs-materials .sw-case-img img{width:100%;height:100%;object-fit:contain}
+@media(max-width:820px){
+  .sw-fs-materials .sw-case-img img{width:auto;height:auto;max-width:100%;max-height:340px}
+}
+/* payment dialogs — payment QR + admin contact QR */
+.sw-pay-dialog.dual{width:min(720px,calc(100vw - 32px))}
+.sw-pay-dialog.dual .sw-qr-grid{align-items:start}
+.sw-pay-dialog.dual .sw-qr{width:100%;max-width:360px;margin:0 auto}
+/* software training — applicable software versions */
+.sw-version-note{margin-top:14px;font-family:var(--font-mono);font-size:10px;line-height:1.7;letter-spacing:.02em;color:#7F8490}
+/* software training — Fibersim docs version warning */
+.sw-fs-warn{margin:8px 0 0;font-size:11px;line-height:1.7;color:#FFD479}
+/* knowledge — membership fee QR pair */
+.join-pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;width:100%}
+.join-pay-grid figure{margin:0;min-width:0;text-align:center}
+.join-pay-grid img{max-height:300px;width:auto;max-width:100%;margin:0 auto}
+.join-pay-grid figcaption{margin-top:6px}
+@media(max-width:560px){
+  .join-pay-grid{grid-template-columns:1fr}
+  .join-pay-grid img{max-height:260px}
+}
+</style>
+</head>
+<body class="page-doc" data-theme="linear">
+<aside class="side" aria-label="页面目录">
+  <div class="sd-brand">软件培训</div>
+  <p class="sd-cap">目录 / Contents</p>
+  <nav>
+    <a href="#sw"><span>01</span>软件</a>
+    <a href="#video"><span>02</span>视频培训</a>
+    <a href="#docs"><span>03</span>文档培训</a>
+  </nav>
+</aside>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+
+<header class="nav"><div class="wrap nav-inner">
+  <a href="./index.html" class="brand">
+    <span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
+    复材小站
+  </a>
+      <nav class="channel-switch" aria-label="内容频道">
+      <a href="./wechat.html"><span>01</span>公众号</a>
+      <a href="./bilibili.html"><span>02</span>B站</a>
+      <a href="./knowledge.html"><span>03</span>AI 知识库</a>
+      <a href="./software.html" class="on" aria-current="page"><span>04</span>软件培训</a>
+    </nav>
+    <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#sw">软件</a></li>
+      <li><a href="#video">视频培训</a></li>
+      <li><a href="#docs">文档培训</a></li>
+    </ul>
+    <a class="back" href="./index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      返回首页
+    </a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <div class="crumb"><a href="./index.html">首页</a><i>/</i><span>软件培训</span></div>
+    <h1>CATIA CPD 与 Fibersim<span class="accent"><br>从软件功能，到完整流程。</span></h1>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#video">查看视频培训
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+      <a class="btn-primary" href="#docs">查看文档培训
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>2</b><span>套软件</span></div>
+      <div class="stat"><b>14</b><span>个模块</span></div>
+      <div class="stat"><b>60</b><span>课时</span></div>
+      <div class="stat"><b>2</b><span>种学习方式</span></div>
+    </div>
+    <div class="sw-version-note">适用版本：CATIA V5R21 及以下版本</div>
+  </section>
+
+  <div class="section-title reveal" id="sw">
+    <h2>先认识软件</h2>
+    <p>按官方产品资料整理 · CPD 侧重设计到制造，Fibersim 侧重可制造的详细铺层</p>
+  </div>
+
+  <div class="sw-two">
+    <article class="card sw-soft cpd reveal">
+      <div class="card-hd">
+        <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></svg></span><h3>CATIA CPD</h3></div>
+        <span class="card-badge">CATIA 环境</span>
+      </div>
+      <div class="sw-sub">CATIA Composites Design (CPD) · Dassault Systèmes</div>
+      <p class="card-desc">面向航空航天、汽车等行业的复合材料设计解决方案；在 CATIA 环境中覆盖初步设计与详细设计，并在概念阶段纳入有限元分析和可制造性要求。</p>
+      <ul>
+        <li><b>一体化设计</b>：以复合材料工艺为中心，管理材料、区域和铺层定义；设计数据与 CATIA 模型原生关联，并可使用 CATIA 的知识工程能力。</li>
+        <li><b>设计到分析</b>：支持从铺层定义生成实体和内模线（IML），衔接数值分析、截面 / 爆炸图与工程图。</li>
+        <li><b>制造准备</b>：覆盖制造蒙皮交换、零件边界、材料余量、可制造性分析、展平与制造数据导出。</li>
+      </ul>
+      <div class="sw-role"><b>作用</b>：把复合材料结构的设计意图、分析输入和制造约束放在同一 CATIA 模型中，减少设计与制造之间的数据转换。</div>
+    </article>
+
+    <article class="card sw-soft fibersim reveal">
+      <div class="card-hd">
+        <div><span class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c4-3 12-3 16 0v10c-4 3-12 3-16 0V7Z"/><path d="M4 11c4 2.5 12 2.5 16 0"/><path d="M4 15c4 2.5 12 2.5 16 0"/></svg></span><h3>Fibersim</h3></div>
+        <span class="card-badge">复材工程软件</span>
+      </div>
+      <div class="sw-sub">Fibersim · Siemens Digital Industries Software</div>
+      <p class="card-desc">西门子的复合材料工程软件，支持从初步设计、详细设计到制造准备的专门工作流；通过开放的多 CAD 架构融入现有设计环境，强调设计可制造性。</p>
+      <ul>
+        <li><b>详细铺层设计</b>：支持针对具体零件的复合材料设计方法，定义层合结构、铺层顺序和铺层边界，并对复合材料数据进行验证。</li>
+        <li><b>设计与分析协同</b>：可与 Simcenter 等 CAE 系统双向更新，把分析结果和制造约束带回设计过程。</li>
+        <li><b>制造与文档</b>：支持制造特征定义、纤维行为与可制造性仿真、展平和制造文档自动化，并可将详细层压结构保存到 Teamcenter。</li>
+      </ul>
+      <div class="sw-role"><b>作用</b>：在设计发布前验证可制造性，帮助团队更高效、准确地设计、仿真和制造复合材料结构。</div>
+    </article>
+  </div>
+  <p class="sw-source reveal">资料参考：达索系统 CATIA Composites Design 官方产品资料与用户文档；西门子 Fibersim 官方产品资料与用户指南。</p>
+
+  <div class="section-title reveal" id="video">
+    <h2>视频培训</h2>
+    <p>CATIA CPD 视频培训 · 赠送 Fibersim 课程</p>
+  </div>
+
+  <div class="card sw-bundle reveal">
+    <div class="sw-bundle-copy">
+      <span class="sw-kicker">VIDEO BUNDLE</span>
+      <h3>CATIA CPD 视频培训</h3>
+      <p>购买 CPD 视频课程，赠送 Fibersim 视频课程；两门课程一起学。CPD 覆盖设计到制造的全流程，Fibersim 侧重细节铺层与制造特征。</p>
+      <p class="sw-bundle-include">参加视频培训，也会获得文档培训的全部文档资料。</p>
+      <div class="sw-chips"><span>CPD 9 个模块 / 40 课时</span><span>Fibersim 5 个模块 / 20 课时（赠送）</span><span>合计 14 个模块 / 60 课时</span></div>
+    </div>
+    <div class="sw-bundle-price">
+      <span>CPD 课程价</span><b>299</b><em>元/人</em><small>赠送 Fibersim 课程</small>
+      <button class="btn-primary sw-bundle-buy" type="button" data-pay-open="video" aria-haspopup="dialog" aria-controls="sw-pay-video-dialog" aria-label="查看 CPD 视频培训付款码">查看付款码
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <span class="sw-bundle-contact">付款后添加管理员微信<br><b>851338336</b></span>
+      <span class="sw-pay-terms">一次性付费 · 支付后不支持退货退款</span>
+    </div>
+  </div>
+
+  <div class="sw-notice reveal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
+    <div><strong>购买前请知悉</strong>　视频培训（CPD 课程，赠送 Fibersim 课程）<b>仅限在线观看，无法下载到本地观看。</b></div>
+  </div>
+
+  <article class="card sw-course cpd reveal">
+    <div class="sw-head">
+      <div>
+        <span class="sw-kicker">CATIA · CPD</span>
+        <h3>CATIA CPD 复合材料设计全流程</h3>
+        <div class="sw-chips"><span>9 个模块</span><span>40 课时</span><span>视频约 10 小时 41 分</span><span>2 个分支</span></div>
+      </div>
+      <span class="sw-course-tag">付费课程</span>
+    </div>
+    <div class="sw-body">
+      <p class="sw-desc">从材料库、Zones 与铺层开始，覆盖 ETBS、手动铺层、Grid Design，再到制造准备与 Ply Book 输出。课程分两条学习分支。</p>
+      <div class="sw-branches">
+        <div class="sw-branch design">
+          <div class="sw-branch-head">
+            <div><span class="sw-branch-tag">分支 A</span><h4>设计流程</h4></div>
+            <span class="sw-branch-meta">7 个模块 · 30 课时</span>
+          </div>
+          <div class="sw-mods">
+            <div class="sw-mod"><span class="sw-mod-no">01</span><div class="sw-mod-main"><b>复合材料设计基础与初步设计</b><span>材料库、Zones / 过渡区、ITP、导入铺层表</span></div><span class="sw-mod-time">约 1 小时 34 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">02</span><div class="sw-mod-main"><b>铺层顺序与堆叠文件</b><span>Stack Up、Sequence / Level、修改与回用</span></div><span class="sw-mod-time">约 55 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">03</span><div class="sw-mod-main"><b>区域铺层生成与 ETBS</b><span>实体 / 上表面、Refinement、ETBS、Limiting Curve</span></div><span class="sw-mod-time">约 1 小时 10 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">04</span><div class="sw-mod-main"><b>过渡区与逐层边界控制</b><span>ETBS / Shape 对应、方向、间距、逐层调整</span></div><span class="sw-mod-time">约 1 小时 21 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">05</span><div class="sw-mod-main"><b>手动铺层与分析工具</b><span>Ply Group、夹芯、爆炸图、截面、Ply Table</span></div><span class="sw-mod-time">约 1 小时 38 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">06</span><div class="sw-mod-main"><b>对称 / 镜像与图纸表达</b><span>对称铺层、镜像、Draping、工程图</span></div><span class="sw-mod-time">约 1 小时 11 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">07</span><div class="sw-mod-main"><b>Grid Design 网格化铺层设计</b><span>Grid Panel、单元划分、Laminate、Swap / Reroute</span></div><span class="sw-mod-time">约 29 分</span></div>
+          </div>
+        </div>
+        <div class="sw-branch make">
+          <div class="sw-branch-head">
+            <div><span class="sw-branch-tag">分支 B</span><h4>制造输出</h4></div>
+            <span class="sw-branch-meta">2 个模块 · 10 课时</span>
+          </div>
+          <div class="sw-mods">
+            <div class="sw-mod"><span class="sw-mod-no">08</span><div class="sw-mod-main"><b>制造准备与工艺表达</b><span>蒙皮转换、EOP、余量、搭接 / 对接、Flat Pattern</span></div><span class="sw-mod-time">约 1 小时 30 分</span></div>
+            <div class="sw-mod"><span class="sw-mod-no">09</span><div class="sw-mod-main"><b>制造输出与流程串联</b><span>IGES / DXF、Ply Book、V4 / V5、全流程回顾</span></div><span class="sw-mod-time">约 52 分</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="sw-note">建议课时包含暂停复现和练习；视频本身总长约 10 小时 41 分。两条分支合起来是完整 9 模块课程，购买 CPD 视频培训后可观看全部视频（含赠送的 Fibersim 课程）。</p>
+    </div>
+  </article>
+
+  <article class="card sw-course fibersim reveal">
+    <div class="sw-head">
+      <div>
+        <span class="sw-kicker">FIBERSIM</span>
+        <h3>Fibersim 复合材料设计</h3>
+        <div class="sw-chips"><span>5 个模块</span><span>10 个培训视频</span><span>20 课时</span><span>视频约 3 小时 40 分</span><span>Fibersim 13.1</span></div>
+      </div>
+      <span class="sw-course-tag gift">赠送课程</span>
+    </div>
+    <div class="sw-body">
+      <p class="sw-desc">从 Multi-Ply / Overlay Zone 开始，覆盖单层定义、过渡与拐角、模型合并和制造特征。</p>
+      <div class="sw-mods">
+        <div class="sw-mod"><span class="sw-mod-no">01</span><div class="sw-mod-main"><b>多层设计基础 Multi-Ply Design（A/B）</b><span>Multi-Ply / Overlay Zone、Laminate Spec、Tear Strap、内形面</span></div><span class="sw-mod-time">约 37 分 45 秒</span></div>
+        <div class="sw-mod"><span class="sw-mod-no">02</span><div class="sw-mod-main"><b>单层定义 Layer Definition（A/B/C）</b><span>Step Unit、Excel 导入、Zone to Layer、Stagger</span></div><span class="sw-mod-time">约 54 分 25 秒</span></div>
+        <div class="sw-mod"><span class="sw-mod-no">03</span><div class="sw-mod-main"><b>高级技巧 Advanced Techniques（A/B）</b><span>Zone Transition Split、Offset Spec、四种过渡类型、拐角</span></div><span class="sw-mod-time">约 34 分 53 秒</span></div>
+        <div class="sw-mod"><span class="sw-mod-no">04</span><div class="sw-mod-main"><b>模型合并 Merge Model（A）</b><span>Step 值 / 方向 / 丢层、Derived / Source Laminate、OML→IML、Skin Transfer</span></div><span class="sw-mod-time">约 27 分 26 秒</span></div>
+        <div class="sw-mod"><span class="sw-mod-no">05</span><div class="sw-mod-main"><b>制造特征 Manufacturing Features（A/B）</b><span>MFG Laminate / Rosette、Splice / Dart、幅宽仿真、Flat Pattern</span></div><span class="sw-mod-time">约 1 小时 5 分 32 秒</span></div>
+      </div>
+      <p class="sw-note">建议课时包含暂停复现和练习；视频本身总长约 3 小时 40 分。Fibersim 课程随 CPD 视频培训赠送，可观看全部 10 个培训视频。</p>
+    </div>
+  </article>
+
+  <div class="section-title reveal" id="docs">
+    <h2>文档培训</h2>
+    <p>下单 CPD 文档培训，赠送 Fibersim 文档培训</p>
+  </div>
+
+  <div class="sw-doc-tabs reveal" role="tablist" aria-label="文档培训类型">
+    <button class="sw-doc-tab on" type="button" role="tab" id="doc-tab-cpd" aria-selected="true" aria-controls="doc-panel-cpd" data-doc-tab="cpd" tabindex="0">CATIA CPD 文档培训</button>
+    <button class="sw-doc-tab" type="button" role="tab" id="doc-tab-fibersim" aria-selected="false" aria-controls="doc-panel-fibersim" data-doc-tab="fibersim" tabindex="-1">Fibersim 文档培训（赠送）</button>
+  </div>
+
+  <div class="sw-doc-slider" id="sw-doc-slider">
+    <div class="sw-doc-track" id="sw-doc-track">
+      <section class="sw-doc-panel" id="doc-panel-cpd" role="tabpanel" aria-labelledby="doc-tab-cpd">
+        <p class="sw-doc-lead reveal">CATIA CPD 文档组合一次包含以下 3 套文档的整理版与原版官方译版，均为复材小站独家整理翻译，并配套练习案例；下单后赠送 Fibersim 文档培训。</p>
+
+  <div class="card sw-bundle reveal" id="cpd-docs">
+    <div class="sw-bundle-copy">
+      <span class="sw-kicker">DOCUMENT BUNDLE</span>
+      <h3>CATIA CPD 文档培训组合</h3>
+      <p>一次购买，包含全部 CPD 文档：3 套整理版 + 3 套原版官方译版，均为复材小站独家整理翻译；练习案例与练习手册搭配使用。</p>
+      <div class="sw-chips"><span>3 套文档</span><span>整理版 + 原版译版</span><span>共 6 份</span><span>含练习案例</span><span>赠 Fibersim 文档培训</span></div>
+    </div>
+    <div class="sw-bundle-price">
+      <span>组合价</span><b>49.9</b><em>元</em><small>含赠送 Fibersim 文档</small>
+      <button class="btn-primary sw-bundle-buy" type="button" data-pay-open="docs" aria-haspopup="dialog" aria-controls="sw-pay-docs-dialog" aria-label="查看 CATIA CPD 文档培训付款码">查看付款码
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <span class="sw-bundle-contact">付款后添加管理员微信<br><b>851338336</b></span>
+      <span class="sw-pay-terms">一次性付费 · 支付后不支持退货退款</span>
+    </div>
+  </div>
+
+  <div class="sw-doc-group-head reveal">
+    <span class="sw-kicker">RECOMMENDED</span>
+    <span class="sw-doc-exclusive">【复材小站独家整理翻译】</span>
+    <h3>整理版官方培训文档</h3>
+    <p>带中文目录和分阶段结构，推荐优先选择。</p>
+  </div>
+  <div class="sw-doc-cards">
+    <article class="card sw-doc-item reveal">
+      <figure class="sw-doc-thumb">
+        <img src="./images/cpd-doc-guide-new.jpg" alt="CATIA 航空航天复合材料零件设计（CPD）培训指导手册目录预览" loading="lazy">
+        <figcaption>目录预览（第 1–2 页）· 点击放大</figcaption>
+      </figure>
+      <div class="sw-doc-body">
+        <div class="sw-doc-badges"><span class="sw-doc-badge rec">推荐</span><span class="sw-doc-badge">整理版</span></div>
+        <h3>培训指导手册</h3>
+        <div class="sw-doc-name">CATIA 航空航天复合材料零件设计（CPD）</div>
+        <p>按初步设计、工程详细设计、制造详细设计三阶段组织，含完整中文章节目录。</p>
+        <div class="sw-doc-meta">基于 CATIA V5R21 及以下版本</div>
+      </div>
+    </article>
+
+    <article class="card sw-doc-item reveal">
+      <figure class="sw-doc-thumb">
+        <img src="./images/cpd-doc-exercise-new.jpg" alt="CATIA 航空航天复合材料零件设计（CPD）培训练习册目录预览" loading="lazy">
+        <figcaption>目录预览（第 1–2 页）· 点击放大</figcaption>
+      </figure>
+      <div class="sw-doc-body">
+        <div class="sw-doc-badges"><span class="sw-doc-badge rec">推荐</span><span class="sw-doc-badge">整理版</span></div>
+        <h3>培训练习册</h3>
+        <div class="sw-doc-name">CATIA 航空航天复合材料零件设计（CPD）</div>
+        <p>与指导手册配套的章节练习，覆盖从材料目录到制造输出的完整流程。</p>
+        <div class="sw-doc-meta">基于 CATIA V5R21 及以下版本</div>
+      </div>
+    </article>
+
+    <article class="card sw-doc-item reveal">
+      <figure class="sw-doc-thumb">
+        <img src="./images/cpd-doc-grid-new.jpg" alt="CATIA 复合材料设计网格法培训教材内容预览" loading="lazy">
+        <figcaption>内容预览（第 1–2 页）· 点击放大</figcaption>
+      </figure>
+      <div class="sw-doc-body">
+        <div class="sw-doc-badges"><span class="sw-doc-badge rec">推荐</span><span class="sw-doc-badge">整理版</span></div>
+        <h3>网格法培训教材</h3>
+        <div class="sw-doc-name">CATIA 复合材料设计 · Grid Approach</div>
+        <p>用 17 项核心功能清单和 3 组操作流程图，梳理网格法铺层设计流程。</p>
+        <div class="sw-doc-meta">Grid Approach</div>
+      </div>
+    </article>
+  </div>
+
+  <div class="sw-doc-group-head orig reveal">
+    <span class="sw-kicker">ORIGINAL TRANSLATION</span>
+    <span class="sw-doc-exclusive">【复材小站独家整理翻译】</span>
+    <h3>原版官方文档（英译中）</h3>
+    <p>保留官方目录与版式，仅在原文档上做翻译。</p>
+  </div>
+  <div class="sw-doc-rows">
+    <article class="card sw-doc-row reveal">
+      <div class="sw-doc-row-copy">
+        <div class="sw-doc-badges"><span class="sw-doc-badge orig">原版官方</span><span class="sw-doc-badge">英译中</span></div>
+        <h3>软件培训指导手册</h3>
+        <div class="sw-doc-name">CATIA 航空航天复合材料零件设计（CPD） · FF V5R17</div>
+        <p>保留原版目录与版式，在官方原版文档基础上完成英译中。</p>
+      </div>
+      <figure class="sw-doc-thumb">
+        <img src="./images/cpd-doc-guide-original-v2.jpg" alt="原版 CATIA 航空航天复合材料零件设计（CPD）软件培训指导手册目录预览，带中文注释" loading="lazy">
+        <figcaption>原版目录（第 5–6 页）· 点击放大</figcaption>
+      </figure>
+    </article>
+
+    <article class="card sw-doc-row reveal">
+      <div class="sw-doc-row-copy">
+        <div class="sw-doc-badges"><span class="sw-doc-badge orig">原版官方</span><span class="sw-doc-badge">英译中</span></div>
+        <h3>软件培训练习手册</h3>
+        <div class="sw-doc-name">CATIA 航空航天复合材料零件设计（CPD） · FX V5R17</div>
+        <p>对应 44 个练习，保留原版练习目录与版式。</p>
+      </div>
+      <figure class="sw-doc-thumb">
+        <img src="./images/cpd-doc-exercise-original-v2.jpg" alt="原版 CATIA 航空航天复合材料零件设计（CPD）软件培训练习手册目录预览，带中文注释" loading="lazy">
+        <figcaption>原版目录（第 2–3 页）· 点击放大</figcaption>
+      </figure>
+    </article>
+
+    <article class="card sw-doc-row reveal">
+      <div class="sw-doc-row-copy">
+        <div class="sw-doc-badges"><span class="sw-doc-badge orig">原版官方</span><span class="sw-doc-badge">英译中</span></div>
+        <h3>CATIA CPD - Grid Approach</h3>
+        <div class="sw-doc-name">网格法官方培训资料（英译中）</div>
+        <p>原版培训资料，含课程目标与三天培训安排。</p>
+      </div>
+      <figure class="sw-doc-thumb">
+        <img src="./images/cpd-doc-grid-old.jpg" alt="原版 CATIA CPD Grid Approach 网格法培训资料预览" loading="lazy">
+        <figcaption>原版培训安排（第 3–4 页）· 点击放大</figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <article class="card sw-cases reveal">
+    <div class="sw-cases-head">
+      <span class="sw-kicker">PRACTICE CASES</span>
+      <h3>配套练习案例</h3>
+      <p>练习案例与练习手册搭配使用，按 Ex01–Ex44 组织；截图为案例目录和示例材料文件。</p>
+    </div>
+    <div class="sw-case-grid">
+      <figure class="sw-case-shot">
+        <div class="sw-case-img"><img src="./images/cpd-cases-folders.jpg" alt="CPD 练习案例 Ex01–Ex28 文件夹截图" loading="lazy"></div>
+        <figcaption>练习案例目录（Ex01–Ex28）· 点击放大</figcaption>
+      </figure>
+      <figure class="sw-case-shot">
+        <div class="sw-case-img"><img src="./images/cpd-cases-files.jpg" alt="CPD 练习案例 Ex29–Ex44 与示例材料文件截图" loading="lazy"></div>
+        <figcaption>练习案例目录（Ex29–Ex44）与示例材料文件 · 点击放大</figcaption>
+      </figure>
+    </div>
+  </article>
+
+          </section>
+
+      <section class="sw-doc-panel" id="doc-panel-fibersim" role="tabpanel" aria-labelledby="doc-tab-fibersim" inert aria-hidden="true">
+        <article class="card sw-fs-doc reveal" id="fibersim-docs">
+    <div class="sw-fs-head">
+      <div>
+        <span class="sw-kicker">FIBERSIM DOCUMENT TRAINING</span>
+        <h3>Fibersim 文档培训</h3>
+        <p class="sw-fs-warn">文档所用软件版本为 Fibersim 5.3，版本较旧，使用时请注意。</p>
+        <div class="sw-chips"><span>ACEE 1–11</span><span>CEE 基础可制造性</span><span>约 20–22 小时</span></div>
+      </div>
+      <span class="sw-course-tag gift">随 CPD 文档赠送</span>
+    </div>
+    <div class="sw-fs-body">
+      <div class="sw-fs-block">
+        <h4>ACEE 1–11 主题</h4>
+        <div class="sw-fs-topic-grid">
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">01</span>区域基础（Zone Basics）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">02</span>区域进阶（Zone Intermediate）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">03</span>曲面偏置（Surface Offset）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">04</span>芯层（Core Layer）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">05</span>区域设计练习（223 页合集）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">06</span>铺层到层（Ply to Layer）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">07</span>丢层顺序（手动）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">08</span>丢层顺序（高级）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">09</span>高级过渡（Advanced Transition）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">10</span>制造层合板（Manufacturing Laminate）</div>
+          <div class="sw-fs-topic"><span class="sw-fs-topic-no">11</span>2D 层合板（2D Laminate）</div>
+        </div>
+      </div>
+      <div class="sw-fs-cee">
+        <h4>CEE 基础可制造性</h4>
+        <div class="sw-fs-cee-item">Cowl / Dome / C-Channel 可制造性对比</div>
+        <div class="sw-fs-cee-item">Origin / Orientation / Material / Propagation Method</div>
+        <div class="sw-fs-cee-item">Standard / Geodesic / To Curve / About Curve</div>
+        <div class="sw-fs-cee-item">展开图判断与异常参数检查</div>
+      </div>
+      <p class="sw-fs-meta">建议路线：CEE 基础可制造性 → ACEE 1–11；也可直接从 ACEE 1 开始，把 CEE 作为可制造性专题补充。<br>适用对象：具备 CATIA V5 基础的工程师。</p>
+    </div>
+  </article>
+
+        <article class="card sw-cases sw-fs-materials reveal">
+          <div class="sw-cases-head">
+            <span class="sw-kicker">MATERIAL PREVIEW</span>
+            <h3>培训文档与案例数模</h3>
+            <p>11 份 ACEE 中文培训文档，以及配套的 CATIA 案例数模文件。</p>
+          </div>
+          <div class="sw-case-grid">
+            <figure class="sw-case-shot">
+              <div class="sw-case-img"><img src="./images/fibersim-doc-ppts.png" alt="Fibersim ACEE 培训文档清单截图"></div>
+              <figcaption>ACEE 培训文档（11 份）· 点击放大</figcaption>
+            </figure>
+            <figure class="sw-case-shot">
+              <div class="sw-case-img"><img src="./images/fibersim-doc-models.png" alt="Fibersim 培训案例数模文件夹截图"></div>
+              <figcaption>案例数模 · 点击放大</figcaption>
+            </figure>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+    <dialog class="sw-pay-dialog dual" id="sw-pay-video-dialog" aria-labelledby="sw-pay-video-title">
+    <div class="sw-pay-modal-head">
+      <div>
+        <span class="sw-kicker">PAYMENT</span>
+        <h3 id="sw-pay-video-title">CPD 视频培训付款码</h3>
+      </div>
+      <button class="sw-pay-close" type="button" aria-label="关闭 CPD 视频培训付款码">×</button>
+    </div>
+    <p class="sw-pay-modal-note">扫码付款后，扫描管理员微信二维码（或添加微信 851338336），获取 CPD 视频培训链接；Fibersim 课程赠送，文档培训资料一并提供。本项为一次性付费，支付后不支持退货退款，请确认后再付款。</p>
+    <div class="sw-qr-grid sw-pay-qr-grid">
+      <div class="sw-qr">
+      <img src="./images/pay-video-299.png" alt="CPD 视频培训 299 元收款码">
+      <div class="sw-qr-cap">CPD 视频培训收款码</div>
+    </div>
+      <div class="sw-qr">
+      <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码">
+      <div class="sw-qr-cap">扫码添加管理员微信，获取培训链接</div>
+    </div>
+    </div>
+  </dialog>
+
+  <dialog class="sw-pay-dialog dual" id="sw-pay-docs-dialog" aria-labelledby="sw-pay-docs-title">
+    <div class="sw-pay-modal-head">
+      <div>
+        <span class="sw-kicker">PAYMENT</span>
+        <h3 id="sw-pay-docs-title">CATIA CPD 文档培训付款码</h3>
+      </div>
+      <button class="sw-pay-close" type="button" aria-label="关闭 CATIA CPD 文档培训付款码">×</button>
+    </div>
+    <p class="sw-pay-modal-note">扫码付款后，扫描管理员微信二维码（或添加微信 851338336），获取 CATIA CPD 文档培训链接；Fibersim 文档培训资料一并赠送。本项为一次性付费，支付后不支持退货退款，请确认后再付款。</p>
+    <div class="sw-qr-grid sw-pay-qr-grid">
+      <div class="sw-qr">
+      <img src="./images/pay-doc-49-9.png" alt="文档培训 49.9 元收款码">
+      <div class="sw-qr-cap">CATIA CPD 文档培训收款码</div>
+    </div>
+      <div class="sw-qr">
+      <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码">
+      <div class="sw-qr-cap">扫码添加管理员微信，获取培训链接</div>
+    </div>
+    </div>
+  </dialog>
+
+  
+
+  <script>
+    (function () {
+      var dialogs = document.querySelectorAll('.sw-pay-dialog');
+      if (!dialogs.length) return;
+      function closeDialog(dialog) {
+        if (dialog.open) {
+          if (typeof dialog.close === 'function') dialog.close();
+          else dialog.removeAttribute('open');
+        }
+        document.body.style.overflow = '';
+      }
+      dialogs.forEach(function (dialog) {
+        var closeBtn = dialog.querySelector('.sw-pay-close');
+        if (closeBtn) closeBtn.addEventListener('click', function () { closeDialog(dialog); });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) closeDialog(dialog);
+        });
+        dialog.addEventListener('cancel', function () {
+          document.body.style.overflow = '';
+        });
+      });
+      document.querySelectorAll('[data-pay-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('aria-controls');
+          var dialog = id ? document.getElementById(id) : null;
+          if (!dialog) return;
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else dialog.setAttribute('open', '');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+    })();
+  </script>
+
+<div class="back-cta reveal">
+    <a class="subentry" href="./index.html">
+      <div class="txt"><h3>回到首页 · 四个模块总览</h3><p>公众号长文、B站视频、AI 知识库、软件培训</p></div>
+      <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+    </a>
+  </div>
+<script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.sw-doc-tab'));
+      var slider = document.getElementById('sw-doc-slider');
+      var track = document.getElementById('sw-doc-track');
+      if (!tabs.length || !slider || !track) return;
+      var panels = {
+        cpd: document.getElementById('doc-panel-cpd'),
+        fibersim: document.getElementById('doc-panel-fibersim')
+      };
+      var current = '';
+      function syncHeight() {
+        var panel = panels[current];
+        if (panel) slider.style.height = panel.offsetHeight + 'px';
+      }
+      function activate(key) {
+        if (!panels[key] || key === current) return;
+        current = key;
+        tabs.forEach(function (tab) {
+          var on = tab.getAttribute('data-doc-tab') === key;
+          tab.classList.toggle('on', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+          tab.tabIndex = on ? 0 : -1;
+        });
+        ['cpd', 'fibersim'].forEach(function (k) {
+          var panel = panels[k];
+          if (!panel) return;
+          var on = k === key;
+          panel.classList.toggle('on', on);
+          if (on) {
+            panel.removeAttribute('inert');
+            panel.setAttribute('aria-hidden', 'false');
+          } else {
+            panel.setAttribute('inert', '');
+            panel.setAttribute('aria-hidden', 'true');
+          }
+        });
+        track.style.transform = key === 'fibersim' ? 'translateX(-100%)' : 'translateX(0)';
+        syncHeight();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+          activate(tab.getAttribute('data-doc-tab'));
+        });
+        tab.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          tabs[next].focus();
+          activate(tabs[next].getAttribute('data-doc-tab'));
+        });
+      });
+      activate('cpd');
+      requestAnimationFrame(function () {
+        slider.classList.add('ready');
+        syncHeight();
+      });
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function () { syncHeight(); });
+        ['cpd', 'fibersim'].forEach(function (k) {
+          if (panels[k]) ro.observe(panels[k]);
+        });
+      }
+      window.addEventListener('resize', syncHeight);
+    })();
+  </script>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer><div class="wrap">
+  <strong>复材小站 · 软件培训</strong>
+  <p>CATIA CPD / Fibersim · 视频培训与文档培训</p>
+  <div class="links">公众号 · 复材小站 &nbsp;|&nbsp; B站 · 迷斯张的复材小站 &nbsp;|&nbsp; IMA · 复材小站专属AI知识库 &nbsp;|&nbsp; 软件培训 · CATIA CPD / Fibersim</div>
+  <div class="beian">
+    <a href="https://beian.miit.gov.cn/#/Integrated/recordQuery" rel="noreferrer" target="_blank">粤ICP备2026174197号-1</a>
+    <span class="sep">|</span>
+    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=44010602017776" rel="noreferrer" target="_blank">
+      <img src="./images/beian.png" alt="公安备案" width="22" height="24">粤公网安备44010602017776号</a>
+  </div>
+</div></footer>
+
+<script>
+(function(){var els=document.querySelectorAll('.reveal');
+ if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.05,rootMargin:'0px 0px -30px 0px'});
+ els.forEach(function(e){io.observe(e)});})();
+</script>
+
+<script>
+(function () {
+  // 阅读进度条
+  var prog = document.createElement('div');
+  prog.id = 'prog';
+  document.body.appendChild(prog);
+
+  // 回到顶部
+  var gotop = document.createElement('button');
+  gotop.id = 'gotop';
+  gotop.type = 'button';
+  gotop.setAttribute('aria-label', '回到顶部');
+  gotop.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(gotop);
+  gotop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // hover 放大预览层 + 点击灯箱
+  var peek = document.createElement('div');
+  peek.id = 'peek';
+  peek.innerHTML = '<img alt="">';
+  document.body.appendChild(peek);
+  var peekImg = peek.querySelector('img');
+
+  var zoom = document.createElement('div');
+  zoom.id = 'zoom';
+  zoom.innerHTML = '<span class="zhint">点击任意处或按 Esc 关闭</span><img alt=""><div class="zcap"></div>';
+  document.body.appendChild(zoom);
+  var zoomImg = zoom.querySelector('img');
+  var zoomCap = zoom.querySelector('.zcap');
+
+  function captionOf(img) {
+    var fig = img.closest('figure');
+    if (fig) {
+      var cap = fig.querySelector('figcaption');
+      if (cap) return cap.textContent.trim();
+    }
+    return img.getAttribute('alt') || '';
+  }
+
+  function placePeek(mx, my) {
+    var w = peek.offsetWidth, h = peek.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = mx + 26, top = my - h / 2;
+    if (left + w > vw - 16) left = mx - w - 26;
+    if (left < 16) left = 16;
+    if (top < 16) top = 16;
+    if (top + h > vh - 16) top = vh - h - 16;
+    peek.style.left = left + 'px';
+    peek.style.top = top + 'px';
+  }
+
+  var hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  document.querySelectorAll('.join-shots img, figure img, .shot img').forEach(function (img) {
+    if (img.closest('.beian')) return;
+    img.classList.add('zoomable');
+
+    if (hoverFine) {
+      img.addEventListener('mouseenter', function (e) {
+        peekImg.src = img.currentSrc || img.src;
+        peek.classList.add('on');
+        placePeek(e.clientX, e.clientY);
+      });
+      img.addEventListener('mousemove', function (e) {
+        if (peek.classList.contains('on')) placePeek(e.clientX, e.clientY);
+      });
+      img.addEventListener('mouseleave', function () {
+        peek.classList.remove('on');
+      });
+    }
+
+    img.addEventListener('click', function (e) {
+      e.preventDefault();
+      peek.classList.remove('on');
+      zoomImg.src = img.currentSrc || img.src;
+      zoomImg.alt = img.alt || '';
+      zoomCap.textContent = captionOf(img);
+      zoom.classList.add('on');
+    });
+  });
+
+  zoom.addEventListener('click', function () { zoom.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') zoom.classList.remove('on');
+  });
+
+  // 滚动联动：进度条 / 回到顶部
+  var doc = document.documentElement;
+  function onScroll() {
+    var max = doc.scrollHeight - doc.clientHeight;
+    prog.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
+    gotop.classList.toggle('on', doc.scrollTop > 640);
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 卡片目录折叠（按实际高度判断，保证折叠后各分类等高）
+  document.querySelectorAll('.card .subs').forEach(function (ul) {
+    if (ul.scrollHeight <= 360) return;
+    ul.classList.add('clipped');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more';
+    btn.textContent = '展开全部目录';
+    btn.addEventListener('click', function () {
+      var clipped = ul.classList.toggle('clipped');
+      btn.textContent = clipped ? '展开全部目录' : '收起目录';
+    });
+    ul.parentNode.insertBefore(btn, ul.nextSibling);
+  });
+  // 粘性子导航：滚动同步高亮（只高亮最靠上的可见卡片）
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
+  if ('IntersectionObserver' in window && cards.length) {
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) visible.add(en.target.id);
+        else visible.delete(en.target.id);
+      });
+      var current = null;
+      cards.forEach(function (c) { if (!current && visible.has(c.id)) current = c.id; });
+      chips.forEach(function (ch) {
+        ch.classList.toggle('on', current !== null && ch.getAttribute('href') === '#' + current);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    cards.forEach(function (c) { io.observe(c); });
+  }})();
+
+</script>
+</body></html>
