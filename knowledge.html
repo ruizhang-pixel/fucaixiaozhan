@@ -24,7 +24,7 @@
   --c-blue:#3b82f6;
   --font-sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --font-serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif SC",serif;
-  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei",monospace;
   --radius:12px;
   --radius-sm:8px;
   --maxw:1160px;
@@ -1272,6 +1272,38 @@ footer p,footer .links,.beian{color:#6E7480}
   .pay-qr-dialog{width:min(340px,calc(100vw - 24px))}
   .pay-qr-card{padding:8px 8px 12px}
 }
+/* knowledge join — open payment dialog */
+.join-pay-open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;padding:24px 14px;border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.025);text-align:center}
+.join-pay-open-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#A9B1FF}
+.join-pay-open-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.join-pay-open-btn{justify-content:center;min-width:140px}
+
+/* readability — small labels and meta text */
+.sw-chips span{font-family:var(--font-sans);font-size:12px;line-height:1.45;font-weight:500;letter-spacing:0;color:#B8BDC7;padding:5px 10px}
+.sw-bundle-price span{font-family:var(--font-sans);font-size:11.5px;letter-spacing:.01em;color:#A0A5AE}
+.sw-bundle-price small{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:#A9B1FF}
+.sw-bundle-contact{font-size:11.5px;color:#A0A5AE}
+.sw-doc-meta,.sw-fs-meta,.sw-version-note,.sw-policy-note{font-family:var(--font-sans);font-size:11.5px;line-height:1.65;letter-spacing:0;color:#9AA0AD}
+.sw-qr-cap,.sw-case-shot figcaption,.sw-doc-thumb figcaption,.sw-fs-shot figcaption{font-family:var(--font-sans);font-size:11px;line-height:1.55;letter-spacing:0;color:#A0A5AE}
+.sw-course-tag{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-doc-exclusive{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-doc-badge{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-mod-time,.sw-branch-meta{font-family:var(--font-sans);font-size:11px}
+.sw-source{font-size:11.5px;color:#8A8F98}
+.sw-soft .sw-sub{font-family:var(--font-sans);font-size:11.5px;letter-spacing:0}
+.sw-kicker{font-size:10.5px}
+.kb-price-label{font-family:var(--font-sans);font-size:11.5px;letter-spacing:.01em}
+.kb-price-note{font-size:11.5px;color:#A9AFC0}
+.join-pay-open-label{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.join-pay-open-sub{font-size:11px}
+.sw-policy-note{margin-top:5px}
+/* readability — page metadata */
+.card-badge{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.preview-label{font-family:var(--font-sans);font-size:11px;letter-spacing:.02em}
+.preview-kind{font-size:10px;letter-spacing:0}
+.mini-foot{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:#8A8F98}
+.sw-mini-tag,.sw-mini-top span:last-child{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.article-card span{font-family:var(--font-sans);font-size:10.5px}
 </style>
 </head>
 <body class="page-doc" data-theme="linear">
@@ -1340,10 +1372,9 @@ footer p,footer .links,.beian{color:#6E7480}
       <span class="kb-price-label">AI 知识库会员费</span>
       <div class="kb-price-value"><b>299</b><em>元</em></div>
       <span class="kb-price-note">付费一次 · 永久权限 · 长久更新</span>
-      <button class="btn-ghost kb-price-cta pay-qr-trigger" type="button">显示付款码
+      <button class="btn-ghost kb-price-cta" type="button" data-pay-open="knowledge" aria-haspopup="dialog" aria-controls="sw-pay-knowledge-dialog">查看付款码
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
       </button>
-      <span class="kb-price-note kb-price-note-accent">付款后添加微信申请加入</span>
     </aside>
   </section>
 
@@ -1560,7 +1591,7 @@ footer p,footer .links,.beian{color:#6E7480}
     <strong>三个通用技巧：</strong>① 提问里带上型号 / 标准号 / 工况，越具体越准；② 答案末尾的引用标号可点开回到原始 PDF 与页码，关键数据一定回查；③ 一次问不完就接着追问「展开第 2 点」「生成对比表 / 脑图 / 结构化笔记」，多轮对话会继承前面的上下文。
   </div>
 
-  <div class="section-title reveal" id="join"><h2>三步开始提问</h2><p>装 ima → 付费 299 元后加微信申请 → 进库提问</p></div>
+  <div class="section-title reveal" id="join"><h2>三步开始提问</h2><p>装 ima → 付费后加微信申请 → 进库提问</p></div>
   <div class="join-grid">
       <div class="jrow">
         <div class="jstep reveal">
@@ -1581,25 +1612,16 @@ footer p,footer .links,.beian{color:#6E7480}
         <div class="jstep reveal">
           <span class="jno">2</span>
           <div class="jbody">
-            <h4>支付会员费 299 元，付款后加微信申请加入</h4>
-            <p>点击右侧「显示付款码」按钮后扫码支付 299 元；付款后添加微信 <b class="hl">851338336</b>，备注「新会员申请加入」，说明要加入《复材小站专属 AI 知识库》，等管理员确认开通。</p>
+            <h4>支付会员费，付款后加微信申请加入</h4>
+            <p>点击右侧「查看付款码」，在弹窗中扫码支付；付款后添加微信 <b class="hl">851338336</b>，备注「新会员申请加入」，说明要加入《复材小站专属 AI 知识库》，等管理员确认开通。</p>
           </div>
         </div>
         <div class="shot-g join-pay reveal">
           <span class="fs">对应第 2 步</span>
-          <div class="join-pay-grid">
-            <figure class="join-pay-protect">
-              <div class="join-pay-protect-body">
-                <span class="join-pay-protect-label">会员费 299 元</span>
-                <button class="btn-primary join-pay-reveal pay-qr-trigger" type="button">显示付款码</button>
-                <span class="join-pay-protect-sub">点击显示，再点击关闭</span>
-              </div>
-              <figcaption>付款码已隐藏 · 点击显示</figcaption>
-            </figure>
-            <figure>
-              <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码" loading="eager">
-              <figcaption>付款后扫码加管理员微信</figcaption>
-            </figure>
+          <div class="join-pay-open">
+            <span class="join-pay-open-label">付款与联系管理员</span>
+            <button class="btn-primary join-pay-open-btn" type="button" data-pay-open="knowledge" aria-haspopup="dialog" aria-controls="sw-pay-knowledge-dialog">查看付款码</button>
+            <span class="join-pay-open-sub">付款码和管理员微信将在弹窗中显示</span>
           </div>
         </div>
       </div>
@@ -1643,6 +1665,26 @@ footer p,footer .links,.beian{color:#6E7480}
       <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
     </a>
   </div>
+
+  <dialog class="sw-pay-dialog dual" id="sw-pay-knowledge-dialog" aria-labelledby="sw-pay-knowledge-title">
+    <div class="sw-pay-modal-head">
+      <div>
+        <span class="sw-kicker">PAYMENT</span>
+        <h3 id="sw-pay-knowledge-title">AI 知识库会员付款码</h3>
+      </div>
+      <button class="sw-pay-close" type="button" aria-label="关闭 AI 知识库会员付款码">×</button>
+    </div>
+    <div class="sw-qr-grid sw-pay-qr-grid">
+      <div class="sw-qr">
+        <img src="./images/pay-merchant-qr.png" alt="AI 知识库会员费 299 元收款码">
+        <div class="sw-qr-cap">AI 知识库会员费收款码</div>
+      </div>
+      <div class="sw-qr">
+        <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码">
+        <div class="sw-qr-cap">扫码添加管理员微信，申请加入</div>
+      </div>
+    </div>
+  </dialog>
 </main>
 
 <footer><div class="wrap">
@@ -1796,47 +1838,37 @@ footer p,footer .links,.beian{color:#6E7480}
   }})();
 
 </script>
+
 <script>
     (function () {
-      var triggers = document.querySelectorAll('.pay-qr-trigger');
-      if (!triggers.length) return;
-      var PAY_QR_SRC = './images/pay-merchant-qr.png';
-      var dialog = document.createElement('dialog');
-      dialog.className = 'pay-qr-dialog';
-      dialog.setAttribute('aria-label', '复材小站经营收款码');
-      dialog.innerHTML = '<div class="pay-qr-card"><img alt="复材小站经营收款码" draggable="false"><p class="pay-qr-hint pay-qr-hint-desktop">电脑端：请用手机微信扫码支付。<br>点击任意处关闭。</p><p class="pay-qr-hint pay-qr-hint-mobile">手机端：长按二维码保存，或截图后在微信扫一扫中识别。<br>点击任意处关闭。</p></div>';
-      document.body.appendChild(dialog);
-      var qrImg = dialog.querySelector('img');
-      function closeQr() {
-        if (dialog.open) dialog.close();
+      var dialogs = document.querySelectorAll('.sw-pay-dialog');
+      if (!dialogs.length) return;
+      function closeDialog(dialog) {
+        if (dialog.open) {
+          if (typeof dialog.close === 'function') dialog.close();
+          else dialog.removeAttribute('open');
+        }
+        document.body.style.overflow = '';
       }
-      function openQr() {
-        qrImg.src = PAY_QR_SRC;
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-      }
-      dialog.addEventListener('click', closeQr);
-      dialog.addEventListener('close', function () {
-        qrImg.removeAttribute('src');
-        triggers.forEach(function (button) {
-          button.setAttribute('aria-expanded', 'false');
+      dialogs.forEach(function (dialog) {
+        var closeBtn = dialog.querySelector('.sw-pay-close');
+        if (closeBtn) closeBtn.addEventListener('click', function () { closeDialog(dialog); });
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) closeDialog(dialog);
+        });
+        dialog.addEventListener('cancel', function () {
+          document.body.style.overflow = '';
         });
       });
-      triggers.forEach(function (button) {
-        button.setAttribute('aria-expanded', 'false');
-        button.addEventListener('click', function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          if (dialog.open) {
-            closeQr();
-          } else {
-            button.setAttribute('aria-expanded', 'true');
-            openQr();
-          }
+      document.querySelectorAll('[data-pay-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('aria-controls');
+          var dialog = id ? document.getElementById(id) : null;
+          if (!dialog) return;
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else dialog.setAttribute('open', '');
+          document.body.style.overflow = 'hidden';
         });
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && dialog.open) closeQr();
       });
     })();
   </script>

@@ -24,7 +24,7 @@
   --c-blue:#3b82f6;
   --font-sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --font-serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif SC",serif;
-  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei",monospace;
   --radius:12px;
   --radius-sm:8px;
   --maxw:1160px;
@@ -1272,6 +1272,38 @@ footer p,footer .links,.beian{color:#6E7480}
   .pay-qr-dialog{width:min(340px,calc(100vw - 24px))}
   .pay-qr-card{padding:8px 8px 12px}
 }
+/* knowledge join — open payment dialog */
+.join-pay-open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;padding:24px 14px;border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.025);text-align:center}
+.join-pay-open-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#A9B1FF}
+.join-pay-open-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.join-pay-open-btn{justify-content:center;min-width:140px}
+
+/* readability — small labels and meta text */
+.sw-chips span{font-family:var(--font-sans);font-size:12px;line-height:1.45;font-weight:500;letter-spacing:0;color:#B8BDC7;padding:5px 10px}
+.sw-bundle-price span{font-family:var(--font-sans);font-size:11.5px;letter-spacing:.01em;color:#A0A5AE}
+.sw-bundle-price small{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:#A9B1FF}
+.sw-bundle-contact{font-size:11.5px;color:#A0A5AE}
+.sw-doc-meta,.sw-fs-meta,.sw-version-note,.sw-policy-note{font-family:var(--font-sans);font-size:11.5px;line-height:1.65;letter-spacing:0;color:#9AA0AD}
+.sw-qr-cap,.sw-case-shot figcaption,.sw-doc-thumb figcaption,.sw-fs-shot figcaption{font-family:var(--font-sans);font-size:11px;line-height:1.55;letter-spacing:0;color:#A0A5AE}
+.sw-course-tag{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-doc-exclusive{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-doc-badge{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-mod-time,.sw-branch-meta{font-family:var(--font-sans);font-size:11px}
+.sw-source{font-size:11.5px;color:#8A8F98}
+.sw-soft .sw-sub{font-family:var(--font-sans);font-size:11.5px;letter-spacing:0}
+.sw-kicker{font-size:10.5px}
+.kb-price-label{font-family:var(--font-sans);font-size:11.5px;letter-spacing:.01em}
+.kb-price-note{font-size:11.5px;color:#A9AFC0}
+.join-pay-open-label{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.join-pay-open-sub{font-size:11px}
+.sw-policy-note{margin-top:5px}
+/* readability — page metadata */
+.card-badge{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.preview-label{font-family:var(--font-sans);font-size:11px;letter-spacing:.02em}
+.preview-kind{font-size:10px;letter-spacing:0}
+.mini-foot{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:#8A8F98}
+.sw-mini-tag,.sw-mini-top span:last-child{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.article-card span{font-family:var(--font-sans);font-size:10.5px}
 </style>
 </head>
 <body class="page-doc" data-theme="linear">
@@ -1329,6 +1361,7 @@ footer p,footer .links,.beian{color:#6E7480}
       <div class="stat"><b>2</b><span>种学习方式</span></div>
     </div>
     <div class="sw-version-note">适用版本：CATIA V5R21 及以下版本</div>
+    <div class="sw-policy-note">付费说明：本页付费项目均为一次性付费，支付后不支持退货退款。</div>
   </section>
 
   <div class="section-title reveal" id="sw">
@@ -1378,23 +1411,22 @@ footer p,footer .links,.beian{color:#6E7480}
     <div class="sw-bundle-copy">
       <span class="sw-kicker">VIDEO BUNDLE</span>
       <h3>CATIA CPD 视频培训</h3>
-      <p>购买 CPD 视频课程，赠送 Fibersim 视频课程；两门课程一起学。CPD 覆盖设计到制造的全流程，Fibersim 侧重细节铺层与制造特征。</p>
+      <p>CPD 覆盖设计到制造的全流程，Fibersim 侧重细节铺层与制造特征；两门课程一起学。</p>
       <p class="sw-bundle-include">参加视频培训，也会获得文档培训的全部文档资料。</p>
-      <div class="sw-chips"><span>CPD 9 个模块 / 40 课时</span><span>Fibersim 5 个模块 / 20 课时（赠送）</span><span>合计 14 个模块 / 60 课时</span></div>
+      <div class="sw-chips"><span>CPD 9 个模块 / 40 课时</span><span>Fibersim 5 个模块 / 20 课时</span><span>合计 14 个模块 / 60 课时</span></div>
     </div>
     <div class="sw-bundle-price">
-      <span>CPD 课程价</span><b>299</b><em>元/人</em><small>赠送 Fibersim 课程</small>
+      <span>CPD 课程价</span><b>299</b><em>元/人</em><small>两门课程</small>
       <button class="btn-primary sw-bundle-buy" type="button" data-pay-open="video" aria-haspopup="dialog" aria-controls="sw-pay-video-dialog" aria-label="查看 CPD 视频培训付款码">查看付款码
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
       <span class="sw-bundle-contact">付款后添加管理员微信<br><b>851338336</b></span>
-      <span class="sw-pay-terms">一次性付费 · 支付后不支持退货退款</span>
     </div>
   </div>
 
   <div class="sw-notice reveal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
-    <div><strong>购买前请知悉</strong>　视频培训（CPD 课程，赠送 Fibersim 课程）<b>仅限在线观看，无法下载到本地观看。</b></div>
+    <div><strong>购买前请知悉</strong>　视频培训（CPD 与 Fibersim 课程）<b>仅限在线观看，无法下载到本地观看。</b></div>
   </div>
 
   <article class="card sw-course cpd reveal">
@@ -1435,7 +1467,7 @@ footer p,footer .links,.beian{color:#6E7480}
           </div>
         </div>
       </div>
-      <p class="sw-note">建议课时包含暂停复现和练习；视频本身总长约 10 小时 41 分。两条分支合起来是完整 9 模块课程，购买 CPD 视频培训后可观看全部视频（含赠送的 Fibersim 课程）。</p>
+      <p class="sw-note">建议课时包含暂停复现和练习；视频本身总长约 10 小时 41 分。两条分支合起来是完整 9 模块课程，购买 CPD 视频培训后可观看全部视频。</p>
     </div>
   </article>
 
@@ -1457,7 +1489,7 @@ footer p,footer .links,.beian{color:#6E7480}
         <div class="sw-mod"><span class="sw-mod-no">04</span><div class="sw-mod-main"><b>模型合并 Merge Model（A）</b><span>Step 值 / 方向 / 丢层、Derived / Source Laminate、OML→IML、Skin Transfer</span></div><span class="sw-mod-time">约 27 分 26 秒</span></div>
         <div class="sw-mod"><span class="sw-mod-no">05</span><div class="sw-mod-main"><b>制造特征 Manufacturing Features（A/B）</b><span>MFG Laminate / Rosette、Splice / Dart、幅宽仿真、Flat Pattern</span></div><span class="sw-mod-time">约 1 小时 5 分 32 秒</span></div>
       </div>
-      <p class="sw-note">建议课时包含暂停复现和练习；视频本身总长约 3 小时 40 分。Fibersim 课程随 CPD 视频培训赠送，可观看全部 10 个培训视频。</p>
+      <p class="sw-note">建议课时包含暂停复现和练习；视频本身总长约 3 小时 40 分。可观看全部 10 个培训视频。</p>
     </div>
   </article>
 
@@ -1474,22 +1506,21 @@ footer p,footer .links,.beian{color:#6E7480}
   <div class="sw-doc-slider" id="sw-doc-slider">
     <div class="sw-doc-track" id="sw-doc-track">
       <section class="sw-doc-panel" id="doc-panel-cpd" role="tabpanel" aria-labelledby="doc-tab-cpd">
-        <p class="sw-doc-lead reveal">CATIA CPD 文档组合一次包含以下 3 套文档的整理版与原版官方译版，均为复材小站独家整理翻译，并配套练习案例；下单后赠送 Fibersim 文档培训。</p>
+        <p class="sw-doc-lead reveal">CATIA CPD 文档组合一次包含以下 3 套文档的整理版与原版官方译版，均为复材小站独家整理翻译，并配套练习案例。</p>
 
   <div class="card sw-bundle reveal" id="cpd-docs">
     <div class="sw-bundle-copy">
       <span class="sw-kicker">DOCUMENT BUNDLE</span>
       <h3>CATIA CPD 文档培训组合</h3>
       <p>一次购买，包含全部 CPD 文档：3 套整理版 + 3 套原版官方译版，均为复材小站独家整理翻译；练习案例与练习手册搭配使用。</p>
-      <div class="sw-chips"><span>3 套文档</span><span>整理版 + 原版译版</span><span>共 6 份</span><span>含练习案例</span><span>赠 Fibersim 文档培训</span></div>
+      <div class="sw-chips"><span>3 套文档</span><span>整理版 + 原版译版</span><span>共 6 份</span><span>含练习案例</span></div>
     </div>
     <div class="sw-bundle-price">
-      <span>组合价</span><b>49.9</b><em>元</em><small>含赠送 Fibersim 文档</small>
+      <span>组合价</span><b>49.9</b><em>元</em><small>全部 CPD 文档</small>
       <button class="btn-primary sw-bundle-buy" type="button" data-pay-open="docs" aria-haspopup="dialog" aria-controls="sw-pay-docs-dialog" aria-label="查看 CATIA CPD 文档培训付款码">查看付款码
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </button>
       <span class="sw-bundle-contact">付款后添加管理员微信<br><b>851338336</b></span>
-      <span class="sw-pay-terms">一次性付费 · 支付后不支持退货退款</span>
     </div>
   </div>
 
@@ -1619,7 +1650,6 @@ footer p,footer .links,.beian{color:#6E7480}
         <p class="sw-fs-warn">文档所用软件版本为 Fibersim 5.3，版本较旧，使用时请注意。</p>
         <div class="sw-chips"><span>ACEE 1–11</span><span>CEE 基础可制造性</span><span>约 20–22 小时</span></div>
       </div>
-      <span class="sw-course-tag gift">随 CPD 文档赠送</span>
     </div>
     <div class="sw-fs-body">
       <div class="sw-fs-block">
@@ -1678,15 +1708,10 @@ footer p,footer .links,.beian{color:#6E7480}
       </div>
       <button class="sw-pay-close" type="button" aria-label="关闭 CPD 视频培训付款码">×</button>
     </div>
-    <p class="sw-pay-modal-note">点击「显示付款码」扫码付款后，扫描管理员微信二维码（或添加微信 851338336），获取 CPD 视频培训链接；Fibersim 课程赠送，文档培训资料一并提供。本项为一次性付费，支付后不支持退货退款，请确认后再付款。</p>
     <div class="sw-qr-grid sw-pay-qr-grid">
-      <div class="sw-qr sw-qr-protected">
-      <div class="sw-qr-protect-body">
-        <span class="sw-qr-protect-label">CPD 视频培训付款码</span>
-        <button class="btn-primary sw-qr-reveal pay-qr-trigger" type="button">显示付款码</button>
-        <span class="sw-qr-protect-sub">点击显示，再点击关闭</span>
-      </div>
-      <div class="sw-qr-cap">付款码已隐藏</div>
+      <div class="sw-qr">
+      <img src="./images/pay-merchant-qr.png" alt="CPD 视频培训 299 元收款码">
+      <div class="sw-qr-cap">CPD 视频培训收款码</div>
     </div>
       <div class="sw-qr">
       <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码">
@@ -1703,15 +1728,10 @@ footer p,footer .links,.beian{color:#6E7480}
       </div>
       <button class="sw-pay-close" type="button" aria-label="关闭 CATIA CPD 文档培训付款码">×</button>
     </div>
-    <p class="sw-pay-modal-note">点击「显示付款码」扫码付款后，扫描管理员微信二维码（或添加微信 851338336），获取 CATIA CPD 文档培训链接；Fibersim 文档培训资料一并赠送。本项为一次性付费，支付后不支持退货退款，请确认后再付款。</p>
     <div class="sw-qr-grid sw-pay-qr-grid">
-      <div class="sw-qr sw-qr-protected">
-      <div class="sw-qr-protect-body">
-        <span class="sw-qr-protect-label">CATIA CPD 文档培训付款码</span>
-        <button class="btn-primary sw-qr-reveal pay-qr-trigger" type="button">显示付款码</button>
-        <span class="sw-qr-protect-sub">点击显示，再点击关闭</span>
-      </div>
-      <div class="sw-qr-cap">付款码已隐藏</div>
+      <div class="sw-qr">
+      <img src="./images/pay-merchant-qr.png" alt="CATIA CPD 文档培训 49.9 元收款码">
+      <div class="sw-qr-cap">CATIA CPD 文档培训收款码</div>
     </div>
       <div class="sw-qr">
       <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码">
@@ -1828,51 +1848,11 @@ footer p,footer .links,.beian{color:#6E7480}
       window.addEventListener('resize', syncHeight);
     })();
   </script>
-<script>
-    (function () {
-      var triggers = document.querySelectorAll('.pay-qr-trigger');
-      if (!triggers.length) return;
-      var PAY_QR_SRC = './images/pay-merchant-qr.png';
-      var dialog = document.createElement('dialog');
-      dialog.className = 'pay-qr-dialog';
-      dialog.setAttribute('aria-label', '复材小站经营收款码');
-      dialog.innerHTML = '<div class="pay-qr-card"><img alt="复材小站经营收款码" draggable="false"><p class="pay-qr-hint pay-qr-hint-desktop">电脑端：请用手机微信扫码支付。<br>点击任意处关闭。</p><p class="pay-qr-hint pay-qr-hint-mobile">手机端：长按二维码保存，或截图后在微信扫一扫中识别。<br>点击任意处关闭。</p></div>';
-      document.body.appendChild(dialog);
-      var qrImg = dialog.querySelector('img');
-      function closeQr() {
-        if (dialog.open) dialog.close();
-      }
-      function openQr() {
-        qrImg.src = PAY_QR_SRC;
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-      }
-      dialog.addEventListener('click', closeQr);
-      dialog.addEventListener('close', function () {
-        qrImg.removeAttribute('src');
-        triggers.forEach(function (button) {
-          button.setAttribute('aria-expanded', 'false');
-        });
-      });
-      triggers.forEach(function (button) {
-        button.setAttribute('aria-expanded', 'false');
-        button.addEventListener('click', function (event) {
-          event.preventDefault();
-          event.stopPropagation();
-          if (dialog.open) {
-            closeQr();
-          } else {
-            button.setAttribute('aria-expanded', 'true');
-            openQr();
-          }
-        });
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && dialog.open) closeQr();
-      });
-    })();
-  </script>
+
 </main>
+
+
+
 
 
 

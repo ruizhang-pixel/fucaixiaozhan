@@ -24,7 +24,7 @@
   --c-blue:#3b82f6;
   --font-sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --font-serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","Noto Serif SC",serif;
-  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","PingFang SC","Hiragino Sans GB","Microsoft YaHei",monospace;
   --radius:12px;
   --radius-sm:8px;
   --maxw:1160px;
@@ -1272,6 +1272,38 @@ footer p,footer .links,.beian{color:#6E7480}
   .pay-qr-dialog{width:min(340px,calc(100vw - 24px))}
   .pay-qr-card{padding:8px 8px 12px}
 }
+/* knowledge join — open payment dialog */
+.join-pay-open{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;padding:24px 14px;border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.025);text-align:center}
+.join-pay-open-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#A9B1FF}
+.join-pay-open-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.join-pay-open-btn{justify-content:center;min-width:140px}
+
+/* readability — small labels and meta text */
+.sw-chips span{font-family:var(--font-sans);font-size:12px;line-height:1.45;font-weight:500;letter-spacing:0;color:#B8BDC7;padding:5px 10px}
+.sw-bundle-price span{font-family:var(--font-sans);font-size:11.5px;letter-spacing:.01em;color:#A0A5AE}
+.sw-bundle-price small{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:#A9B1FF}
+.sw-bundle-contact{font-size:11.5px;color:#A0A5AE}
+.sw-doc-meta,.sw-fs-meta,.sw-version-note,.sw-policy-note{font-family:var(--font-sans);font-size:11.5px;line-height:1.65;letter-spacing:0;color:#9AA0AD}
+.sw-qr-cap,.sw-case-shot figcaption,.sw-doc-thumb figcaption,.sw-fs-shot figcaption{font-family:var(--font-sans);font-size:11px;line-height:1.55;letter-spacing:0;color:#A0A5AE}
+.sw-course-tag{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-doc-exclusive{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-doc-badge{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.sw-mod-time,.sw-branch-meta{font-family:var(--font-sans);font-size:11px}
+.sw-source{font-size:11.5px;color:#8A8F98}
+.sw-soft .sw-sub{font-family:var(--font-sans);font-size:11.5px;letter-spacing:0}
+.sw-kicker{font-size:10.5px}
+.kb-price-label{font-family:var(--font-sans);font-size:11.5px;letter-spacing:.01em}
+.kb-price-note{font-size:11.5px;color:#A9AFC0}
+.join-pay-open-label{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.join-pay-open-sub{font-size:11px}
+.sw-policy-note{margin-top:5px}
+/* readability — page metadata */
+.card-badge{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.preview-label{font-family:var(--font-sans);font-size:11px;letter-spacing:.02em}
+.preview-kind{font-size:10px;letter-spacing:0}
+.mini-foot{font-family:var(--font-sans);font-size:11px;letter-spacing:0;color:#8A8F98}
+.sw-mini-tag,.sw-mini-top span:last-child{font-family:var(--font-sans);font-size:11px;letter-spacing:0}
+.article-card span{font-family:var(--font-sans);font-size:10.5px}
 </style>
 <script>document.documentElement.classList.add('js-anim');</script>
 </head>
