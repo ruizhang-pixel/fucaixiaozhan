@@ -1223,6 +1223,45 @@ footer p,footer .links,.beian{color:#6E7480}
   .join-pay-grid{grid-template-columns:1fr}
   .join-pay-grid img{max-height:260px}
 }
+/* knowledge — membership price card at hero right */
+.hero-kb{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start}
+.kb-hero-main{min-width:0}
+.kb-price-card{min-width:0;padding:22px 24px;border:1px solid rgba(124,133,255,.25);border-radius:18px;background:linear-gradient(180deg,rgba(124,133,255,.14),rgba(255,255,255,.02))}
+.kb-price-label{display:block;font-family:var(--font-mono);font-size:10px;line-height:1.5;letter-spacing:.04em;color:#A9B1FF}
+.kb-price-value{display:flex;align-items:baseline;gap:7px;margin-top:10px}
+.kb-price-value b{font-family:var(--font-mono);font-size:56px;line-height:1;letter-spacing:-.05em;font-weight:600;color:#F7F8F8}
+.kb-price-value em{font-style:normal;font-family:var(--font-sans);font-size:13px;color:#9CA4B5}
+.kb-price-note{display:block;margin-top:8px;font-size:11px;line-height:1.65;color:#9CA4B5}
+.kb-price-note-accent{color:#A9B1FF}
+.kb-price-cta{margin-top:14px;width:100%;justify-content:center}
+@media(max-width:1020px){
+  .hero-kb{grid-template-columns:1fr;gap:24px}
+  .kb-price-card{width:min(100%,360px)}
+}
+@media(max-width:560px){
+  .kb-price-card{padding:18px}
+}
+/* protected payment QR reveal */
+.sw-qr.sw-qr-protected{background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.16);min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.sw-qr-protect-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 16px;text-align:center}
+.sw-qr-protect-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#8A8F98}
+.sw-qr-protect-sub{font-size:10.5px;line-height:1.6;color:#8A8F98}
+.sw-qr-reveal{justify-content:center;min-width:140px}
+.join-pay-protect{display:flex;flex-direction:column;justify-content:space-between;min-height:300px;border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.03);overflow:hidden;margin:0}
+.join-pay-protect-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 14px;text-align:center}
+.join-pay-protect-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#A9B1FF}
+.join-pay-protect-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.join-pay-protect figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d10;font-size:10.5px;line-height:1.5;color:var(--muted);text-align:center}
+.join-pay-reveal{justify-content:center;min-width:140px}
+.pay-qr-peek{position:fixed;z-index:2147483000;display:none;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.16);overflow:hidden;pointer-events:auto}
+.pay-qr-peek.on{display:block;animation:payQrPeekIn .14s ease-out}
+.pay-qr-peek img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+@keyframes payQrPeekIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pay-qr-peek.on{animation:none}}
+@media(max-width:560px){
+  .sw-qr.sw-qr-protected{min-height:280px}
+  .join-pay-protect{min-height:260px}
+}
 </style>
 </head>
 <body class="page-doc" data-theme="linear">

@@ -1241,6 +1241,27 @@ footer p,footer .links,.beian{color:#6E7480}
 @media(max-width:560px){
   .kb-price-card{padding:18px}
 }
+/* protected payment QR reveal */
+.sw-qr.sw-qr-protected{background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.16);min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.sw-qr-protect-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 16px;text-align:center}
+.sw-qr-protect-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#8A8F98}
+.sw-qr-protect-sub{font-size:10.5px;line-height:1.6;color:#8A8F98}
+.sw-qr-reveal{justify-content:center;min-width:140px}
+.join-pay-protect{display:flex;flex-direction:column;justify-content:space-between;min-height:300px;border:1px dashed rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.03);overflow:hidden;margin:0}
+.join-pay-protect-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 14px;text-align:center}
+.join-pay-protect-label{font-family:var(--font-mono);font-size:10px;line-height:1.5;color:#A9B1FF}
+.join-pay-protect-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
+.join-pay-protect figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d10;font-size:10.5px;line-height:1.5;color:var(--muted);text-align:center}
+.join-pay-reveal{justify-content:center;min-width:140px}
+.pay-qr-peek{position:fixed;z-index:2147483000;display:none;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.16);overflow:hidden;pointer-events:auto}
+.pay-qr-peek.on{display:block;animation:payQrPeekIn .14s ease-out}
+.pay-qr-peek img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+@keyframes payQrPeekIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pay-qr-peek.on{animation:none}}
+@media(max-width:560px){
+  .sw-qr.sw-qr-protected{min-height:280px}
+  .join-pay-protect{min-height:260px}
+}
 </style>
 </head>
 <body class="page-doc" data-theme="linear">
@@ -1309,9 +1330,9 @@ footer p,footer .links,.beian{color:#6E7480}
       <span class="kb-price-label">AI 知识库会员费</span>
       <div class="kb-price-value"><b>299</b><em>元</em></div>
       <span class="kb-price-note">付费一次 · 永久权限 · 长久更新</span>
-      <a class="btn-ghost kb-price-cta" href="#join">查看付款码
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-      </a>
+      <button class="btn-ghost kb-price-cta pay-qr-trigger" type="button">显示付款码
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
       <span class="kb-price-note kb-price-note-accent">付款后添加微信申请加入</span>
     </aside>
   </section>
@@ -1551,15 +1572,19 @@ footer p,footer .links,.beian{color:#6E7480}
           <span class="jno">2</span>
           <div class="jbody">
             <h4>支付会员费 299 元，付款后加微信申请加入</h4>
-            <p>扫描右侧会员付款码支付 299 元；付款后添加微信 <b class="hl">851338336</b>，备注「新会员申请加入」，说明要加入《复材小站专属 AI 知识库》，等管理员确认开通。</p>
+            <p>点击右侧「显示付款码」按钮后扫码支付 299 元；付款后添加微信 <b class="hl">851338336</b>，备注「新会员申请加入」，说明要加入《复材小站专属 AI 知识库》，等管理员确认开通。</p>
           </div>
         </div>
         <div class="shot-g join-pay reveal">
           <span class="fs">对应第 2 步</span>
           <div class="join-pay-grid">
-            <figure>
-              <img src="./images/pay-knowledge-299.png" alt="AI 知识库会员费 299 元收款码" loading="eager">
-              <figcaption>会员费 299 元 · 付款码</figcaption>
+            <figure class="join-pay-protect">
+              <div class="join-pay-protect-body">
+                <span class="join-pay-protect-label">会员费 299 元</span>
+                <button class="btn-primary join-pay-reveal pay-qr-trigger" type="button">显示付款码</button>
+                <span class="join-pay-protect-sub">点击显示，移开自动隐藏</span>
+              </div>
+              <figcaption>付款码已隐藏 · 点击显示</figcaption>
             </figure>
             <figure>
               <img src="./images/wechat-admin-qr.png" alt="复材小站管理员微信二维码" loading="eager">
@@ -1761,4 +1786,92 @@ footer p,footer .links,.beian{color:#6E7480}
   }})();
 
 </script>
+<script>
+    (function () {
+      var triggers = document.querySelectorAll('.pay-qr-trigger');
+      if (!triggers.length) return;
+      var PAY_QR_SRC = './images/pay-merchant-qr.png';
+      var peek = document.createElement('div');
+      peek.className = 'pay-qr-peek';
+      peek.setAttribute('aria-hidden', 'true');
+      peek.innerHTML = '<img alt="复材小站经营收款码" draggable="false">';
+      document.body.appendChild(peek);
+      var peekImg = peek.querySelector('img');
+      var active = null;
+      var hideTimer = 0;
+      function clearHideTimer() {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = 0;
+        }
+      }
+      function hideQr() {
+        clearHideTimer();
+        if (active) active.setAttribute('aria-expanded', 'false');
+        active = null;
+        peek.classList.remove('on');
+        peek.setAttribute('aria-hidden', 'true');
+        peekImg.removeAttribute('src');
+      }
+      function scheduleHide() {
+        clearHideTimer();
+        hideTimer = window.setTimeout(hideQr, 120);
+      }
+      function placeQr(button) {
+        var rect = button.getBoundingClientRect();
+        var width = Math.min(300, window.innerWidth - 32);
+        var height = Math.round(width * 381 / 320);
+        var left = rect.left + rect.width / 2 - width / 2;
+        var top = rect.top + rect.height / 2 - height / 2;
+        left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+        top = Math.max(12, Math.min(top, window.innerHeight - height - 12));
+        peek.style.width = width + 'px';
+        peek.style.height = height + 'px';
+        peek.style.left = left + 'px';
+        peek.style.top = top + 'px';
+      }
+      function showQr(button) {
+        clearHideTimer();
+        var dialog = button.closest('dialog[open]');
+        var host = dialog || document.body;
+        if (peek.parentNode !== host) host.appendChild(peek);
+        placeQr(button);
+        peekImg.src = PAY_QR_SRC;
+        peek.classList.add('on');
+        peek.setAttribute('aria-hidden', 'false');
+        if (active && active !== button) active.setAttribute('aria-expanded', 'false');
+        active = button;
+        button.setAttribute('aria-expanded', 'true');
+      }
+      triggers.forEach(function (button) {
+        button.setAttribute('aria-expanded', 'false');
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (active === button && peek.classList.contains('on')) hideQr();
+          else showQr(button);
+        });
+        button.addEventListener('mouseleave', function () {
+          if (active === button) scheduleHide();
+        });
+        button.addEventListener('mouseenter', function () {
+          if (active === button) clearHideTimer();
+        });
+      });
+      peek.addEventListener('mouseenter', clearHideTimer);
+      peek.addEventListener('mouseleave', hideQr);
+      peek.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') hideQr();
+      });
+      document.addEventListener('click', function (event) {
+        if (active && !peek.contains(event.target) && !event.target.closest('.pay-qr-trigger')) hideQr();
+      });
+      window.addEventListener('scroll', hideQr, { passive: true });
+      window.addEventListener('resize', hideQr);
+      document.querySelectorAll('dialog').forEach(function (dialog) {
+        dialog.addEventListener('close', hideQr);
+      });
+    })();
+  </script>
 </body></html>
