@@ -1253,14 +1253,24 @@ footer p,footer .links,.beian{color:#6E7480}
 .join-pay-protect-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
 .join-pay-protect figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d10;font-size:10.5px;line-height:1.5;color:var(--muted);text-align:center}
 .join-pay-reveal{justify-content:center;min-width:140px}
-.pay-qr-peek{position:fixed;z-index:2147483000;display:none;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.16);overflow:hidden;pointer-events:auto}
-.pay-qr-peek.on{display:block;animation:payQrPeekIn .14s ease-out}
-.pay-qr-peek img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
-@keyframes payQrPeekIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.pay-qr-peek.on{animation:none}}
 @media(max-width:560px){
   .sw-qr.sw-qr-protected{min-height:280px}
   .join-pay-protect{min-height:260px}
+}
+/* click-toggle payment QR dialog */
+.pay-qr-dialog{position:fixed;inset:0;margin:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:0;border:0;border-radius:18px;background:#fff;color:#111;color-scheme:light;overflow:auto;box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.pay-qr-dialog::backdrop{background:rgba(3,4,5,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pay-qr-card{display:flex;flex-direction:column;align-items:center;padding:10px 10px 14px;background:#fff}
+.pay-qr-card img{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-touch-callout:default}
+.pay-qr-hint{margin:10px 4px 0;font-family:var(--font-sans);font-size:10.5px;line-height:1.7;text-align:center;color:#5B6270}
+.pay-qr-hint-mobile{display:none}
+@media(hover:none){
+  .pay-qr-hint-desktop{display:none}
+  .pay-qr-hint-mobile{display:block}
+}
+@media(max-width:560px){
+  .pay-qr-dialog{width:min(340px,calc(100vw - 24px))}
+  .pay-qr-card{padding:8px 8px 12px}
 }
 </style>
 </head>
@@ -1674,7 +1684,7 @@ footer p,footer .links,.beian{color:#6E7480}
       <div class="sw-qr-protect-body">
         <span class="sw-qr-protect-label">CPD 视频培训付款码</span>
         <button class="btn-primary sw-qr-reveal pay-qr-trigger" type="button">显示付款码</button>
-        <span class="sw-qr-protect-sub">点击显示，移开自动隐藏</span>
+        <span class="sw-qr-protect-sub">点击显示，再点击关闭</span>
       </div>
       <div class="sw-qr-cap">付款码已隐藏</div>
     </div>
@@ -1699,7 +1709,7 @@ footer p,footer .links,.beian{color:#6E7480}
       <div class="sw-qr-protect-body">
         <span class="sw-qr-protect-label">CATIA CPD 文档培训付款码</span>
         <button class="btn-primary sw-qr-reveal pay-qr-trigger" type="button">显示付款码</button>
-        <span class="sw-qr-protect-sub">点击显示，移开自动隐藏</span>
+        <span class="sw-qr-protect-sub">点击显示，再点击关闭</span>
       </div>
       <div class="sw-qr-cap">付款码已隐藏</div>
     </div>
@@ -1823,90 +1833,47 @@ footer p,footer .links,.beian{color:#6E7480}
       var triggers = document.querySelectorAll('.pay-qr-trigger');
       if (!triggers.length) return;
       var PAY_QR_SRC = './images/pay-merchant-qr.png';
-      var peek = document.createElement('div');
-      peek.className = 'pay-qr-peek';
-      peek.setAttribute('aria-hidden', 'true');
-      peek.innerHTML = '<img alt="复材小站经营收款码" draggable="false">';
-      document.body.appendChild(peek);
-      var peekImg = peek.querySelector('img');
-      var active = null;
-      var hideTimer = 0;
-      function clearHideTimer() {
-        if (hideTimer) {
-          clearTimeout(hideTimer);
-          hideTimer = 0;
-        }
+      var dialog = document.createElement('dialog');
+      dialog.className = 'pay-qr-dialog';
+      dialog.setAttribute('aria-label', '复材小站经营收款码');
+      dialog.innerHTML = '<div class="pay-qr-card"><img alt="复材小站经营收款码" draggable="false"><p class="pay-qr-hint pay-qr-hint-desktop">电脑端：请用手机微信扫码支付。<br>点击任意处关闭。</p><p class="pay-qr-hint pay-qr-hint-mobile">手机端：长按二维码保存，或截图后在微信扫一扫中识别。<br>点击任意处关闭。</p></div>';
+      document.body.appendChild(dialog);
+      var qrImg = dialog.querySelector('img');
+      function closeQr() {
+        if (dialog.open) dialog.close();
       }
-      function hideQr() {
-        clearHideTimer();
-        if (active) active.setAttribute('aria-expanded', 'false');
-        active = null;
-        peek.classList.remove('on');
-        peek.setAttribute('aria-hidden', 'true');
-        peekImg.removeAttribute('src');
+      function openQr() {
+        qrImg.src = PAY_QR_SRC;
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
       }
-      function scheduleHide() {
-        clearHideTimer();
-        hideTimer = window.setTimeout(hideQr, 120);
-      }
-      function placeQr(button) {
-        var rect = button.getBoundingClientRect();
-        var width = Math.min(300, window.innerWidth - 32);
-        var height = Math.round(width * 381 / 320);
-        var left = rect.left + rect.width / 2 - width / 2;
-        var top = rect.top + rect.height / 2 - height / 2;
-        left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
-        top = Math.max(12, Math.min(top, window.innerHeight - height - 12));
-        peek.style.width = width + 'px';
-        peek.style.height = height + 'px';
-        peek.style.left = left + 'px';
-        peek.style.top = top + 'px';
-      }
-      function showQr(button) {
-        clearHideTimer();
-        var dialog = button.closest('dialog[open]');
-        var host = dialog || document.body;
-        if (peek.parentNode !== host) host.appendChild(peek);
-        placeQr(button);
-        peekImg.src = PAY_QR_SRC;
-        peek.classList.add('on');
-        peek.setAttribute('aria-hidden', 'false');
-        if (active && active !== button) active.setAttribute('aria-expanded', 'false');
-        active = button;
-        button.setAttribute('aria-expanded', 'true');
-      }
+      dialog.addEventListener('click', closeQr);
+      dialog.addEventListener('close', function () {
+        qrImg.removeAttribute('src');
+        triggers.forEach(function (button) {
+          button.setAttribute('aria-expanded', 'false');
+        });
+      });
       triggers.forEach(function (button) {
         button.setAttribute('aria-expanded', 'false');
         button.addEventListener('click', function (event) {
           event.preventDefault();
           event.stopPropagation();
-          if (active === button && peek.classList.contains('on')) hideQr();
-          else showQr(button);
-        });
-        button.addEventListener('mouseleave', function () {
-          if (active === button) scheduleHide();
-        });
-        button.addEventListener('mouseenter', function () {
-          if (active === button) clearHideTimer();
+          if (dialog.open) {
+            closeQr();
+          } else {
+            button.setAttribute('aria-expanded', 'true');
+            openQr();
+          }
         });
       });
-      peek.addEventListener('mouseenter', clearHideTimer);
-      peek.addEventListener('mouseleave', hideQr);
-      peek.addEventListener('contextmenu', function (event) { event.preventDefault(); });
       document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') hideQr();
-      });
-      document.addEventListener('click', function (event) {
-        if (active && !peek.contains(event.target) && !event.target.closest('.pay-qr-trigger')) hideQr();
-      });
-      window.addEventListener('scroll', hideQr, { passive: true });
-      window.addEventListener('resize', hideQr);
-      document.querySelectorAll('dialog').forEach(function (dialog) {
-        dialog.addEventListener('close', hideQr);
+        if (event.key === 'Escape' && dialog.open) closeQr();
       });
     })();
   </script>
 </main>
+
 
 
 

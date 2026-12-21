@@ -1253,14 +1253,24 @@ footer p,footer .links,.beian{color:#6E7480}
 .join-pay-protect-sub{font-size:10.5px;line-height:1.6;color:var(--muted)}
 .join-pay-protect figcaption{padding:8px 12px;border-top:1px solid rgba(255,255,255,.07);background:#0b0d10;font-size:10.5px;line-height:1.5;color:var(--muted);text-align:center}
 .join-pay-reveal{justify-content:center;min-width:140px}
-.pay-qr-peek{position:fixed;z-index:2147483000;display:none;padding:8px;background:#fff;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.68),0 0 0 1px rgba(0,0,0,.16);overflow:hidden;pointer-events:auto}
-.pay-qr-peek.on{display:block;animation:payQrPeekIn .14s ease-out}
-.pay-qr-peek img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
-@keyframes payQrPeekIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.pay-qr-peek.on{animation:none}}
 @media(max-width:560px){
   .sw-qr.sw-qr-protected{min-height:280px}
   .join-pay-protect{min-height:260px}
+}
+/* click-toggle payment QR dialog */
+.pay-qr-dialog{position:fixed;inset:0;margin:auto;width:min(380px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:0;border:0;border-radius:18px;background:#fff;color:#111;color-scheme:light;overflow:auto;box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.pay-qr-dialog::backdrop{background:rgba(3,4,5,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pay-qr-card{display:flex;flex-direction:column;align-items:center;padding:10px 10px 14px;background:#fff}
+.pay-qr-card img{display:block;width:100%;height:auto;border-radius:12px;user-select:none;-webkit-touch-callout:default}
+.pay-qr-hint{margin:10px 4px 0;font-family:var(--font-sans);font-size:10.5px;line-height:1.7;text-align:center;color:#5B6270}
+.pay-qr-hint-mobile{display:none}
+@media(hover:none){
+  .pay-qr-hint-desktop{display:none}
+  .pay-qr-hint-mobile{display:block}
+}
+@media(max-width:560px){
+  .pay-qr-dialog{width:min(340px,calc(100vw - 24px))}
+  .pay-qr-card{padding:8px 8px 12px}
 }
 </style>
 </head>
